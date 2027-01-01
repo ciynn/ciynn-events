@@ -134,6 +134,7 @@ main { display: block; flex: 1 0 auto; }
 .feature .ev-img figcaption { position: absolute; right: 8px; bottom: 8px; font-size: .72rem; line-height: 1.3; color: #fff; background: rgba(18,26,74,.82); padding: 3px 8px; border-radius: 4px; max-width: calc(100% - 16px); }
 .feature .ev-img figcaption a { color: #fff; }
 @media (max-width: 820px) { .feature .ev-img { aspect-ratio: 3 / 1; } }
+.feature .ev-img.banner, .feature .ev-img.banner img { aspect-ratio: auto; height: auto; object-fit: contain; }
 .tag { display: inline-block; font-size: .82rem; font-weight: 600; color: var(--accent-text); }
 @media (max-width: 820px) { .feature { grid-template-columns: minmax(0, 1fr); } .feature .side { border-left: 0; border-top: 1px solid var(--line); } }
 

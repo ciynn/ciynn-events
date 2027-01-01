@@ -29,7 +29,7 @@ Plus `feed.xml` (RSS for the news), `sitemap.xml`, `events.json` and `events.csv
 pip install -r requirements.txt
 python build_site.py              # scrape all sources, then build site/
 python build_site.py --offline    # rebuild from the last scrape, without going online
-python -m http.server -d site     # then open http://localhost:8000
+python preview.py                  # then open http://localhost:8000 (links have no .html, like the live site)
 ```
 
 ## Add things

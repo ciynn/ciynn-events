@@ -14,7 +14,7 @@
     var signedIn = !!(s && (s.refresh_token || (s.expires_at && s.expires_at * 1000 > Date.now())));
     join.textContent = '';
     join.classList.toggle('me', signedIn);
-    if (join.dataset.href) join.setAttribute('href', signedIn ? join.dataset.href.replace(/join\.html$/, 'members.html') : join.dataset.href);
+    if (join.dataset.href) join.setAttribute('href', signedIn ? join.dataset.href.replace(/join(\.html)?$/, 'members') : join.dataset.href);
     if (!signedIn) { join.textContent = join.dataset.label; join.removeAttribute('aria-label'); return; }
     var meta = (s.user && s.user.user_metadata) || {};
     var name = me.name || meta.full_name || meta.username || '';

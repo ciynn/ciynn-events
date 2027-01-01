@@ -7,9 +7,9 @@ place: The Engine Rooms, 101 Faraday Street, Birchwood Park, Risley, Warrington 
 who: Anyone thinking about a career in nuclear, from any background: students, PhD researchers and early-career staff
 signup: https://www.eventbrite.co.uk/e/nuvia-nuclear-careers-evening-tickets-2004585171209
 signup_label: Register on Eventbrite
-image: events/birchwood_bridgewater_place.jpg
-image_alt: Office buildings around a long lawn and water feature at Bridgewater Place, Birchwood Park
-image_credit: Bridgewater Place, Birchwood Park
+image: events/nuvia_careers_evening_banner.jpg
+image_fit: banner
+image_alt: NUVIA's banner: Nuclear Careers Evening, kickstart your nu-career. 20 January 2027, 16:00 to 19:00, The Engine Rooms, Birchwood Park. Event sponsor Birchwood Park, supported by Rolls-Royce SMR, Sellafield Ltd, Cavendish Nuclear, AECOM, Kier, the Nuclear Institute YGN, Women in Nuclear UK and more.
 ---
 NUVIA's Nuclear Careers Evening is a free evening at Birchwood Park, one of the biggest clusters of nuclear companies in the North West, and a relaxed way to meet people who work in the industry. We're going as the network and organising lift shares from Liverpool.
 

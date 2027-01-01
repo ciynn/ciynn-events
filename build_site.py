@@ -447,7 +447,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
         ref = CFG["supabase_url"].split("//", 1)[1].split(".", 1)[0]
         auth_attr = f' data-auth="sb-{esc(ref)}-auth-token" data-label="{esc(join_label)}" data-href="{root}{join_href}"'
     full_title = f"{title} | {CFG['name']}" if title != CFG["name"] else title
-    canonical = CFG["base_url"] + ("" if path == "index.html" else path)
+    canonical = CFG["base_url"] + ("" if path == "index.html" else short(path))
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -508,10 +508,26 @@ def page_head(title: str, intro: str = "", crumb: str = "", tabs_for: str = "") 
             f'{f"<p>{intro}</p>" if intro else ""}</div></section>')
 
 
+def short(url: str) -> str:
+    """One of our page addresses without .html (GitHub Pages serves /news for news.html); index.html becomes its folder."""
+    m = re.fullmatch(r"(.*?)(index)?\.html(#.*)?", url)
+    if not m:
+        return url
+    path = m.group(1) or ("./" if m.group(2) else "")
+    return path + (m.group(3) or "")
+
+
+def short_links(html_text: str) -> str:
+    """Drops .html from every link to our own pages (relative, or under base_url); other sites' links are left alone."""
+    base = re.escape(CFG["base_url"])
+    return re.sub(r'((?:href|data-href|content)=")((?:' + base + r')?(?![a-z]+:|//)[^"#?\s]*?\.html(?:#[^"]*)?)(?=")',
+                  lambda m: m.group(1) + short(m.group(2)), html_text)
+
+
 def write(path: str, html_text: str):
     target = OUT / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(html_text, encoding="utf-8")
+    target.write_text(short_links(html_text), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------- conferences: what field?
@@ -600,7 +616,7 @@ def write_ics(e: dict, lines_only=False):
              "BEGIN:VEVENT", f"UID:{anchor}@ciynn.github.io", f"DTSTAMP:{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}",
              f"DTSTART{start}", f"DTEND{end}", f"SUMMARY:{ics_esc(e['title'])}",
              f"LOCATION:{ics_esc(e.get('place', ''))}", f"DESCRIPTION:{ics_esc(summary)}",
-             f"URL:{CFG['base_url']}events.html#{anchor}", "END:VEVENT", "END:VCALENDAR"]
+             f"URL:{CFG['base_url']}events#{anchor}", "END:VEVENT", "END:VCALENDAR"]
     if lines_only:
         return lines[4:-1]
     path = f"calendar/{anchor}.ics"
@@ -755,13 +771,15 @@ def own_event_row(e: dict, full: bool) -> str:
         body = f'<div class="prose">{markdown(e["body"])}</div>'
     else:
         body = f'<p class="muted">{inline(e["body"].split(chr(10))[0])}</p>'
-    # optional photo across the top of the card: image (file in content/images/), image_alt, image_credit, image_link
+    # optional photo across the top of the card: image (file in content/images/), image_alt, image_credit, image_link, image_fit
     fig = ""
     if e.get("image"):
         credit = esc(e.get("image_credit", ""))
         if credit and e.get("image_link"):
             credit = f'<a href="{esc(e["image_link"])}"{ext(e["image_link"])}>{credit}</a>'
-        fig = (f'<figure class="ev-img"><img src="images/{esc(e["image"])}" alt="{esc(e.get("image_alt", ""))}" loading="lazy" decoding="async">'
+        # image_fit: banner shows the whole picture (a poster or banner with text) instead of cropping it to a strip
+        banner = " banner" if e.get("image_fit") == "banner" else ""
+        fig = (f'<figure class="ev-img{banner}"><img src="images/{esc(e["image"])}" alt="{esc(e.get("image_alt", ""))}" loading="lazy" decoding="async">'
                f'{f"<figcaption>{credit}</figcaption>" if credit else ""}</figure>')
     return (f'<article class="feature" id="{esc(anchor)}">{fig}<div class="body">'
             f'<div class="ev-head">{date_box(d, end)}<h3>{esc(e["title"])}</h3></div>{body}<div class="actions">{button}</div></div>'
@@ -1501,7 +1519,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         if k not in seen:
             seen.add(k)
             unique.append(it)
-    items = unique
+    items = [dict(it, url=short(it["url"])) if it.get("url") and not re.match(r"[a-z]+:", it["url"]) else it for it in unique]
     (OUT / "items.json").write_text(json.dumps({"built": TODAY.isoformat(), "fields": {FIELD_KEYS[f]: f for f, _ in FIELDS} | {"careers": "Careers and skills"},
                                                 "items": items}, ensure_ascii=False), encoding="utf-8")
 
@@ -1537,7 +1555,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 
     # ---- feeds and data
     items = "".join(
-        f"<item><title>{esc(n['title'])}</title><link>{CFG['base_url']}news/{n['slug']}.html</link>"
+        f"<item><title>{esc(n['title'])}</title><link>{CFG['base_url']}news/{n['slug']}</link>"
         f"<guid>{CFG['base_url']}news/{n['slug']}.html</guid><description>{esc(n.get('summary', ''))}</description>"
         f"<pubDate>{dt.datetime.combine(date_of(n['date']) or TODAY, dt.time(9)).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate></item>"
         for n in news[:20])
@@ -1547,7 +1565,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     pages = [p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html") if p.name != "404.html"]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-        "".join(f"<url><loc>{CFG['base_url']}{'' if p == 'index.html' else p}</loc></url>" for p in sorted(pages)) +
+        "".join(f"<url><loc>{CFG['base_url']}{'' if p == 'index.html' else short(p)}</loc></url>" for p in sorted(pages)) +
         "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}sitemap.xml\n", encoding="utf-8")
 
