@@ -34,7 +34,7 @@ import requests
 from bs4 import BeautifulSoup
 
 HERE = Path(__file__).resolve().parent
-USER_AGENT = "CIYNN-events-digest/1.0 (+https://ciynn.github.io/ciynn-events/)"   # names the bot and where it comes from
+USER_AGENT = "CIYNN-events-digest/1.0 (+https://ciynn.com/)"   # names the bot and where it comes from
 DELAY = 1.5          # seconds between requests to the same site
 TIMEOUT = 30
 TODAY = dt.date.today()

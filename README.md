@@ -130,6 +130,6 @@ The map zooms with the scroll wheel, pinch or its + and - buttons, and drags whe
 ## Publishing
 
 The workflow `.github/workflows/update-events.yml` builds the site and, when the repository variable
-`PUBLISH_PAGES` is `true`, publishes it to GitHub Pages at https://ciynn.github.io/ciynn-events/.
-For a shorter address (https://ciynn.github.io/), rename the repository to `ciynn.github.io` and change
-`base_url` in `site.json` to match.
+`PUBLISH_PAGES` is `true`, publishes it to GitHub Pages at https://ciynn.com/ (the custom domain is set in the
+repository's Settings > Pages; DNS: four A records for `ciynn.com` to 185.199.108-111.153 and a CNAME for `www` to
+`ciynn.github.io`). `base_url` in `site.json` must match the address, and the form server's `ORIGINS` must list it.
