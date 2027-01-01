@@ -217,7 +217,12 @@ def email_block(label="Email us") -> str:
 
 
 def accounts_on() -> bool:
-    return CFG.get("supabase_url", "").startswith("https://") and bool(CFG.get("supabase_anon_key"))
+    """Member accounts run on the p520 form server (forms_server/members.py), so they're on whenever it is."""
+    return bool(forms_api())
+
+
+def members_api() -> str:
+    return forms_api().rsplit("/", 1)[0] + "/members/" if forms_api() else ""
 
 
 def forms_api() -> str:
@@ -441,12 +446,11 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
         if not (href == "research.html" and not CFG.get("research_open"))          # hidden while locked
         and not (href == "members.html" and accounts_on()))                        # then it's the gold button
     join_href, join_label = "join.html", "Join"
-    # Signed-in members see their profile here instead, linking to members.html (site.js reads Supabase's saved
-    # session; no network call). Signing in is offered on the join page.
+    # Signed-in members see their profile here instead, linking to members.html (site.js reads the saved session
+    # token; no network call). Signing in is offered on the join page.
     auth_attr = ""
     if accounts_on():
-        ref = CFG["supabase_url"].split("//", 1)[1].split(".", 1)[0]
-        auth_attr = f' data-auth="sb-{esc(ref)}-auth-token" data-label="{esc(join_label)}" data-href="{root}{join_href}"'
+        auth_attr = f' data-auth="ciynn-session" data-label="{esc(join_label)}" data-href="{root}{join_href}"'
     full_title = f"{title} | {CFG['name']}" if title != CFG["name"] else title
     canonical = CFG["base_url"] + ("" if path == "index.html" else short(path))
     return f"""<!DOCTYPE html>
@@ -1445,7 +1449,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 </div></div></section>"""
     write("research.html", layout("research.html", "Research", rs, "Papers, reports and projects by members of the Chadwick Institute Young Nuclear Network.", "research.html"))
 
-    # ---- members' area (Supabase). Without supabase_url and supabase_anon_key in site.json it says it opens soon.
+    # ---- members' area (accounts on the p520 form server, forms_server/members.py). Without forms_api it says it opens soon.
     write("members.html", members_page())
 
     # ---- privacy and 404
@@ -1461,9 +1465,10 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     browser counts which subjects you open, again only on your device. None of it is sent to us or anyone else, and
     "Forget me" deletes it. If you never use the page, nothing is stored.</p>
   <h2 id="members">Member accounts</h2>
-  <p>If you create a free account, your account and profile are stored with Supabase, in its Frankfurt data centre in the EU, on the
-    network's behalf. Supabase checks your password and keeps only a secure (salted, hashed) version of it; nobody,
-    including the committee, can see your password. Your name, username and email are needed to run your account;
+  <p>If you create a free account, your account and profile are kept on the network's own server, a computer run by
+    the student committee in Liverpool, reached over an encrypted (HTTPS) connection. Everything in your account is
+    stored encrypted. Your password is kept only as a secure, one-way (salted, hashed) version; nobody,
+    including the committee, can see it. Your browser keeps a sign-in token, not your password, until you sign out. Your name, username and email are needed to run your account;
     everything else in your profile is optional, and each field says what it's used for. Dietary and access needs are
     kept only if you tick the box that allows it. Other members see you in the directory only if you choose to be listed,
     and then only the details listed there. The committee can see member profiles in order to run the network, and never
@@ -1582,14 +1587,10 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         print("Sources with errors (their items are missing this week):", ", ".join(errors))
 
 
-SUPABASE_JS = ("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
-               "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o")
-
-
 def members_page() -> str:
-    url, key = CFG.get("supabase_url", "").rstrip("/"), CFG.get("supabase_anon_key", "")
+    api = members_api()
     head = page_head("Members", "Free membership: your profile, suggestions picked for you, member exclusives and the members' directory.")
-    if not (url.startswith("https://") and key):
+    if not api:
         body = head + """<section class="section"><div class="wrap"><div class="locked">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z"/></svg>
   <div><h2>Member accounts are coming soon</h2><p>Soon you'll be able to create a free account, keep your profile and choices,
@@ -1672,7 +1673,7 @@ def members_page() -> str:
 </form>"""
 
     body = head + f"""
-<section class="section"><div class="wrap members" data-members data-url="{esc(url)}" data-key="{esc(key)}">
+<section class="section"><div class="wrap members" data-members data-api="{esc(api)}">
   <div data-state="out" class="signin-grid">
     <p class="form-msg hidden" role="status" data-out-msg></p>
     <div class="tabs" role="tablist" data-tabs>
@@ -1692,10 +1693,11 @@ def members_page() -> str:
       <label class="field"><span>Username</span><input name="username" maxlength="30" autocomplete="username" required>
         <small class="why-field" data-username-msg>3 to 30 letters, numbers, dots, dashes or underscores. Fixed once chosen.</small></label>
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required>
-        <small class="why-field">You sign in with this. We'll send a link to confirm it.</small></label>
+        <small class="why-field">You sign in with this.</small></label>
       <label class="field"><span>Password</span><input name="password" type="password" minlength="10" autocomplete="new-password" required>
         <small class="why-field">At least 10 characters. A few random words works well.</small></label>
       <label class="field"><span>Password again</span><input name="password2" type="password" minlength="10" autocomplete="new-password" required></label>
+      <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="agree"><input type="checkbox" name="agree" required> <span>I've read the <a href="privacy.html#members">privacy notice</a>
         and I'm happy for the network to keep my account details.</span></label>
       <div class="actions"><button class="btn btn-navy" type="submit">Create my account</button></div>
@@ -1718,6 +1720,8 @@ def members_page() -> str:
 
   <div data-state="in" class="hidden">
     <div class="member-top"><h2>Hello, <span data-hello></span></h2><button class="btn btn-line" type="button" data-signout>Sign out</button></div>
+    <p class="note hidden" data-pending>Welcome! Your profile is ready to fill in now. The directory and member exclusives open once the
+      committee has approved your account, which we do every few days.</p>
     <div class="tabs" role="tablist" data-tabs>
       <button type="button" role="tab" data-tab="profile" aria-selected="true">Your profile</button>
       <button type="button" role="tab" data-tab="foryou" aria-selected="false">For you</button>
@@ -1737,25 +1741,24 @@ def members_page() -> str:
       <p>Signed in as <strong data-email-now></strong>.</p>
       <form class="mailform auth" data-email-change novalidate><h3>Change email</h3>
         <label class="field"><span>New email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Your password</span><input name="password" type="password" autocomplete="current-password" required></label>
         <div class="actions"><button class="btn btn-line" type="submit">Change email</button></div><p class="form-msg hidden" role="status" data-msg></p></form>
       <form class="mailform auth" data-pass-change novalidate><h3>Change password</h3>
+        <label class="field"><span>Current password</span><input name="current" type="password" autocomplete="current-password" required></label>
         <label class="field"><span>New password</span><input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
         <div class="actions"><button class="btn btn-line" type="submit">Change password</button></div><p class="form-msg hidden" role="status" data-msg></p></form>
       <div class="mailform auth"><h3>Your data</h3><p>Download everything we hold about you, as a file.</p>
         <div class="actions"><button class="btn btn-line" type="button" data-download>Download my data</button></div></div>
       <form class="mailform auth danger" data-delete novalidate><h3>Delete my account</h3>
-        <p>This deletes your account and profile straight away, and can't be undone. Type your username to confirm.</p>
-        <label class="field"><span>Username</span><input name="confirm" autocomplete="off" required></label>
+        <p>This deletes your account and profile straight away, and can't be undone. Enter your password to confirm.</p>
+        <label class="field"><span>Your password</span><input name="password" type="password" autocomplete="current-password" required></label>
         <div class="actions"><button class="btn btn-line" type="submit">Delete my account</button></div><p class="form-msg hidden" role="status" data-msg></p></form>
     </div>
   </div>
   <noscript><p class="note">The members' area needs JavaScript.</p></noscript>
 </div></section>
-<script src="{SUPABASE_JS[0]}" integrity="{SUPABASE_JS[1]}" crossorigin="anonymous" defer></script>
 <script src="assets/members.js?v={asset_v('members.js')}" defer></script>"""
-    csp = CSP.replace("script-src 'self'", "script-src 'self' https://cdn.jsdelivr.net") \
-             .replace("connect-src 'self'", f"connect-src 'self' {url}")
-    return layout("members.html", "Members", body, "Your free members' account: profile, suggestions, exclusives and directory.", "members.html", csp=csp)
+    return layout("members.html", "Members", body, "Your free members' account: profile, suggestions, exclusives and directory.", "members.html")
 
 
 def committee_section() -> str:

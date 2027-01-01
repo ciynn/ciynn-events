@@ -1,6 +1,6 @@
 // Chadwick Institute Young Nuclear Network website: menu, list filters, search and copy buttons.
 // No tracking, no cookies, and nothing is sent anywhere. Local storage holds only the For you choices and, for
-// members, the sign-in session that Supabase saves; this file only reads that session to show the profile button.
+// members, the sign-in token members.js saves; this file only reads it to show the profile button.
 (function () {
   'use strict';
 
@@ -11,13 +11,12 @@
     var s = null, me = {};
     try { s = JSON.parse(localStorage.getItem(join.dataset.auth)); } catch (e) {}
     try { me = JSON.parse(localStorage.getItem('ciynn-me')) || {}; } catch (e) {}
-    var signedIn = !!(s && (s.refresh_token || (s.expires_at && s.expires_at * 1000 > Date.now())));
+    var signedIn = !!(s && s.token && s.expires * 1000 > Date.now());
     join.textContent = '';
     join.classList.toggle('me', signedIn);
     if (join.dataset.href) join.setAttribute('href', signedIn ? join.dataset.href.replace(/join(\.html)?$/, 'members') : join.dataset.href);
     if (!signedIn) { join.textContent = join.dataset.label; join.removeAttribute('aria-label'); return; }
-    var meta = (s.user && s.user.user_metadata) || {};
-    var name = me.name || meta.full_name || meta.username || '';
+    var name = me.name || '';
     var first = name.split(' ')[0] || 'My profile';
     var initials = name.split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase() || '?';
     var av = document.createElement('span'); av.className = 'avatar'; av.setAttribute('aria-hidden', 'true'); av.textContent = initials;

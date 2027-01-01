@@ -6,6 +6,9 @@ it to the internet over HTTPS, so nothing else on the machine is reachable.
 
     POST /api/submit   {"form": "join", "fields": {...}, "website": "", "ms": 5400}  -> {"ok": true}
     GET  /api/health   -> {"ok": true}
+    /api/members/...   member accounts (members.py)
+
+Form answers are encrypted before they are stored (vault.py); read them with export.py.
 
 Protection: only the website's own address may call it (CORS), bodies are capped at 64 KB, a hidden "website"
 box catches bots, forms sent within 3 seconds of the page opening are refused, and each address may send at most
@@ -24,6 +27,9 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import members
+import vault
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 DB = DATA / "forms.db"
@@ -33,6 +39,7 @@ FORM_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{1,60}$")
 EMAIL = re.compile(r"^[^@\s]{1,80}@[^@\s]{1,120}\.[^@\s]{2,20}$")
 MAX_BODY, MAX_FIELDS, MAX_KEY, MAX_VALUE = 64 * 1024, 40, 200, 6000
 RATE, WINDOW = 12, 3600
+LIMITS = {"form": (12, 3600), "signup": (5, 3600), "login": (20, 900), "name": (60, 900), "forgot": (5, 3600), "reset": (10, 900)}
 
 DATA.mkdir(mode=0o700, exist_ok=True)
 SALT_FILE = DATA / "salt"
@@ -56,16 +63,17 @@ with db() as c:
 DB.chmod(0o600)
 
 
-def too_many(who: str) -> bool:
-    now = time.time()
+def too_many(who: str, bucket: str = "form") -> bool:
+    rate, window = LIMITS[bucket]
+    key, now = bucket + who, time.time()
     with lock:
-        recent = [t for t in hits.get(who, []) if now - t < WINDOW]
+        recent = [t for t in hits.get(key, []) if now - t < window]
         recent.append(now)
-        hits[who] = recent
-        if len(hits) > 5000:                      # forget old callers
-            for k in [k for k, v in hits.items() if now - v[-1] > WINDOW]:
+        hits[key] = recent
+        if len(hits) > 20000:                     # forget old callers
+            for k in [k for k, v in hits.items() if now - v[-1] > 3600]:
                 del hits[k]
-        return len(recent) > RATE
+        return len(recent) > rate
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -80,15 +88,18 @@ class Handler(BaseHTTPRequestHandler):
         if origin in ORIGINS:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
-            self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
             self.send_header("Access-Control-Max-Age", "86400")
 
-    def reply(self, code: int, obj: dict):
-        body = json.dumps(obj).encode()
+    def reply(self, code: int, obj, extra: dict | None = None):
+        body = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
         self.send_response(code)
         self.cors()
-        self.send_header("Content-Type", "application/json")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        if "Content-Type" not in (extra or {}):
+            self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
@@ -96,18 +107,31 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_OPTIONS(self):
-        if self.path == "/api/submit" and self.headers.get("Origin", "") in ORIGINS:
+        if (self.path == "/api/submit" or self.path.startswith("/api/members/")) and self.headers.get("Origin", "") in ORIGINS:
             self.send_response(204)
             self.cors()
             self.end_headers()
         else:
             self.reply(404, {"ok": False})
 
+    def visitor(self) -> str:
+        ip = (self.headers.get("X-Forwarded-For", "").split(",")[0].strip() or self.client_address[0])
+        return hashlib.sha256((SALT + ip).encode()).hexdigest()[:16]
+
+    def members(self, method: str, body: dict):
+        if self.headers.get("Origin", "") not in ORIGINS:
+            return self.reply(403, {"ok": False, "error": "origin"})
+        who = self.visitor()
+        code, obj, extra = members.handle(method, self.path, self.headers, body, lambda bucket: too_many(who, bucket))
+        self.reply(code, obj, extra)
+
     def do_GET(self):
+        if self.path.startswith("/api/members/"):
+            return self.members("GET", {})
         self.reply(200, {"ok": True}) if self.path == "/api/health" else self.reply(404, {"ok": False})
 
     def do_POST(self):
-        if self.path != "/api/submit":
+        if self.path != "/api/submit" and not self.path.startswith("/api/members/"):
             return self.reply(404, {"ok": False})
         if self.headers.get("Origin", "") not in ORIGINS:
             return self.reply(403, {"ok": False, "error": "origin"})
@@ -117,8 +141,14 @@ class Handler(BaseHTTPRequestHandler):
             n = 0
         if n <= 0 or n > MAX_BODY:
             return self.reply(413, {"ok": False, "error": "size"})
-        ip = (self.headers.get("X-Forwarded-For", "").split(",")[0].strip() or self.client_address[0])
-        who = hashlib.sha256((SALT + ip).encode()).hexdigest()[:16]
+        if self.path.startswith("/api/members/"):
+            try:
+                body = json.loads(self.rfile.read(n))
+                assert isinstance(body, dict)
+            except Exception:
+                return self.reply(400, {"ok": False, "error": "format"})
+            return self.members("POST", body)
+        who = self.visitor()
         if too_many(who):
             return self.reply(429, {"ok": False, "error": "busy"})
         try:
@@ -142,12 +172,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {"ok": False, "error": "email"})
         with db() as con:
             con.execute("insert into submissions (created_utc, form, data, who) values (?, ?, ?, ?)",
-                        (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), form, json.dumps(clean, ensure_ascii=False), ""))   # the address hash stays in memory only
+                        (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), form, vault.seal(clean, "form:" + form), ""))   # the address hash stays in memory only
         self.log_message("stored %s (visitor address %s)", form, "passed through" if self.headers.get("X-Forwarded-For") else "not passed")
         self.reply(200, {"ok": True})
 
 
 if __name__ == "__main__":
+    vault.load_keys()                             # stop now, clearly, if the key file is missing
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     srv.daemon_threads = True
     print(f"ciynn-forms listening on 127.0.0.1:{PORT}", flush=True)

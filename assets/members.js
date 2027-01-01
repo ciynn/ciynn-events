@@ -1,36 +1,44 @@
-// Members' area: accounts (Supabase Auth), profile, For you, member exclusives, directory and account controls.
-// Passwords never touch this website: Supabase checks them and keeps only salted hashes. Every query runs with
-// the member's own session, and the database's row-level security decides what they may see (supabase/schema.sql).
+// Members' area: accounts, profile, For you, member exclusives, directory and account controls.
+// Everything goes to the network's own server on the p520 (forms_server/members.py), over HTTPS. It keeps passwords
+// only as scrypt hashes and encrypts every account at rest. This browser keeps only a session token.
 (function () {
   'use strict';
   var box = document.querySelector('[data-members]');
-  if (!box || !window.supabase) return;
-  var sb = window.supabase.createClient(box.dataset.url, box.dataset.key, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
-  });
+  if (!box || !box.dataset.api) return;
+  var API = box.dataset.api;
   var $ = function (sel, el) { return (el || box).querySelector(sel); };
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || box).querySelectorAll(sel)); };
-  var KEY = 'ciynn-for-you';
+  var KEY = 'ciynn-for-you', SESSION = 'ciynn-session';
   var ROLE = { undergraduate: 'undergrad', msc: 'undergrad', pgr: 'pgr', postdoc: 'postdoc', staff: 'staff', industry: 'industry' };
-  var profile = null, user = null;
+  var profile = null, account = null, opened = Date.now();
 
+  function session() { try { var s = JSON.parse(localStorage.getItem(SESSION)); return s && s.expires * 1000 > Date.now() ? s : null; } catch (e) { return null; } }
+  function setSession(r) { try { if (r && r.token) localStorage.setItem(SESSION, JSON.stringify({ token: r.token, expires: r.expires })); else localStorage.removeItem(SESSION); } catch (e) {} }
+  function api(method, route, body) {
+    var s = session(), headers = { 'Content-Type': 'application/json' };
+    if (s) headers.Authorization = 'Bearer ' + s.token;
+    return fetch(API + route, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, credentials: 'omit' })
+      .then(function (r) {
+        if (route === 'file' || /^file\?/.test(route)) return r.ok ? r.blob() : Promise.reject({ message: 'Couldn’t download that file.' });
+        return r.json().then(function (j) {
+          if (r.status === 401 && j.error === 'signed-out') { setSession(null); }
+          return r.ok ? j : Promise.reject(j);
+        });
+      }, function () { return Promise.reject({ message: 'Couldn’t reach the members’ server. Please try again in a minute.' }); });
+  }
   function setMe(p) {                                          // the header shows the signed-in member's name
     try { if (p) localStorage.setItem('ciynn-me', JSON.stringify({ name: p.full_name || p.username || '' })); else localStorage.removeItem('ciynn-me'); } catch (e) {}
     document.dispatchEvent(new Event('ciynn-auth'));
   }
   function say(el, text, bad) { el.textContent = text; el.classList.toggle('bad', !!bad); el.classList.remove('hidden'); }
-  function show(state) { $$('[data-state]').forEach(function (s) { s.classList.toggle('hidden', s.dataset.state !== state); }); }
+  function sayErr(el) { return function (e) { say(el, (e && e.message) || 'Something went wrong. Please try again.', true); }; }
+  function show(state) {
+    $$('[data-state]').forEach(function (s) { s.classList.toggle('hidden', s.dataset.state !== state); });
+    var si = $('[data-tab="signin"]');
+    if (state === 'out' && si && location.hash !== '#create') si.click();          // signed out: back to the Sign in tab
+  }
   function local() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function setLocal(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
-  function friendly(err) {
-    var m = (err && err.message) || String(err);
-    if (/Invalid login/i.test(m)) return 'That email and password don’t match an account. Check them, or reset your password.';
-    if (/Email not confirmed/i.test(m)) return 'Please confirm your email first: open the link we sent you.';
-    if (/rate limit|too many/i.test(m)) return 'Too many attempts. Please wait a few minutes and try again.';
-    if (/password/i.test(m) && /characters|weak|short/i.test(m)) return 'Choose a longer password: at least 10 characters.';
-    if (/already registered|already been registered/i.test(m)) return 'There’s already an account with that email. Sign in, or reset your password.';
-    return m;
-  }
 
   // ---------------------------------------------------------------- tabs (sign in / create account, member sections)
   $$('[data-tab]').forEach(function (t) {
@@ -44,21 +52,18 @@
   });
   if (location.hash === '#create') { var c = $('[data-tab="create"]'); if (c) c.click(); }
 
-  // ---------------------------------------------------------------- sign in, create account, reset password
+  // ---------------------------------------------------------------- sign in, create account, forgotten password
   $('[data-signin]').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = ev.target, msg = $('[data-msg]', f);
-    sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (r) {
-      if (r.error) say(msg, friendly(r.error), true);
-    });
+    api('POST', 'login', { email: f.email.value.trim(), password: f.password.value })
+      .then(function (r) { setSession(r); f.reset(); start(); }, sayErr(msg));
   });
   var uname = $('[data-create] [name="username"]'), unameMsg = $('[data-username-msg]');
   uname.addEventListener('change', function () {
     var v = uname.value.trim();
     if (!/^[A-Za-z0-9_.-]{3,30}$/.test(v)) { say(unameMsg, '3 to 30 letters, numbers, dots, dashes or underscores.', true); return; }
-    sb.rpc('username_available', { name: v }).then(function (r) {
-      if (!r.error) say(unameMsg, r.data ? 'That username is free.' : 'That username is taken.', !r.data);
-    });
+    api('POST', 'username', { name: v }).then(function (r) { say(unameMsg, r.free ? 'That username is free.' : 'That username is taken.', !r.free); }, function () {});
   });
   $('[data-create]').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -67,32 +72,26 @@
     if (f.password.value.length < 10) { say(msg, 'Choose a password of at least 10 characters.', true); return; }
     if (!/^[A-Za-z0-9_.-]{3,30}$/.test(f.username.value.trim())) { say(msg, 'Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.', true); return; }
     if (!f.agree.checked) { say(msg, 'Please agree to the privacy notice to create an account.', true); return; }
-    sb.rpc('username_available', { name: f.username.value.trim() }).then(function (r) {
-      if (r.data === false) { say(msg, 'That username is taken. Try another.', true); return; }
-      return sb.auth.signUp({
-        email: f.email.value.trim(), password: f.password.value,
-        options: { data: { username: f.username.value.trim(), full_name: f.full_name.value.trim() },
-                   emailRedirectTo: location.origin + location.pathname }
-      }).then(function (r2) {
-        if (r2.error) say(msg, friendly(r2.error), true);
-        else { f.reset(); say(msg, 'Nearly there: we’ve emailed you a link. Open it to confirm your email, then sign in.'); }
-      });
-    });
+    api('POST', 'signup', { email: f.email.value.trim(), password: f.password.value, username: f.username.value.trim(),
+                            full_name: f.full_name.value.trim(), agree: true, website: f.website ? f.website.value : '', ms: Date.now() - opened })
+      .then(function (r) { if (!r.token) { say(msg, 'Thanks.'); return; } setSession(r); f.reset(); start(); }, sayErr(msg));
   });
   $('[data-forgot]').addEventListener('click', function () {
     var f = $('[data-signin]'), msg = $('[data-msg]', f), email = f.email.value.trim();
     if (!email) { say(msg, 'Type your email above first, then choose “Forgotten your password?” again.', true); return; }
-    sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }).then(function () {
-      say(msg, 'If there’s an account for that email, we’ve sent a link to choose a new password.');
-    });
+    api('POST', 'forgot', { email: email }).then(function () {
+      say(msg, 'Thanks. If there’s an account for that email, the committee will email you a link to choose a new password, usually within a day.');
+    }, sayErr(msg));
   });
+  var resetToken = (location.hash.match(/^#reset=([A-Za-z0-9_-]{20,})$/) || [])[1];
   $('[data-newpass]').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = ev.target, msg = $('[data-msg]', f);
     if (f.password.value.length < 10) { say(msg, 'Choose a password of at least 10 characters.', true); return; }
-    sb.auth.updateUser({ password: f.password.value }).then(function (r) {
-      if (r.error) say(msg, friendly(r.error), true); else { say(msg, 'Password changed.'); setTimeout(function () { start(); }, 900); }
-    });
+    api('POST', 'reset', { token: resetToken, password: f.password.value }).then(function (r) {
+      setSession(r); history.replaceState(null, '', location.pathname); resetToken = null;
+      say(msg, 'Password changed.'); setTimeout(start, 900);
+    }, sayErr(msg));
   });
 
   // ---------------------------------------------------------------- the signed-in area
@@ -119,7 +118,6 @@
     });
     Object.keys(lists).forEach(function (k) { out[k] = lists[k]; });
     if (!out.needs_consent) { out.dietary = null; out.accessibility = null; }
-    if (!out.full_name) out.full_name = profile.full_name;
     delete out.username;                                       // usernames are fixed once chosen
     return out;
   }
@@ -130,17 +128,16 @@
   $('[name="needs_consent"]', PF).addEventListener('change', toggleNeeds);
 
   function syncForYou(p) {                                    // the profile's choices drive suggestions site-wide
-    var l = local();
-    var model = (p.for_you && p.for_you.model) || l.model;
+    var l = local(), fy = p.for_you || {};
     var merged = { v: 1, interests: p.interests || [], travel: p.travel || 'anywhere', role: ROLE[p.status] || '',
-                   learn: p.for_you && p.for_you.learn !== undefined ? p.for_you.learn : !!l.learn, model: model };
+                   learn: fy.learn !== undefined ? fy.learn : !!l.learn, model: fy.model || l.model };
     setLocal(merged);
     return merged;
   }
   function saveForYou() {                                     // and what the browser has learned goes back to the profile
-    if (!user) return Promise.resolve();
+    if (!profile || !session()) return Promise.resolve();
     var l = local();
-    return sb.from('profiles').update({ for_you: { learn: !!l.learn, model: l.model || null } }).eq('id', user.id);
+    return api('POST', 'profile', { profile: { for_you: { learn: !!l.learn, model: l.model || null } } }).catch(function () {});
   }
 
   PF.addEventListener('submit', function (ev) {
@@ -148,18 +145,24 @@
     var msg = $('[data-msg]', PF), data = collect();
     data.for_you = { learn: $('[name="learn_toggle"]', PF).checked, model: local().model || null };
     delete data.learn_toggle;
-    sb.from('profiles').update(data).eq('id', user.id).select().single().then(function (r) {
-      if (r.error) { say(msg, 'Couldn’t save: ' + friendly(r.error), true); return; }
-      profile = r.data; syncForYou(profile); setMe(profile); say(msg, 'Saved.');
-    });
+    api('POST', 'profile', { profile: data }).then(function (r) {
+      profile = r.profile; syncForYou(profile); setMe(profile); say(msg, 'Saved.');
+    }, function (e) { say(msg, 'Couldn’t save: ' + ((e && e.message) || 'please try again.'), true); });
   });
 
+  function pendingNote(list, e) {
+    list.innerHTML = '';
+    var p = document.createElement('p'); p.className = 'empty';
+    p.textContent = (e && e.error === 'pending') ? 'This opens once the committee has approved your account. We check new accounts every few days.'
+      : ((e && e.message) || 'Couldn’t load this. Please try again.');
+    list.appendChild(p);
+  }
   function loadExclusives() {
     var list = $('[data-exclusives]');
-    sb.from('exclusives').select('*').order('published_at', { ascending: false }).then(function (r) {
+    api('GET', 'exclusives').then(function (r) {
       list.textContent = '';
-      if (r.error || !r.data.length) { list.innerHTML = '<p class="empty">Nothing here yet. Member exclusives (recordings, slides, early places and offers) will appear here.</p>'; return; }
-      r.data.forEach(function (x) {
+      if (!r.items.length) { list.innerHTML = '<p class="empty">Nothing here yet. Member exclusives (recordings, slides, early places and offers) will appear here.</p>'; return; }
+      r.items.forEach(function (x) {
         var a = document.createElement('article'); a.className = 'paper';
         var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = x.kind; a.appendChild(tag);
         var h = document.createElement('h3'); h.textContent = x.title; a.appendChild(h);
@@ -168,24 +171,29 @@
         var go = document.createElement('p');
         if (x.link && /^https:\/\//.test(x.link)) {
           var l = document.createElement('a'); l.href = x.link; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.textContent = 'Open'; go.appendChild(l);
-        } else if (x.file_path) {
+        } else if (x.file) {
           var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-line'; btn.textContent = 'Download';
           btn.addEventListener('click', function () {
-            sb.storage.from('exclusives').createSignedUrl(x.file_path, 300).then(function (u) { if (u.data) window.open(u.data.signedUrl, '_blank', 'noopener'); });
+            btn.disabled = true;
+            api('GET', 'file?id=' + x.id).then(function (blob) {
+              var d = document.createElement('a'); d.href = URL.createObjectURL(blob); d.download = x.file; d.click();
+              setTimeout(function () { URL.revokeObjectURL(d.href); }, 4000);
+            }, function (e) { alert(e.message); }).then(function () { btn.disabled = false; });
           });
           go.appendChild(btn);
         }
         a.appendChild(go); list.appendChild(a);
       });
-    });
+    }, function (e) { pendingNote(list, e); });
   }
 
-  var dirData = [];
+  var dirData = null;
   function loadDirectory() {
-    if (dirData.length) return;
-    sb.from('directory').select('*').order('full_name').then(function (r) { dirData = r.data || []; drawDirectory(); });
+    if (dirData) return;
+    api('GET', 'directory').then(function (r) { dirData = r.people; drawDirectory(); }, function (e) { pendingNote($('[data-directory]'), e); });
   }
   function drawDirectory() {
+    if (!dirData) return;
     var list = $('[data-directory]'), q = ($('[data-dir-search]').value || '').toLowerCase();
     var STATUS = { undergraduate: 'Undergraduate', msc: 'MSc student', pgr: 'PhD student', postdoc: 'Postdoc', staff: 'Staff', industry: 'Industry', other: '' };
     var MENTOR = { want: 'Would like a mentor', offer: 'Happy to mentor', both: 'Would like a mentor and happy to mentor' };
@@ -208,61 +216,61 @@
   }
   $('[data-dir-search]').addEventListener('input', drawDirectory);
 
-  // account: download my data, change email, sign out, delete
+  // account: download my data, change email or password, sign out, delete
   $('[data-download]').addEventListener('click', function () {
-    var blob = new Blob([JSON.stringify({ account: { email: user.email, created: user.created_at }, profile: profile }, null, 2)], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ account: account, profile: profile }, null, 2)], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-ciynn-data.json'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   });
   $('[data-email-change]').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var f = ev.target, msg = $('[data-msg]', f);
-    sb.auth.updateUser({ email: f.email.value.trim() }, { emailRedirectTo: location.origin + location.pathname }).then(function (r) {
-      say(msg, r.error ? friendly(r.error) : 'Check both inboxes: we’ve sent links to confirm the change.', !!r.error);
-    });
+    var f = ev.target, msg = $('[data-msg]', f), email = f.email.value.trim();
+    api('POST', 'email', { email: email, password: f.password.value }).then(function () {
+      f.reset(); account.email = email; $('[data-email-now]').textContent = email; say(msg, 'Email changed. Sign in with the new one from now on.');
+    }, sayErr(msg));
   });
   $('[data-pass-change]').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = ev.target, msg = $('[data-msg]', f);
     if (f.password.value.length < 10) { say(msg, 'Choose a password of at least 10 characters.', true); return; }
-    sb.auth.updateUser({ password: f.password.value }).then(function (r) { f.reset(); say(msg, r.error ? friendly(r.error) : 'Password changed.', !!r.error); });
+    api('POST', 'password', { current: f.current.value, password: f.password.value }).then(function (r) {
+      setSession(r); f.reset(); say(msg, 'Password changed. Any other devices have been signed out.');
+    }, sayErr(msg));
   });
   $$('[data-signout]').forEach(function (b) {
-    b.addEventListener('click', function () { saveForYou().then(function () { return sb.auth.signOut(); }); });
+    b.addEventListener('click', function () {
+      saveForYou().then(function () { return api('POST', 'logout', {}).catch(function () {}); })
+        .then(function () { setSession(null); profile = null; setMe(null); show('out'); });
+    });
   });
   $('[data-delete]').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = ev.target, msg = $('[data-msg]', f);
-    if (f.confirm.value.trim().toLowerCase() !== String(profile.username).toLowerCase()) { say(msg, 'Type your username exactly to confirm.', true); return; }
-    sb.rpc('delete_my_account').then(function (r) {
-      if (r.error) { say(msg, friendly(r.error), true); return; }
+    api('POST', 'delete', { password: f.password.value }).then(function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
-      setMe(null);
-      sb.auth.signOut().then(function () { show('out'); say($('[data-out-msg]'), 'Your account and everything in it have been deleted.'); });
-    });
+      setSession(null); profile = null; setMe(null); show('out');
+      say($('[data-out-msg]'), 'Your account and everything in it have been deleted.');
+    }, sayErr(msg));
   });
 
   // ---------------------------------------------------------------- start
   function start() {
-    sb.auth.getSession().then(function (r) {
-      var s = r.data && r.data.session;
-      if (!s) { user = null; profile = null; setMe(null); show('out'); return; }
-      user = s.user;
-      sb.from('profiles').select('*').eq('id', user.id).single().then(function (p) {
-        if (p.error) { show('out'); say($('[data-out-msg]'), 'Signed in, but your profile couldn’t be loaded. Please try again shortly.', true); return; }
-        profile = p.data; fill(profile); setMe(profile);
-        var merged = syncForYou(profile);
-        $('[name="learn_toggle"]', PF).checked = !!merged.learn;
-        $('[data-email-now]').textContent = user.email;
-        show('in');
-        saveForYou();
-      });
+    if (resetToken) { show('recover'); return; }
+    if (!session()) { profile = null; setMe(null); show('out'); return; }
+    api('GET', 'me').then(function (r) {
+      profile = r.profile; account = r.account; fill(profile); setMe(profile);
+      var merged = syncForYou(profile);
+      $('[name="learn_toggle"]', PF).checked = !!merged.learn;
+      $('[data-email-now]').textContent = account.email;
+      $$('[data-pending]').forEach(function (el) { el.classList.toggle('hidden', !!account.approved); });
+      dirData = null;
+      show('in');
+      saveForYou();
+    }, function (e) {
+      if (!session()) { setMe(null); show('out'); return; }
+      show('out'); say($('[data-out-msg]'), (e && e.message) || 'Couldn’t load your profile. Please try again shortly.', true);
     });
   }
-  sb.auth.onAuthStateChange(function (event) {
-    if (event === 'PASSWORD_RECOVERY') { show('recover'); return; }
-    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') start();
-  });
   window.addEventListener('pagehide', saveForYou);
   start();
 })();

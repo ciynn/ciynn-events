@@ -5,7 +5,10 @@ Export the website's form responses to CSV, one file per form, in exports/ (next
     python3 export.py join         one form
     python3 export.py --summary    how many responses each form has, and the latest
 
+    python3 export.py --clean      delete the exported CSVs again
+
 Run it on the p520 (ssh remote-pc), or from anywhere: ssh remote-pc 'python3 ~/ciynn_forms/export.py --summary'
+Responses are stored encrypted (vault.py); the CSVs this writes are readable, so delete them (--clean) when done.
 """
 import csv
 import json
@@ -13,8 +16,16 @@ import sqlite3
 import sys
 from pathlib import Path
 
+import vault
+
 HERE = Path(__file__).resolve().parent
 con = sqlite3.connect(HERE / "data" / "forms.db")
+out = HERE / "exports"
+if "--clean" in sys.argv:
+    for f in out.glob("*.csv"):
+        f.unlink()
+        print("deleted", f)
+    sys.exit()
 rows = con.execute("select id, created_utc, form, data from submissions order by id").fetchall()
 
 if "--summary" in sys.argv:
@@ -28,12 +39,11 @@ if "--summary" in sys.argv:
     sys.exit()
 
 want = set(a for a in sys.argv[1:] if not a.startswith("-"))
-out = HERE / "exports"
 out.mkdir(mode=0o700, exist_ok=True)
 by_form: dict[str, list] = {}
 for rid, when, form, data in rows:
     if not want or form in want:
-        by_form.setdefault(form, []).append((rid, when, json.loads(data)))
+        by_form.setdefault(form, []).append((rid, when, vault.unseal(data, "form:" + form) if data.startswith(vault.PREFIX) else json.loads(data)))
 for form, items in by_form.items():
     cols = list(dict.fromkeys(k for _, _, d in items for k in d))
     path = out / f"{form}.csv"
