@@ -1476,7 +1476,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
                 ("Employers across the North West nuclear cluster", "https://nwna.co.uk/")]
     aim_list = "".join(f"<li><strong>{esc(t_)}</strong><span>{esc(d_)}</span></li>" for t_, d_ in aims)
     partner_list = "".join(f'<li><a href="{esc(u)}"{ext(u)}>{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in partners)
-    ab = page_head("About the network", f"{esc(CFG['tagline'])}", tabs_for="about.html")
+    ab = page_head("About the network", f"{esc(CFG['tagline'])}", tabs_for="about.html").replace("</div></section>", social_links() + "</div></section>", 1)
     ab += f"""
 <section class="section"><div class="wrap about-intro">
   <p class="about-lede">Nuclear researchers at Liverpool sit across Physics, Engineering, Chemistry, Environmental Sciences,
@@ -1503,13 +1503,13 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     <ul class="partner-list">{partner_list}</ul></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band contact-band"><div class="wrap">
   <div><h2>{TRAIL}Get in touch</h2>
-    <p>Questions, ideas, or want to help run something? Email us, or find us on Instagram and LinkedIn.</p>
-    <div class="about-contact">{email_block()}</div></div>
-  <div class="actions">{social_links("social")}
-    <a class="btn btn-line" href="{CFG['linktree']}"{ext(CFG['linktree'])}>Instagram and more</a>
-    <a class="btn btn-line" href="partners.html">Work with us</a></div>
+    <p>Questions, ideas, or want to help run something? Email us, or message us on LinkedIn, WhatsApp or Instagram
+      (links at the top of this page).</p></div>
+  <div class="contact-side">{email_block()}
+    <div class="actions"><a class="btn btn-line" href="{CFG['linktree']}"{ext(CFG['linktree'])}>Instagram and more</a>
+      <a class="btn btn-line" href="partners.html">Work with us</a></div></div>
 </div></section>"""
     write("about.html", layout("about.html", "About", ab, "About the Chadwick Institute Young Nuclear Network: who we are, what we do and who we work with.", "about.html"))
 

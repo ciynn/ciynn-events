@@ -712,3 +712,12 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 .transcript li.now button { background: #fff; box-shadow: inset 3px 0 0 var(--gold, #E0B64A); }
 .transcript .tm { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .82rem; padding-top: 2px; }
 @media (max-width: 900px) { .player { grid-template-columns: minmax(0, 1fr); } .transcript { position: static; } .transcript ol { max-height: 50vh; } }
+
+/* About: Get in touch, with the email on one line and the buttons under it */
+.contact-band .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.contact-side { display: grid; gap: 16px; justify-items: start; }
+.contact-side .copy { flex-wrap: nowrap; max-width: 100%; }
+.contact-side .mail { min-width: 0; }
+.contact-side .mail-addr { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .contact-band .wrap { grid-template-columns: minmax(0, 1fr); } .contact-side .copy { flex-wrap: wrap; } }
+.page-head .social { margin-top: 20px; }
