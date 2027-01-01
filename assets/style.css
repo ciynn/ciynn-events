@@ -673,3 +673,42 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 .actions .social { margin: 0; }
 .foot-social { display: inline-flex; align-items: center; gap: 7px; }
 .foot-social svg { width: 16px; height: 16px; flex: none; }
+
+/* Talk recordings: cards on Resources, and the player page */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.talks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.talk-card a { display: grid; gap: 12px; color: inherit; text-decoration: none; }
+.talk-thumb { position: relative; display: block; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: var(--paper); }
+.talk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.talk-thumb .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(18, 26, 74, .85); }
+.talk-thumb .play::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
+.talk-thumb .len { position: absolute; right: 8px; bottom: 8px; background: rgba(18, 26, 74, .85); color: #fff; font-size: .78rem; padding: 2px 8px; border-radius: 4px; }
+.talk-card a:hover .play { background: var(--gold, #E0B64A); }
+.talk-card a:hover strong { text-decoration: underline; }
+.talk-txt { display: grid; gap: 4px; }
+.talk-txt strong { font-size: 1.08rem; line-height: 1.3; text-wrap: pretty; }
+
+.player { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 24px; align-items: start; }
+.player-main { display: grid; gap: 14px; }
+.player video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r); display: block; }
+.player[data-cap="s"] video::cue { font-size: 80%; }
+.player[data-cap="m"] video::cue { font-size: 100%; }
+.player[data-cap="l"] video::cue { font-size: 135%; }
+.player[data-cap="xl"] video::cue { font-size: 170%; }
+.player video::cue { background: rgba(0, 0, 0, .78); color: #fff; line-height: 1.35; }
+.player-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.player-bar label { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 600; }
+.player-bar select { font: inherit; font-weight: 400; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.player-bar .btn { padding: 8px 14px; }
+.transcript { border: 1px solid var(--line); border-radius: var(--rb); background: var(--paper); padding: 16px; display: grid; gap: 10px; position: sticky; top: 16px; }
+.transcript .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.transcript h2 { font-size: 1.15rem; }
+.transcript .follow { font-size: .85rem; display: inline-flex; gap: 6px; align-items: center; }
+.transcript .search input { width: 100%; }
+.transcript ol { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; position: relative; }
+.transcript li button { display: grid; grid-template-columns: 3.6em 1fr; gap: 8px; width: 100%; text-align: start; background: none; border: 0;
+  padding: 6px 8px; border-radius: 6px; font: inherit; font-size: .92rem; line-height: 1.45; color: var(--fg); cursor: pointer; }
+.transcript li button:hover { background: #fff; }
+.transcript li.now button { background: #fff; box-shadow: inset 3px 0 0 var(--gold, #E0B64A); }
+.transcript .tm { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .82rem; padding-top: 2px; }
+@media (max-width: 900px) { .player { grid-template-columns: minmax(0, 1fr); } .transcript { position: static; } .transcript ol { max-height: 50vh; } }

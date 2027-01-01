@@ -231,6 +231,84 @@ def social_links(cls: str = "social") -> str:
     return f'<p class="{cls}">{"".join(out)}</p>' if out else ""
 
 
+# ---------------------------------------------------------------------------- talk recordings (content/videos/)
+VIDEOS = CONTENT / "videos"
+SUB_LANGS = [("en", "English"), ("zh", "中文 (简体)"), ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"),
+             ("ar", "العربية"), ("hi", "हिन्दी")]
+
+
+def talks() -> list[dict]:
+    """The recorded talks (content/videos/videos.json), each with its video, poster and subtitle files."""
+    f = VIDEOS / "videos.json"
+    out = []
+    for v in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else []):
+        if (VIDEOS / f"{v['id']}.mp4").exists():
+            v["subs"] = [(c, n) for c, n in SUB_LANGS if (VIDEOS / f"{v['id']}.{c}.vtt").exists()]
+            v["mb"] = round((VIDEOS / f"{v['id']}.mp4").stat().st_size / 1e6)
+            out.append(v)
+    return out
+
+
+def video_minutes(v: dict) -> int:
+    """The talk's length, from the end of its last English subtitle (no video library needed)."""
+    f = VIDEOS / f"{v['id']}.en.vtt"
+    ends = re.findall(r"--> (\d+):(\d+):(\d+)", f.read_text(encoding="utf-8")) if f.exists() else []
+    return round((int(ends[-1][0]) * 3600 + int(ends[-1][1]) * 60 + int(ends[-1][2])) / 60) if ends else 0
+
+
+def talk_card(v: dict) -> str:
+    d = date_of(v["date"])
+    return (f'<article class="talk-card"><a href="talks/{esc(v["id"])}.html">'
+            f'<span class="talk-thumb"><img src="videos/{esc(v["id"])}.jpg" alt="" loading="lazy" decoding="async">'
+            f'<span class="play" aria-hidden="true"></span><span class="len">{video_minutes(v)} min</span></span>'
+            f'<span class="talk-txt"><strong>{esc(v["title"][:1].upper() + v["title"][1:])}</strong>'
+            f'<span class="muted small">{esc(v["speaker"])} · {fmt(d, False) if d else ""} · subtitles in {len(v["subs"])} languages</span></span></a></article>')
+
+
+def talk_page(v: dict):
+    vid = esc(v["id"])
+    tracks = "".join(f'<track kind="subtitles" src="../videos/{vid}.{c}.vtt" srclang="{c}" label="{esc(n)}"{" default" if c == "en" else ""}>'
+                     for c, n in v["subs"])
+    sub_opts = '<option value="">Off</option>' + "".join(
+        f'<option value="{c}">{esc(n)}{"" if c == "en" else " (machine translated)"}</option>' for c, n in v["subs"])
+    speeds = "".join(f'<option value="{x}">{x}×</option>' for x in ("0.5", "0.75", "1", "1.25", "1.5", "1.75", "2"))
+    title = v["title"][:1].upper() + v["title"][1:]
+    d = date_of(v["date"])
+    body = page_head(esc(title), f'{esc(v["speaker"])}: {esc(v["role"])}. {esc(v["event"])}.',
+                     crumb='<a class="crumb" href="../resources.html#talks">Talk recordings</a>')
+    body += f"""<section class="section"><div class="wrap player" data-player="{vid}" data-title="{esc(title)}" data-speaker="{esc(v['speaker'])}">
+  <div class="player-main">
+    <video controls preload="metadata" playsinline poster="../videos/{vid}.jpg" crossorigin="anonymous">
+      <source src="../videos/{vid}.mp4" type="video/mp4">{tracks}
+      <p>Your browser can't play this video. <a href="../videos/{vid}.mp4">Download it</a> instead.</p>
+    </video>
+    <div class="player-bar">
+      <button type="button" class="btn btn-line" data-back aria-label="Back 10 seconds">↺ 10s</button>
+      <button type="button" class="btn btn-line" data-fwd aria-label="Forward 10 seconds">10s ↻</button>
+      <label>Subtitles <select data-subs>{sub_opts}</select></label>
+      <label>Size <select data-capsize><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+      <label>Speed <select data-speed>{speeds}</select></label>
+      <button type="button" class="btn btn-gold hidden" data-resume>Resume at <span></span></button>
+    </div>
+    <p class="small muted">{esc(v["summary"])}</p>
+    <p class="small muted">Subtitles other than English are machine translated, so expect some mistakes. Shortcuts: space to play or pause,
+      J and L to skip 10 seconds, &lt; and &gt; to change speed, C for subtitles, F for full screen, M to mute.
+      <a href="../videos/{vid}.mp4" download>Download the video</a> ({v["mb"]} MB).</p>
+  </div>
+  <aside class="transcript">
+    <div class="t-head"><h2>Transcript</h2>
+      <label class="follow"><input type="checkbox" data-follow checked> Follow the talk</label></div>
+    <label class="search"><span class="visually-hidden">Search the transcript</span><input type="search" data-tsearch placeholder="Search the transcript"></label>
+    <span class="small muted" data-tcount></span>
+    <ol data-transcript><li class="muted">Loading the transcript.</li></ol>
+    <button type="button" class="link-btn" data-tdownload>Download the transcript</button>
+  </aside>
+</div></section>
+<script src="../assets/player.js?v={asset_v('player.js')}" defer></script>"""
+    write(f"talks/{v['id']}.html", layout(f"talks/{v['id']}.html", title, body,
+                                          f"Watch {title} by {v['speaker']}, with subtitles in {len(v['subs'])} languages.", "resources.html"))
+
+
 def accounts_on() -> bool:
     """Member accounts run on the p520 form server (forms_server/members.py), so they're on whenever it is."""
     return bool(forms_api())
@@ -1276,7 +1354,17 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
                          f'<h4><a href="{esc(r["url"])}"{ext(r["url"])}>{esc(r["title"])}</a></h4>'
                          f'<div class="meta"><span class="org">{esc(r["kind"])}</span><span>{esc(r["publisher"])}</span>{yr}</div>'
                          f'<p>{esc(r["what"])}</p></article>')
-    rs = page_head("Resources", "Laws, standards, strategies and data used across the nuclear industry.")
+    rs = page_head("Resources", "Recordings of our talks, and the laws, standards, strategies and data used across the nuclear industry.")
+    recorded = talks()
+    for v in recorded:
+        talk_page(v)
+    if recorded:
+        rs += f"""
+<section class="section" id="talks"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Talk recordings</h2></div>
+  <p class="lead-in">Watch our past talks, with subtitles in English and other languages, adjustable speed and a transcript you can search.</p>
+  <div class="talks">{"".join(talk_card(v) for v in recorded)}</div>
+</div></section>"""
     rs += f"""
 <section class="section"><div class="wrap" data-filter-list>
   <div class="tools">{chips([(gkey[g], g) for g in groups], "Show", "Everything")}
@@ -1854,6 +1942,12 @@ def main():
     shutil.copytree(HERE / "assets", OUT / "assets", dirs_exist_ok=True)
     if (CONTENT / "images").exists():
         shutil.copytree(CONTENT / "images", OUT / "images", dirs_exist_ok=True)
+    if VIDEOS.exists():                                  # talk recordings: video, poster and subtitle files
+        (OUT / "videos").mkdir(exist_ok=True)
+        for f in VIDEOS.iterdir():
+            if f.suffix in (".mp4", ".jpg", ".vtt") and not ((OUT / "videos" / f.name).exists()
+                                                           and (OUT / "videos" / f.name).stat().st_size == f.stat().st_size):
+                shutil.copy2(f, OUT / "videos" / f.name)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     (OUT / "events.json").write_text(json.dumps(
         {"scraped": dt.datetime.now().isoformat(timespec="minutes"), "errors": errors, "events": scraped, "opportunities": found_opps, "news": found_news},
