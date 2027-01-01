@@ -309,6 +309,16 @@ def talk_page(v: dict):
                                           f"Watch {title} by {v['speaker']}, with subtitles in {len(v['subs'])} languages.", "resources.html"))
 
 
+def nav_social() -> str:
+    """LinkedIn and WhatsApp in the header: logos only on wide screens, logo and name in the phone menu."""
+    out = ""
+    for key, svg, name in (("linkedin", LINKEDIN_SVG, "LinkedIn"), ("whatsapp", WHATSAPP_SVG, "WhatsApp group")):
+        if CFG.get(key):
+            out += (f'<a class="nav-social" href="{esc(CFG[key])}"{ext(CFG[key])} aria-label="{name}" title="{name}">'
+                    f'{svg}<span>{name}</span></a>')
+    return out
+
+
 def accounts_on() -> bool:
     """Member accounts run on the p520 form server (forms_server/members.py), so they're on whenever it is."""
     return bool(forms_api())
@@ -574,7 +584,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
   <div class="wrap">
     <a class="lockup" href="{root}index.html" aria-label="{esc(CFG['name'])}: home">{LOGO}<div><b>CHADWICK</b><span>YOUNG NUCLEAR NETWORK</span></div></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">{links}<a class="join" href="{root}{join_href}"{' aria-current="page"' if current == join_href else ""}{auth_attr}>{join_label}</a></nav>
+    <nav class="nav" id="nav" aria-label="Main">{links}{nav_social()}<a class="join" href="{root}{join_href}"{' aria-current="page"' if current == join_href else ""}{auth_attr}>{join_label}</a></nav>
   </div>
 </header>
 <main id="main">
@@ -1476,7 +1486,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
                 ("Employers across the North West nuclear cluster", "https://nwna.co.uk/")]
     aim_list = "".join(f"<li><strong>{esc(t_)}</strong><span>{esc(d_)}</span></li>" for t_, d_ in aims)
     partner_list = "".join(f'<li><a href="{esc(u)}"{ext(u)}>{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in partners)
-    ab = page_head("About the network", f"{esc(CFG['tagline'])}", tabs_for="about.html").replace("</div></section>", social_links() + "</div></section>", 1)
+    ab = page_head("About the network", f"{esc(CFG['tagline'])}", tabs_for="about.html")
     ab += f"""
 <section class="section"><div class="wrap about-intro">
   <p class="about-lede">Nuclear researchers at Liverpool sit across Physics, Engineering, Chemistry, Environmental Sciences,
@@ -1506,7 +1516,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 <section class="band contact-band"><div class="wrap">
   <div><h2>{TRAIL}Get in touch</h2>
     <p>Questions, ideas, or want to help run something? Email us, or message us on LinkedIn, WhatsApp or Instagram
-      (links at the top of this page).</p></div>
+      (their logos are at the top of every page).</p></div>
   <div class="contact-side">{email_block()}
     <div class="actions"><a class="btn btn-line" href="{CFG['linktree']}"{ext(CFG['linktree'])}>Instagram and more</a>
       <a class="btn btn-line" href="partners.html">Work with us</a></div></div>
