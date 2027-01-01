@@ -7,6 +7,10 @@ place: University of Liverpool
 who: Undergraduates, PGR students and early-career professionals in industry
 signup: mailto
 signup_label: Enter by email
+image: events/hpge_detector.jpg
+image_alt: Frost on the cryostat of a germanium gamma-ray detector
+image_credit: Germanium detector: Bibric02, CC0
+image_link: https://commons.wikimedia.org/wiki/File:Frosted_cryostat_of_a_High-Purity_Germanium_(HPGe)_detector.jpg
 ---
 Give a 10-minute talk on one part of the North West's radiation detection and shielding scene. The best talk wins a place on our summer school, and what is presented on the night will help shape what the summer school covers.
 

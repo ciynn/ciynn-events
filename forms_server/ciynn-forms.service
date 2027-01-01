@@ -1,0 +1,17 @@
+[Unit]
+Description=CIYNN website form server (127.0.0.1:8787, published by Tailscale Funnel)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/ciynn_forms/server.py
+WorkingDirectory=%h/ciynn_forms
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/ciynn_forms
+UMask=0077
+
+[Install]
+WantedBy=default.target

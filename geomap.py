@@ -172,26 +172,34 @@ def place_key(label: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
 
-def map_svg(points: dict) -> str:
-    """points: {label: (lat, lon, count)}. Returns the <svg> with one focusable dot per place."""
+def map_svg(points: dict, noun: str = "conference", about: str = "upcoming conferences", facilities: bool = True,
+            target: str = "#map-list", views: dict | None = None, max_zoom: int = 8, marker_exp: float = 0.75) -> str:
+    """points: {label: (lat, lon, count)}. Returns the <svg> with one focusable dot per place.
+    views: extra zoom buttons, {"UK": (west, south, east, north)} in degrees."""
+    extra = ""
+    for name, (w, s, e, n) in (views or {}).items():
+        xs, ys = zip(*(project(lo, la) for lo in (w, e) for la in (s, n)))
+        x0, y0 = min(xs), min(ys)
+        extra += (f'<button type="button" data-zoom="view" data-view="{x0:.1f} {y0:.1f} {max(xs) - x0:.1f} {max(ys) - y0:.1f}" '
+                  f'aria-label="Zoom to {html.escape(name)}">{html.escape(name)}</button>')
     dots = []
     for label, (lat, lon, n) in sorted(points.items(), key=lambda kv: -kv[1][2]):    # big ones underneath
         x, y = project(lon, lat)
         r = round(4.5 + 2.6 * math.sqrt(n), 1)
-        what = f"{n} conference{'s' if n != 1 else ''}"
+        what = f"{n} {noun if n == 1 else (noun[:-1] + 'ies' if noun.endswith('y') and noun[-2] not in 'aeiou' else noun + 's')}"
         e = html.escape(label)
-        dots.append(f'<a href="#map-list" class="dot" data-place-btn="{place_key(label)}" data-label="{e}" '
+        dots.append(f'<a href="{target}" class="dot" data-place-btn="{place_key(label)}" data-label="{e}" '
                     f'aria-label="{e}: {what}"><title>{e}: {what}</title>'
                     f'<circle cx="{x}" cy="{y}" r="{r + 6}" data-r="{r + 6}" class="hit"/>'
                     f'<circle cx="{x}" cy="{y}" r="{r}" data-r="{r}"/>'
                     + (f'<text x="{x}" y="{y + 4}" data-fs="10" data-dy="4">{n}</text>' if n > 1 else "") + "</a>")
-    return (f'<div class="map-frame"><svg viewBox="0 0 {WIDTH:g} {HEIGHT:g}" data-zoomable role="group" '
-            f'aria-label="World map of upcoming conferences. Scroll or pinch to zoom, drag to move.">'
-            f'<path class="land" d="{land_path()}"/>{facilities_layer()}<g class="dots">{"".join(dots)}</g></svg>'
+    return (f'<div class="map-frame"><svg viewBox="0 0 {WIDTH:g} {HEIGHT:g}" data-zoomable data-max-zoom="{max_zoom}" data-marker-exp="{marker_exp}" role="group" '
+            f'aria-label="World map of {about}. Scroll or pinch to zoom, drag to move.">'
+            f'<path class="land" d="{land_path()}"/>{facilities_layer() if facilities else ""}<g class="dots">{"".join(dots)}</g></svg>'
             '<div class="map-zoom" role="group" aria-label="Zoom">'
             '<button type="button" data-zoom="in" aria-label="Zoom in">+</button>'
             '<button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>'
-            '<button type="button" data-zoom="reset" aria-label="Show the whole world">World</button></div></div>')
+            f'<button type="button" data-zoom="reset" aria-label="Show the whole world">World</button>{extra}</div></div>')
 
 
 # --------------------------------------------------------------------------- facilities (optional layer)

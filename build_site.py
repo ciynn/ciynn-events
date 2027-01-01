@@ -27,6 +27,7 @@ import json
 import re
 import shutil
 import sys
+import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -141,7 +142,7 @@ def span(s: dt.date, f: dt.date) -> str:
 
 def date_box(s: dt.date | None, f: dt.date | None = None, tbc=False) -> str:
     if tbc or not s:
-        return '<div class="date" aria-hidden="true"><b>TBC</b><span>date</span></div>'
+        return '<div class="date tbc" aria-hidden="true"><b>TBC</b><span>date</span></div>'
     f = f or s
     if s == f:
         top, bottom = f"{s.day}", s.strftime("%b")
@@ -154,12 +155,12 @@ def date_box(s: dt.date | None, f: dt.date | None = None, tbc=False) -> str:
 
 # --------------------------------------------------------------------------- shared pieces
 LOGO = ('<svg viewBox="-1.3 -1.1 2.9 2.2" aria-hidden="true" focusable="false">'
-        '<path fill="#FFFFFF" d="M0.568 -0.616 A1 1 0 1 0 0.568 0.616 L0.332 0.431 A0.7 0.7 0 1 1 0.332 -0.431 Z"/>'
+        '<path fill="currentColor" d="M0.568 -0.616 A1 1 0 1 0 0.568 0.616 L0.332 0.431 A0.7 0.7 0 1 1 0.332 -0.431 Z"/>'
         '<circle cx="-0.22" cy="0" r="0.3" fill="#E0B64A"/><circle cx="0.42" cy="0" r="0.085" fill="#E0B64A"/>'
         '<circle cx="0.70" cy="0" r="0.07" fill="#E0B64A"/><circle cx="0.96" cy="0" r="0.055" fill="#E0B64A"/>'
         '<circle cx="1.20" cy="0" r="0.04" fill="#E0B64A"/></svg>')
 
-MARK = ('<svg class="mark" viewBox="-1.3 -1.1 2.9 2.2" aria-hidden="true" focusable="false">'
+MARK = ('<svg class="mark" viewBox="-1.24 -1.02 2.69 2.04" aria-hidden="true" focusable="false">'
         '<path class="ring" d="M0.568 -0.616 A1 1 0 1 0 0.568 0.616 L0.332 0.431 A0.7 0.7 0 1 1 0.332 -0.431 Z"/>'
         '<circle class="dot" cx="-0.22" cy="0" r="0.3"/>'
         '<circle class="dot trail" cx="0.42" cy="0" r="0.085"/><circle class="dot trail" cx="0.70" cy="0" r="0.07"/>'
@@ -168,9 +169,23 @@ MARK = ('<svg class="mark" viewBox="-1.3 -1.1 2.9 2.2" aria-hidden="true" focusa
 
 TRAIL = '<span class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
-NAV = [("index.html", "Home"), ("events.html", "Events"), ("conferences.html", "Conferences"),
-       ("news.html", "News"), ("articles.html", "Articles"), ("opportunities.html", "Opportunities"), ("resources.html", "Resources"),
-       ("partners.html", "Work with us"), ("research.html", "Research"), ("about.html", "About"), ("members.html", "Members")]
+NAV = [("index.html", "Home"), ("events.html", "What's on"), ("opportunities.html", "Opportunities"),
+       ("news.html", "News"), ("resources.html", "Resources"), ("research.html", "Research"), ("about.html", "About"),
+       ("members.html", "Members")]
+# pages that sit under a menu item (they light it up, and show a small tab bar between them)
+NAV_PARENT = {"conferences.html": "events.html", "calendar.html": "events.html", "articles.html": "news.html", "partners.html": "about.html"}
+SUBNAV = {"events.html": [("events.html", "Events"), ("conferences.html", "Conferences"), ("calendar.html", "Calendar")],
+          "news.html": [("news.html", "News"), ("articles.html", "Articles by members")],
+          "about.html": [("about.html", "About us"), ("partners.html", "Work with us")]}
+
+
+def subnav(current: str) -> str:
+    """Tabs between the pages under one menu item (Events | Conferences and so on)."""
+    group = SUBNAV.get(NAV_PARENT.get(current, current))
+    if not group:
+        return ""
+    tabs = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{esc(l)}</a>' for h, l in group)
+    return f'<nav class="subnav" aria-label="In this section">{tabs}</nav>'
 
 sys.path.insert(0, str(HERE))
 import geomap  # noqa: E402  (the conference map)
@@ -204,40 +219,65 @@ def accounts_on() -> bool:
     return CFG.get("supabase_url", "").startswith("https://") and bool(CFG.get("supabase_anon_key"))
 
 
-def mail_form(fid: str, subject: str, subject_field: str, fields: list, send: str, note: str = "") -> str:
-    """An on-page form that, on Send, opens the visitor's email app with everything filled in, addressed to
-    the network. Nothing is sent or stored by the website. fields: (name, label, kind, required, options)
-    with kind text | email | url | tel | select | checks | area | agree."""
+def forms_api() -> str:
+    """The p520 form server's address (site.json forms_api); empty means the forms fall back to email."""
+    return CFG.get("forms_api", "") if CFG.get("forms_api", "").startswith("https://") else ""
+
+
+def mail_form(fid: str, subject: str, subject_field: str, fields: list, send: str, note: str = "",
+              api_send: str = "Send", api_note: str = "", thanks: str = "", sections: dict | None = None) -> str:
+    """An on-page form. With forms_api set in site.json, Send posts the answers to the network's form server
+    (on the p520); if that can't be reached, it falls back to opening the visitor's email app with everything
+    filled in. Without forms_api, only the email route is used. fields: (name, label, kind, required, options[, hint])
+    with kind text | email | url | tel | select | checks | area | agree. A select with up to four short options is shown
+    as buttons. sections: {field name: heading shown before it}."""
+    api = forms_api()
     rows = []
-    for name, label, kind, req, opts in fields:
+    for name, label, kind, req, opts, *more in fields:
+        if sections and name in sections:
+            rows.append(f'<h3 class="form-sec">{esc(sections[name])}</h3>')
+        hint = f'<small class="hint">{esc(more[0])}</small>' if more and more[0] else ""
         r = " required" if req else ""
         star = "" if req or kind == "agree" else ' <span class="opt">(optional)</span>'
         fid_n = f"{fid}-{name}"
-        if kind == "select":
+        if kind == "select" and len(opts) <= 4 and all(len(x) <= 30 for x in opts):      # a few short choices: buttons
+            o = "".join(f'<label><input type="radio" name="{esc(label)}" value="{esc(x)}"{r}><span>{esc(x)}</span></label>' for x in opts)
+            rows.append(f'<fieldset class="field"><legend>{esc(label)}{star}</legend>{hint}<div class="pills">{o}</div></fieldset>')
+        elif kind == "select":
             o = "".join(f"<option>{esc(x)}</option>" for x in opts)
-            rows.append(f'<label class="field" for="{fid_n}"><span>{esc(label)}{star}</span>'
+            rows.append(f'<label class="field" for="{fid_n}"><span>{esc(label)}{star}</span>{hint}'
                         f'<select id="{fid_n}" name="{esc(label)}"{r}><option value="">Choose one</option>{o}</select></label>')
         elif kind == "checks":
             o = "".join(f'<label><input type="checkbox" name="{esc(label)}" value="{esc(x)}"> {esc(x)}</label>' for x in opts)
-            rows.append(f'<fieldset class="field"><legend>{esc(label)}{star}</legend><div class="boxes">{o}</div></fieldset>')
+            rows.append(f'<fieldset class="field"{" data-need-one" if req else ""}><legend>{esc(label)}{star}</legend>{hint}<div class="boxes">{o}</div></fieldset>')
         elif kind == "area":
-            rows.append(f'<label class="field wide" for="{fid_n}"><span>{esc(label)}{star}</span>'
-                        f'<textarea id="{fid_n}" name="{esc(label)}" rows="4"{r}></textarea></label>')
+            rows.append(f'<label class="field wide" for="{fid_n}"><span>{esc(label)}{star}</span>{hint}'
+                        f'<textarea id="{fid_n}" name="{esc(label)}" rows="{6 if hint else 4}" maxlength="5000"{r}></textarea></label>')
         elif kind == "agree":
             rows.append(f'<label class="agree wide"><input type="checkbox" name="{esc(label)}" value="Yes"{r}> <span>{esc(label)}</span></label>')
         else:
             auto = {"email": "email", "tel": "tel", "url": "url"}.get(kind, "")
-            ac = {"Full name": "name", "Contact name": "name", "Name": "name", "Email": "email", "Phone": "tel",
-                  "Organisation": "organization", "Job title": "organization-title"}.get(label, "off")
-            rows.append(f'<label class="field" for="{fid_n}"><span>{esc(label)}{star}</span>'
-                        f'<input id="{fid_n}" name="{esc(label)}" type="{auto or "text"}" autocomplete="{ac}"{r}></label>')
+            ac = {"Full name": "name", "Your name": "name", "Contact name": "name", "Name": "name", "Email": "email",
+                  "Email address": "email", "Phone": "tel", "Organisation": "organization", "Job title": "organization-title"}.get(label, "off")
+            rows.append(f'<label class="field" for="{fid_n}"><span>{esc(label)}{star}</span>{hint}'
+                        f'<input id="{fid_n}" name="{esc(label)}" type="{auto or "text"}" autocomplete="{ac}" maxlength="300"{r}></label>')
     e = esc(CFG["email"])
-    return f"""<form class="mailform" id="{fid}" data-mailform data-to="{e}" data-subject="{esc(subject)}" data-subject-field="{esc(subject_field)}" novalidate>
-  <div class="grid">{''.join(rows)}</div>
+    note = api_note if api else note
+    trap = ('<div class="hp" aria-hidden="true"><label>Leave this box empty <input type="text" name="website" tabindex="-1" '
+            'autocomplete="off"></label></div>') if api else ""
+    api_attr = f' data-api="{esc(api)}" data-form="{esc(fid)}"' if api else ""
+    done = f"""
+  <div class="sent hidden" role="status" tabindex="-1" data-sent-api>
+    <p><strong>Thank you, that's reached us.</strong> {esc(thanks or "We'll reply by email, usually within a week.")}</p>
+    <p class="small">Something wrong? Email us at <code>{e}</code>.</p>
+  </div>""" if api else ""
+    return f"""<form class="mailform" id="{fid}" data-mailform data-to="{e}" data-subject="{esc(subject)}" data-subject-field="{esc(subject_field)}"{api_attr} novalidate>
+  <div class="grid">{''.join(rows)}</div>{trap}
   {f'<p class="small muted">{note}</p>' if note else ''}
-  <div class="actions"><button class="btn btn-navy" type="submit">{esc(send)}</button></div>
-  <p class="form-error hidden" role="alert" data-error>Please fill in the boxes marked in gold.</p>
+  <div class="actions"><button class="btn btn-navy" type="submit">{esc(api_send if api else send)}</button></div>
+  <p class="form-error hidden" role="alert" data-error>Please fill in the boxes marked in gold.</p>{done}
   <div class="sent hidden" role="status" data-sent>
+    <p data-sent-fallback class="hidden"><strong>We couldn't reach our form server just now,</strong> so we've opened your email app instead.</p>
     <p><strong>Your email app should now be open with this message ready.</strong> Check it, then press send there.
       Nothing goes to us until you do.</p>
     <p class="small">No email app opened? Copy the message and send it to <code>{e}</code> yourself.</p>
@@ -295,22 +335,117 @@ ARTICLE_FIELDS = [
     ("publish", "I agree to it being published on this website with my name.", "agree", True, None),
 ]
 
+# ---- forms for our own roles (Opportunities page) and for event sign-ups. The role questions match
+# marketing/forms/opportunities/make_forms.py (the Microsoft Forms versions); change both together.
+STATUS_CHOICES = ["Undergraduate student", "Master's student", "PhD researcher", "Postdoc or early-career staff", "Other"]
+TIME_CHOICES = ["About an hour a month", "A few hours a month", "More around events", "Not sure yet"]
+ROLE_CONSENT = ("I agree to the network keeping these details to organise this, seen only by the committee. "
+                "I can ask for them to be deleted at any time.")
+
+
+def _who(status=True):
+    f = [("name", "Full name", "text", True, None), ("email", "Email address", "email", True, None, "We'll reply here."),
+         ("dept", "Department or organisation", "text", True, None)]
+    return f + ([("status", "Which best describes you?", "select", True, STATUS_CHOICES)] if status else [])
+
+
+_END = [("more", "Anything else?", "area", False, None), ("consent", ROLE_CONSENT, "agree", True, None)]
+# key: (page title, subject, intro, fields)
+ROLE_FORMS = {
+    "year_rep": ("Become a year rep", "Year rep",
+        "Year reps are the network's voice for their year of study: they pass on news, tell us what people want, and help at "
+        "events. It's a small commitment that fits around your studies.",
+        _who() + [("year", "Which year are you in?", "select", True, ["1st year", "2nd year", "3rd year", "4th year or later", "Other"], "Of your degree or PhD."),
+                  ("course", "Your course or programme", "text", True, None, "For example MPhys Physics, or PhD in Engineering."),
+                  ("why", "Why would you like to be a rep, and what would you like the network to do for your year?", "area", True, None),
+                  ("time", "How much time could you give?", "select", True, TIME_CHOICES)] + _END),
+    "cohort_rep": ("Become a cohort rep", "Cohort rep",
+        "Cohort reps link a doctoral cohort, such as RAPTOR or SATURN-2, with the network: they bring the cohort's ideas to the "
+        "committee and help share events and opportunities.",
+        _who(False) + [("cohort", "Which cohort are you in?", "select", True, ["RAPTOR", "SATURN-2", "Other"]),
+                       ("year", "Which year of your PhD are you in?", "select", True, ["1st year", "2nd year", "3rd year", "4th year or later"]),
+                       ("why", "What would you like the network to do for your cohort?", "area", True, None),
+                       ("time", "How much time could you give?", "select", True, TIME_CHOICES)] + _END),
+    "company_ambassador": ("Become a company ambassador", "Company ambassador",
+        "Company ambassadors are our link with an employer: someone on a placement or internship, on an industry-funded PhD, "
+        "or working there. They help us set up talks, visits and careers sessions.",
+        _who() + [("company", "Which company or organisation?", "text", True, None),
+                  ("link", "How are you connected to it?", "select", True, ["On a placement or internship",
+                      "My PhD is funded or co-supervised by them", "I work there", "Other"]),
+                  ("help", "How could you help?", "checks", True, ["Suggest or arrange a speaker", "Help arrange a site visit",
+                      "Help run a careers session", "Share opportunities with the network", "Something else"], "Tick as many as you like."),
+                  ("ok", "Would your company be happy for you to do this?", "select", True, ["Yes", "I need to check", "Not sure"])] + _END),
+    "mentor": ("Find me a mentor", "Find me a mentor",
+        "We'll match you with someone a few steps ahead of you, in academia or industry, for occasional career conversations. "
+        "Tell us a little about yourself and what you'd like help with.",
+        _who() + [("area", "Your research area or interests", "text", True, None),
+                  ("help", "What would you like help with?", "checks", True, ["Careers after a PhD", "Getting into industry",
+                      "An academic career", "Fellowships and funding", "Chartership and professional bodies",
+                      "Balancing work and life", "Something else"], "Tick as many as you like."),
+                  ("from", "Would you prefer a mentor from", "select", True, ["Academia", "Industry", "Either"]),
+                  ("meet", "How would you like to meet?", "select", True, ["In person", "Online", "Either"]),
+                  ("often", "How often?", "select", True, ["Once a term", "About once a month", "Whatever suits us both"]),
+                  ("more", "Anything else we should know to find a good match?", "area", False, None),
+                  ("consent", ROLE_CONSENT, "agree", True, None)]),
+}
+
+
+def role_page_name(key: str) -> str:
+    return key.replace("_", "-") + ".html"
+
+
+def form_page(path: str, title: str, intro: str, crumb_href: str, crumb_text: str, form_html: str, current: str, desc: str):
+    crumb = f'<a class="crumb" href="{crumb_href}">{esc(crumb_text)}</a>'
+    body = (f'{page_head(esc(title), intro, crumb)}<section class="form-band form-page"><div class="wrap">{form_html}'
+            f'<p class="small muted">See our <a href="privacy.html">privacy notice</a> for how we look after your answers.</p>'
+            f'</div></section>')
+    write(path, layout(path, title, body, desc, current))
+
+
+def event_form_page(e: dict):
+    """A sign-up or entry form for one of our events (front matter: signup: form, optional form_ask, form_hint)."""
+    fields = [("name", "Full name", "text", True, None), ("email", "Email", "email", True, None),
+              ("study", "Course or job, and department", "text", True, None)]
+    if e.get("form_ask"):
+        fields.append(("answer", e["form_ask"], "area", True, None, e.get("form_hint", "")))
+    if str(e.get("form_needs", "yes")).lower() != "no":
+        fields.append(("needs", "Access or dietary needs", "area", False, None, "Only if it helps us plan. We'll delete this after the event."))
+    fields += [("consent", "I agree to the network keeping these details to organise this event, seen only by the committee. "
+                           "They're deleted after the event.", "agree", True, None)]
+    key = e.get("id") or e["slug"]
+    label = e.get("signup_label") or "Sign up"
+    html_form = mail_form(f"event-{key}", e["title"], "Full name", fields, "Write the email", api_send=label,
+                          thanks="We'll be in touch by email.",
+                          sections={"name": "About you", "answer": "Your entry" if "enter" in label.lower() else "About the visit"}
+                          if e.get("form_ask") else None)
+    deadline = date_of(e.get("deadline"))
+    intro = f"{esc(label)} here." + (f" {'Entries close' if 'enter' in label.lower() else 'Closes'} {fmt(deadline)}." if deadline else "")
+    form_page(f"signup-{key}.html", e["title"], intro, f"events.html#{key}", "Back to the event", html_form, "events.html",
+              f"{label}: {e['title']}")
+
 
 def layout(path: str, title: str, body: str, description: str, current: str = "", head_extra="", csp: str = "") -> str:
     csp = csp or CSP
+    if path == "news.html" and NEWS_IMG_HOSTS:           # news pictures, shown from the publishers' sites
+        csp = csp.replace("img-src 'self' data:", "img-src 'self' data: " + " ".join(f"https://{h}" for h in sorted(NEWS_IMG_HOSTS)), 1)
+    if forms_api():                                      # let the forms post to the form server
+        u = urllib.parse.urlsplit(forms_api())
+        csp = csp.replace("connect-src 'self'", f"connect-src 'self' {u.scheme}://{u.netloc}", 1)
     depth = path.count("/")
     root = "../" * depth
+    lit = NAV_PARENT.get(current, current)
     links = "".join(
-        f'<a href="{root}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
+        f'<a href="{root}{href}"{" aria-current=\"page\"" if href == lit else ""}>{label}</a>'
         for href, label in NAV[1:]
         if not (href == "research.html" and not CFG.get("research_open"))          # hidden while locked
         and not (href == "members.html" and accounts_on()))                        # then it's the gold button
-    join_href, join_label = ("members.html", "Join or sign in") if accounts_on() else ("join.html", "Join the network")
-    # Signed-in members see their profile here instead (site.js reads Supabase's saved session; no network call)
+    join_href, join_label = "join.html", "Join"
+    # Signed-in members see their profile here instead, linking to members.html (site.js reads Supabase's saved
+    # session; no network call). Signing in is offered on the join page.
     auth_attr = ""
     if accounts_on():
         ref = CFG["supabase_url"].split("//", 1)[1].split(".", 1)[0]
-        auth_attr = f' data-auth="sb-{esc(ref)}-auth-token" data-label="{esc(join_label)}"'
+        auth_attr = f' data-auth="sb-{esc(ref)}-auth-token" data-label="{esc(join_label)}" data-href="{root}{join_href}"'
     full_title = f"{title} | {CFG['name']}" if title != CFG["name"] else title
     canonical = CFG["base_url"] + ("" if path == "index.html" else path)
     return f"""<!DOCTYPE html>
@@ -353,7 +488,8 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
       <p>A student-led network for nuclear researchers at Liverpool, hosted by the {esc(CFG['host'])}.</p></div>
     <div><b>Get involved</b><ul>
       <li><a href="{root}join.html">Join the network</a></li><li><a href="{root}partners.html">Work with us</a></li>
-      <li><a href="{root}articles.html#write">Write for us</a></li><li><a href="{CFG['linktree']}"{ext(CFG['linktree'])}>Linktree</a></li></ul></div>
+      <li><a href="{root}articles.html#write">Write for us</a></li><li><a href="{CFG['linkedin']}"{ext(CFG['linkedin'])}>LinkedIn</a></li>
+      <li><a href="{CFG['linktree']}"{ext(CFG['linktree'])}>Linktree</a></li></ul></div>
     <div><b>Contact</b><ul>
       <li><a href="mailto:{esc(CFG['email'])}">{esc(CFG['email'])}</a></li>
       <li><a href="{root}privacy.html">Privacy</a></li><li><a href="{root}feed.xml">News feed (RSS)</a></li></ul></div>
@@ -367,8 +503,8 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
 """
 
 
-def page_head(title: str, intro: str = "", crumb: str = "") -> str:
-    return (f'<section class="page-head"><div class="wrap">{crumb}<h1>{title}</h1>'
+def page_head(title: str, intro: str = "", crumb: str = "", tabs_for: str = "") -> str:
+    return (f'<section class="page-head"><div class="wrap">{subnav(tabs_for) if tabs_for else ""}{crumb}<h1>{title}</h1>'
             f'{f"<p>{intro}</p>" if intro else ""}</div></section>')
 
 
@@ -430,14 +566,168 @@ def field_of(title: str, org: str = "") -> str:
 
 
 # --------------------------------------------------------------------------- pages
+def times_of(text: str):
+    """The first 'HH:MM–HH:MM' (or a lone 'HH:MM') in an event's time line, as (start, end) times, else (None, None)."""
+    m = re.search(r"(\d{1,2})[:.](\d{2})(?:\s*[–-]\s*(\d{1,2})[:.](\d{2}))?", text or "")
+    if not m:
+        return None, None
+    a = dt.time(int(m.group(1)), int(m.group(2)))
+    b = dt.time(int(m.group(3)), int(m.group(4))) if m.group(3) else None
+    return a, b
+
+
+def vevent(e: dict) -> list[str]:
+    """The VEVENT lines for one of our dated events (see write_ics)."""
+    return write_ics(e, lines_only=True)
+
+
+def write_ics(e: dict, lines_only=False):
+    """A calendar file for one of our dated events (site/calendar/<id>.ics). Returns its path, or "" if undated."""
+    d = date_of(e.get("date"))
+    if not d:
+        return [] if lines_only else ""
+    a, b = times_of(e.get("time", ""))
+    ics_esc = lambda s: re.sub(r"([,;\\])", r"\\\1", s).replace("\n", "\\n")
+    if a:   # local UK time, with the zone named so calendars convert it
+        start = f";TZID=Europe/London:{dt.datetime.combine(d, a):%Y%m%dT%H%M%S}"
+        end = f";TZID=Europe/London:{dt.datetime.combine(d, b or (dt.datetime.combine(d, a) + dt.timedelta(hours=1)).time()):%Y%m%dT%H%M%S}"
+    else:   # all day
+        last = date_of(e.get("end")) or d
+        start, end = f";VALUE=DATE:{d:%Y%m%d}", f";VALUE=DATE:{last + dt.timedelta(days=1):%Y%m%d}"
+    anchor = e.get("id") or e["slug"]
+    summary = re.sub(r"\s+", " ", re.sub(r"[*_\[\]]|\(http[^)]*\)", "", e["body"].split("\n\n")[0]))[:600]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CIYNN//website//EN", "CALSCALE:GREGORIAN",
+             "BEGIN:VEVENT", f"UID:{anchor}@ciynn.github.io", f"DTSTAMP:{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}",
+             f"DTSTART{start}", f"DTEND{end}", f"SUMMARY:{ics_esc(e['title'])}",
+             f"LOCATION:{ics_esc(e.get('place', ''))}", f"DESCRIPTION:{ics_esc(summary)}",
+             f"URL:{CFG['base_url']}events.html#{anchor}", "END:VEVENT", "END:VCALENDAR"]
+    if lines_only:
+        return lines[4:-1]
+    path = f"calendar/{anchor}.ics"
+    write_calendar_file(path, lines)
+    return path
+
+
+def write_calendar_file(path: str, lines: list[str], name: str = ""):
+    (OUT / "calendar").mkdir(parents=True, exist_ok=True)
+    if name:
+        lines = lines[:4] + [f"X-WR-CALNAME:{name}", "X-WR-TIMEZONE:Europe/London"] + lines[4:]
+    fold = lambda s: "\r\n ".join(s[i:i + 70] for i in range(0, len(s), 70))   # calendar lines stay short
+    (OUT / path).write_text("\r\n".join(fold(x) for x in lines) + "\r\n", encoding="utf-8", newline="")
+
+
+def calendar_page(own: list[dict], events: list[dict], confs: list[dict]) -> str:
+    """calendar.html: a month grid of our events, UK events and conferences. site.js shows one month at a time
+    (starting with this one) with previous and next buttons; without JavaScript every month is shown in turn.
+    Phones get a list of each month's days under a compact grid."""
+    entries = []   # (start, end, kind, title, url, where)
+    for e in own:
+        d = date_of(e.get("date"))
+        if d:
+            entries.append((d, date_of(e.get("end")) or d, "ours", e["title"], f"events.html#{e.get('id') or e['slug']}", e.get("place", "")))
+    seen = set()
+    for kind, items in (("event", events), ("conf", confs)):
+        for e in items:
+            s, f = dt.date.fromisoformat(e["start"]), dt.date.fromisoformat(e["end"])
+            key = (re.sub(r"\W", "", e["title"].lower()), s)
+            if key in seen or f < TODAY:
+                continue
+            seen.add(key)
+            entries.append((s, f, kind, e["title"], e["url"], e.get("location", "")))
+    entries.sort(key=lambda x: (x[0], x[2] != "ours", x[3]))
+    first = TODAY.replace(day=1)
+    last_end = max((x[1] for x in entries), default=TODAY)
+    months = []
+    m = first
+    while m <= last_end and len(months) < 12:
+        months.append(m)
+        m = (m + dt.timedelta(days=32)).replace(day=1)
+    label = {"ours": "Our event", "event": "UK event", "conf": "Conference"}
+
+    def on(day):
+        return [x for x in entries if x[0] <= day <= x[1]]
+
+    blocks = []
+    for i, m in enumerate(months):
+        nxt = (m + dt.timedelta(days=32)).replace(day=1)
+        start = m - dt.timedelta(days=m.weekday())                 # weeks start on Monday
+        cells, day = [], start
+        while day < nxt or day.weekday() != 0:
+            todays = on(day)
+            inside = day.month == m.month
+            cls = " ".join(c for c in ("out" if not inside else "", "today" if day == TODAY else "",
+                                       "past" if day < TODAY else "", "has" if todays and inside else "") if c)
+            chips = ""
+            if inside:
+                shown = todays[:3]
+                chips = "".join(
+                    f'<a class="cal-ev k-{k}" data-kind="{k}" href="{esc(u)}"{ext(u)} title="{esc(t)}{" · " + esc(w) if w else ""}">'
+                    f'{esc(t)}</a>' for s_, f_, k, t, u, w in shown)
+                if len(todays) > 3:
+                    chips += f'<span class="cal-more">+{len(todays) - 3} more</span>'
+                dots = "".join(f'<i class="k-{k}" data-kind="{k}"></i>' for k in sorted({x[2] for x in todays}, key="ours event conf".split().index))
+                chips += f'<span class="cal-dots" aria-hidden="true">{dots}</span>' if dots else ""
+            cells.append(f'<div class="cal-day {cls}"{" aria-hidden=\"true\"" if not inside else ""}>'
+                         f'<span class="cal-n">{day.day}</span>{chips}</div>')
+            day += dt.timedelta(days=1)
+        # the month as a list, for phones and screen readers: each entry once, on its first day in this month
+        items = [x for x in entries if x[0] < nxt and x[1] >= m]
+        agenda = "".join(
+            f'<li data-kind="{k}"><span class="cal-when">{max(s_, m).day} {max(s_, m):%b}'
+            f'{"–" + str(f_.day) + " " + f_.strftime("%b") if f_ > s_ else ""}</span>'
+            f'<a class="k-{k}" href="{esc(u)}"{ext(u)}>{esc(t)}</a><span class="cal-kind">{label[k]}{" · " + esc(w) if w else ""}</span></li>'
+            for s_, f_, k, t, u, w in items) or '<li class="cal-none">Nothing listed yet.</li>'
+        heads = "".join(f"<span>{d}</span>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))
+        blocks.append(f'''<section class="cal-month" data-month="{m:%Y-%m}" aria-labelledby="cal-{m:%Y-%m}">
+  <div class="cal-bar"><button type="button" class="cal-prev" data-cal-step="-1" aria-label="Previous month"{" disabled" if i == 0 else ""}>‹</button>
+    <h2 id="cal-{m:%Y-%m}">{m:%B %Y}</h2>
+    <button type="button" class="cal-next" data-cal-step="1" aria-label="Next month"{" disabled" if i == len(months) - 1 else ""}>›</button></div>
+  <div class="cal-grid" aria-hidden="true"><div class="cal-heads">{heads}</div><div class="cal-days">{"".join(cells)}</div></div>
+  <ul class="cal-agenda">{agenda}</ul>
+</section>''')
+    feed = f"{CFG['base_url']}calendar/ciynn.ics"
+    webcal = "webcal://" + feed.split("://", 1)[1]
+    keys = "".join(f'<label class="cal-key"><input type="checkbox" checked data-cal-kind="{k}"> <i class="k-{k}"></i> {v}s</label>'
+                   for k, v in label.items())
+    body = page_head("Calendar", "Our events, UK events and conferences, month by month.", tabs_for="calendar.html")
+    body += f"""
+<section class="section"><div class="wrap cal" data-cal>
+  <div class="cal-tools"><fieldset class="cal-keys"><legend class="small muted">Show</legend>{keys}</fieldset>
+    <div class="cal-sub"><a class="btn btn-line" href="{webcal}">Subscribe to our events</a>
+      <a class="small" href="calendar/ciynn.ics" download>or download the file</a></div></div>
+  {"".join(blocks)}
+  <p class="small muted cal-note">Subscribing adds our own events to your calendar app (Outlook, Google, Apple), and it keeps itself
+    up to date. Other organisations' events link to their pages: check there before booking.</p>
+</div></section>"""
+    # the subscription feed: every dated event of ours, past and future
+    ev_lines = [x for e in own for x in vevent(e)]
+    write_calendar_file("calendar/ciynn.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CIYNN//website//EN", "CALSCALE:GREGORIAN"]
+                        + ev_lines + ["END:VCALENDAR"], name=CFG["short"] + " events")
+    return body
+
+
+def past_card(e: dict) -> str:
+    """One of our past events: photo (if any), date and title, smaller than the upcoming cards."""
+    d = date_of(e.get("date"))
+    img = (f'<img src="images/{esc(e["image"])}" alt="{esc(e.get("image_alt", ""))}" loading="lazy" decoding="async">'
+           if e.get("image") else f'<div class="ph" aria-hidden="true">{LOGO}</div>')
+    return (f'<article class="past">{img}<div><time datetime="{d.isoformat()}">{fmt(d, False)}</time>'
+            f'<h3>{esc(e["title"])}</h3>{f"<p class=\"small muted\">{esc(e["speaker"])}</p>" if e.get("speaker") else ""}</div></article>')
+
+
 def own_event_row(e: dict, full: bool) -> str:
     d = date_of(e.get("date"))
     deadline = date_of(e.get("deadline"))
     signup = e.get("signup", "")
-    href = f"mailto:{CFG['email']}" if signup == "mailto" else signup
+    key = e.get("id") or e["slug"]
+    if signup == "form":                                   # our own form page, or an email if the form server is off
+        href = f"signup-{key}.html" if forms_api() else f"mailto:{CFG['email']}?subject={urllib.parse.quote(e['title'])}"
+    else:
+        href = f"mailto:{CFG['email']}" if signup == "mailto" else signup
     facts = []
+    end = date_of(e.get("end")) or d
     if d:
-        facts.append(("When", f"{fmt(d)}{', ' + esc(e['time']) if e.get('time') else ''}"))
+        facts.append(("When", f"{span(d, end) if end and end != d else fmt(d)}{', ' + esc(e['time']) if e.get('time') else ''}"))
     else:
         facts.append(("When", "Date to be confirmed"))
     for key, label in (("place", "Where"), ("speaker", "Speaker"), ("who", "Who can come")):
@@ -446,8 +736,15 @@ def own_event_row(e: dict, full: bool) -> str:
     if deadline:
         facts.append(("Entries close", fmt(deadline)))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
-    button = (f'<a class="btn btn-navy" href="{esc(href)}"{ext(href)}>{esc(e.get("signup_label") or "Sign up")}</a>'
-              if href else "")
+    label = e.get("signup_label") or ("Sign up" if d else "Register interest")
+    button = f'<a class="btn btn-navy" href="{esc(href)}"{ext(href)}>{esc(label)}</a>' if href else ""
+    if deadline and deadline < TODAY:                      # entries or sign-up have closed
+        button = f'<span class="closed">{"Entries" if "entr" in (label + e["body"]).lower() else "Sign-up"} closed</span>'
+    elif deadline == TODAY and href:
+        button += '<span class="closing">Closes today</span>'
+    ics = write_ics(e)
+    if ics:
+        button += f'<a class="btn btn-line" href="{ics}" download>Add to calendar</a>'
     anchor = e.get("id") or e["slug"]
     paras = [x for x in re.split(r"\n\s*\n", e["body"].strip()) if x.strip()]
     if full and len(paras) > 1:
@@ -458,8 +755,16 @@ def own_event_row(e: dict, full: bool) -> str:
         body = f'<div class="prose">{markdown(e["body"])}</div>'
     else:
         body = f'<p class="muted">{inline(e["body"].split(chr(10))[0])}</p>'
-    return (f'<article class="feature" id="{esc(anchor)}"><div class="body"><span class="tag">Our event</span>'
-            f'<h3>{esc(e["title"])}</h3>{body}<div class="actions">{button}</div></div>'
+    # optional photo across the top of the card: image (file in content/images/), image_alt, image_credit, image_link
+    fig = ""
+    if e.get("image"):
+        credit = esc(e.get("image_credit", ""))
+        if credit and e.get("image_link"):
+            credit = f'<a href="{esc(e["image_link"])}"{ext(e["image_link"])}>{credit}</a>'
+        fig = (f'<figure class="ev-img"><img src="images/{esc(e["image"])}" alt="{esc(e.get("image_alt", ""))}" loading="lazy" decoding="async">'
+               f'{f"<figcaption>{credit}</figcaption>" if credit else ""}</figure>')
+    return (f'<article class="feature" id="{esc(anchor)}">{fig}<div class="body">'
+            f'<div class="ev-head">{date_box(d, end)}<h3>{esc(e["title"])}</h3></div>{body}<div class="actions">{button}</div></div>'
             f'<div class="side"><dl>{dl}</dl></div></article>')
 
 
@@ -507,7 +812,169 @@ def chips(options, label, every) -> str:
     return f'<label class="pick"><span class="small muted">{esc(label)}</span><select data-filter>{o}</select></label>'
 
 
-def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = None):
+# ---- nuclear news from other sites (scrape_news.py), laid out like a news front page
+# Pictures for stories whose feed has none: our own licensed photos, by topic (file, credit)
+NEWS_PHOTOS = {
+    "fusion": [("events/jet_vessel.jpg", "Inside JET: EUROfusion, CC BY 4.0"), ("events/w7x_stellarator.jpg", "Wendelstein 7-X: Gwurden, CC BY-SA 3.0")],
+    "waste": [("events/sellafield.jpg", "Sellafield: Reading Tom, CC BY 2.0")],
+    "new-build": [("events/sizewell_b.jpg", "Sizewell B: John Brodrick, CC BY-SA 3.0")],
+    "medicine": [("events/hpge_detector.jpg", "Germanium detector: Bibric02, CC0")],
+    "": [("events/sizewell_b.jpg", "Sizewell B: John Brodrick, CC BY-SA 3.0"), ("events/sellafield.jpg", "Sellafield: Reading Tom, CC BY 2.0"),
+         ("events/hpge_detector.jpg", "Germanium detector: Bibric02, CC0")],
+}
+NEWS_IMG_HOSTS: set[str] = set()          # publishers' picture hosts, allowed in news.html's CSP
+
+
+def news_rank(s: dict) -> float:
+    """How prominently to show a story: newer, UK, careers and fusion first; a picture helps."""
+    age = (TODAY - date_of(s["date"])).days
+    t = s.get("topics", [])
+    score = -age / 4 + 2 * (s["region"] == "uk") + 1.5 * ("skills" in t)
+    score += 1.0 * ("fusion" in t) + 0.5 * bool(t) + 1.2 * bool(s.get("image"))
+    if re.match(r"update \d+", s["title"], re.I):       # numbered statements in a long series
+        score -= 3
+    return score
+
+
+def news_pic(s: dict, n: int = 0, size: str = "") -> str:
+    """The story's own picture (shown from the publisher's site), else one of our topic photos with its credit."""
+    if s.get("image"):
+        NEWS_IMG_HOSTS.add(urllib.parse.urlsplit(s["image"]).netloc)
+        fb = NEWS_PHOTOS.get((s.get("topics") or [""])[0], NEWS_PHOTOS[""])[0][0]
+        return (f'<figure class="story-img{size}"><img src="{esc(s["image"])}" alt="" loading="lazy" decoding="async" '
+                f'referrerpolicy="no-referrer" data-fallback="images/{fb}"></figure>')
+    pool = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])
+    f, credit = pool[n % len(pool)]
+    return (f'<figure class="story-img{size}"><img src="images/{f}" alt="" loading="lazy" decoding="async">'
+            f'<figcaption>{esc(credit)}</figcaption></figure>')
+
+
+def news_kicker(s: dict, names: dict) -> str:
+    topic = f'<span class="topic">{esc(names[s["topics"][0]])}</span>' if s.get("topics") else ""
+    d = date_of(s["date"])
+    short = d.strftime("%d %b %Y").lstrip("0")                # short, so topic and date fit on one line
+    return f'<p class="kicker">{topic}<time datetime="{d.isoformat()}">{short}</time></p>'
+
+
+def news_preview(s: dict, names: dict) -> str:
+    """Attributes on a headline link for the preview that opens when it's clicked (site.js): the source is shown there,
+    not on the card. Without JavaScript the link just goes to the story."""
+    if s.get("image"):
+        NEWS_IMG_HOSTS.add(urllib.parse.urlsplit(s["image"]).netloc)
+        img, credit = s["image"], ""
+    else:
+        pool = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])
+        img, credit = "images/" + pool[0][0], pool[0][1]
+    topics = ", ".join(names[k] for k in s.get("topics", []))
+    return (f' data-preview data-source="{esc(s["source"])}" data-date="{esc(fmt(date_of(s["date"]), False))}"'
+            f' data-place="{esc(s.get("place", ""))}" data-topics="{esc(topics)}" data-img="{esc(img)}" data-credit="{esc(credit)}"')
+
+
+def news_story(s: dict, names: dict, cls: str = "", pic: bool = True, n: int = 0) -> str:
+    fields = " ".join(interests_of(s["title"]))
+    return (f'<article class="story{cls}" data-fields="{esc(fields)}">{news_pic(s, n) if pic else ""}'
+            f'<div class="story-text">{news_kicker(s, names)}'
+            f'<h3><a href="{esc(s["url"])}"{ext(s["url"])}{news_preview(s, names)} data-fields="{esc(fields)}" data-kind="news" data-org="{esc(s["source"])}" '
+            f'data-region="{esc(s["region"])}">{esc(s["title"])}</a></h3></div></article>')
+
+
+def news_front(stories: list[dict], network_cards: str) -> str:
+    """The News page below its heading: top stories, the network's own news, picks for you, topic sections, all headlines."""
+    import scrape_news as sn
+    names = {k: v for k, v, _ in sn.TOPICS}
+    parts = []
+    used = set()
+    if stories:
+        ranked = sorted(stories, key=news_rank, reverse=True)
+        lead = next((s for s in ranked if s.get("image")), ranked[0])
+        others = [s for s in ranked if s is not lead]
+        side, more = others[:4], others[4:7]          # four beside the lead, three more headlines under it
+        used = {id(s) for s in [lead] + side + more}
+        parts.append(f"""
+<section class="section news-top-band"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Top stories</h2><a href="#all-news">News on the map</a></div>
+  <div class="news-top"><div class="lead">{news_story(lead, names, " lead-story")}<div class="rail-list lead-more">{"".join(news_story(s, names, " text", pic=False) for s in more)}</div></div>{"".join(news_story(s, names, " side", n=i + 1) for i, s in enumerate(side))}</div>
+</div></section>""")
+    parts.append(f"""
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}From the network</h2></div>
+  {f'<div class="posts">{network_cards}</div>' if network_cards else '<p class="note">No news from the network yet.</p>'}
+  <p class="small muted personalise" data-foryou-invite>Want news picked for you? <a href="for-you.html">Choose your interests</a>: they stay in your browser.</p>
+</div></section>""")
+    if not stories:
+        return "".join(parts)
+    parts.append(f"""
+<section class="section foryou-home hidden" data-foryou-home><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Picked for you</h2><a href="for-you.html">Change what you see</a></div>
+  <div class="list" data-suggestions data-kinds="news" data-limit="6"></div>
+</div></section>""")
+    # topic sections: a picture story and a few more headlines each; a story appears in one section at most
+    sections = [("UK nuclear", lambda s: s["region"] == "uk"), ("Fusion", lambda s: "fusion" in s["topics"]),
+                ("Skills and careers", lambda s: "skills" in s["topics"]),
+                ("New reactors and SMRs", lambda s: "new-build" in s["topics"]),
+                ("Decommissioning and waste", lambda s: "waste" in s["topics"]),
+                ("Around the world", lambda s: s["region"] == "world")]
+    n = 0
+    for title, keep in sections:
+        pick = [s for s in sorted(stories, key=news_rank, reverse=True) if keep(s) and id(s) not in used][:5]
+        if len(pick) < 3:
+            continue
+        main_story = next((s for s in pick if s.get("image")), pick[0])
+        rest = [s for s in pick if s is not main_story]
+        used |= {id(s) for s in pick}
+        n += 1
+        parts.append(f"""
+<section class="section news-rail"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}{esc(title)}</h2></div>
+  <div class="rail">{news_story(main_story, names, " rail-main", n=n)}<div class="rail-list">{"".join(news_story(s, names, " text", pic=False) for s in rest)}</div></div>
+</div></section>""")
+    # the map, with the stories for a place listed under it once its dot is chosen
+    out, month = [], None
+    for s in stories:
+        d = date_of(s["date"])
+        m = d.strftime("%Y-%m")
+        if m != month:
+            out.append(f'<h3 class="month" data-month-head="{m}">{d.strftime("%B %Y")}</h3>')
+            month = m
+        tags = " ".join([s["region"]] + s.get("topics", []))
+        topics = "".join(f"<span>{esc(names[k])}</span>" for k in s.get("topics", []))
+        fields = " ".join(interests_of(s["title"]))
+        place = f' data-place="{geomap.place_key(s["place"])}"' if s.get("place") else ""
+        where = f'<span class="where">{esc(s["place"])}</span>' if s.get("place") else ""
+        out.append(f'<article class="row" data-month="{m}" data-tags="{esc(tags)}" data-fields="{esc(fields)}"{place}>{date_box(d)}<div>'
+                   f'<h3><a href="{esc(s["url"])}"{ext(s["url"])}{news_preview(s, names)}>{esc(s["title"])}</a></h3>'
+                   f'<div class="meta">{where}{topics}</div></div></article>')
+    points: dict[str, list] = {}
+    for s in stories:
+        if s.get("place"):
+            points.setdefault(s["place"], [s["lat"], s["lon"], 0])[2] += 1
+    mapped = sum(v[2] for v in points.values())
+    sources = sorted({name for name, _, _ in sn.FEEDS})
+    parts.append(f"""
+<section class="section" id="all-news"><div class="wrap news-map" data-filter-list>
+  <div class="sec-head"><h2>{TRAIL}News on the map</h2></div>
+  {f"""<figure class="map">{geomap.map_svg(points, "story", "where the news is from", facilities=False, target="#news-list",
+                                                                views=dict(UK=(-8.5, 49.8, 2.0, 59.7)), max_zoom=24, marker_exp=0.85)}
+    <figcaption class="small muted">{mapped} stories by where they happened: select a dot to see them.
+      Places are read from each headline, so a few may be missing or approximate. Map: Natural Earth.</figcaption></figure>""" if points else ""}
+  <p class="place-note hidden" id="news-list" data-place-note>Showing news from <strong data-place-name></strong>.
+    <button type="button" class="link-btn" data-place-clear>Show everywhere</button></p>
+  {"".join(out)}
+</div></section>
+<dialog class="story-dialog" data-story-dialog aria-labelledby="story-dialog-title">
+  <figure class="story-img hidden" data-sd-fig><img alt="" referrerpolicy="no-referrer" data-sd-img><figcaption class="hidden" data-sd-credit></figcaption></figure>
+  <div class="sd-body">
+    <p class="kicker"><span class="topic" data-sd-topics></span><span data-sd-date></span><span data-sd-place></span></p>
+    <h2 id="story-dialog-title" data-sd-title></h2>
+    <p class="sd-source">From <strong data-sd-source></strong></p>
+    <div class="actions"><a class="btn btn-navy" data-sd-link target="_blank" rel="noopener noreferrer">Read the full story</a>
+      <button type="button" class="btn btn-line" data-sd-close>Close</button></div>
+  </div>
+</dialog>""")
+    return "".join(parts)
+
+
+def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = None, found_news: list[dict] | None = None):
     import scrape_events as se
 
     own = load("events")
@@ -549,10 +1016,21 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     unmapped = sum(1 for c in confs if not c.get("place_key"))
     series = list(csv.DictReader((CONTENT / "conference_series.csv").open(encoding="utf-8-sig")))
 
+    for e in own:                                          # sign-up and entry forms for our events
+        if e.get("signup") == "form" and forms_api():
+            event_form_page(e)
+
     # ---- home
     own_row = own_event_row(own_up[0], full=False) if own_up else ""
-    ext_next = "\n".join(ext_row(e, "") for e in [e for e in events if e["start"] >= TODAY.isoformat()][:5])
-    conf_next = "\n".join(ext_row(e, "") for e in [e for e in confs if e["start"] >= TODAY.isoformat()][:4])
+    next_events = [e for e in events if e["start"] >= TODAY.isoformat()][:5]
+    ext_next = "\n".join(ext_row(e, "") for e in next_events)
+    shown = {re.sub(r"\W", "", e["title"].lower()) for e in next_events}      # don't list the same thing twice
+
+    def near(c):   # the UK and Europe only on the home page; the rest are on the conferences page
+        g = geo.get(c.get("location", ""))
+        return region_of(g[2].split(", ")[-1] if g else "", c.get("location", "")) in ("uk", "europe", "online")
+    conf_next = "\n".join(ext_row(e, "") for e in [e for e in confs if e["start"] >= TODAY.isoformat()
+                                                   and re.sub(r"\W", "", e["title"].lower()) not in shown and near(e)][:3])
     news_cards = "".join(post_card(n, "news") for n in news[:3])
     home = f"""
 <section class="hero"><div class="wrap">
@@ -564,16 +1042,14 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 </div>{MARK}</section>
 
 <section class="section"><div class="wrap">
-  <div class="sec-head"><h2>{TRAIL}Coming up</h2><a href="events.html">All our events</a></div>
+  <div class="sec-head"><h2>{TRAIL}Coming up</h2><a href="events.html">All our events{f" ({len(own_up)})" if len(own_up) > 1 else ""}</a></div>
   {own_row or '<p class="empty">Our next event will be announced soon. Join the network to hear first.</p>'}
+  <p class="small muted personalise" data-foryou-invite>Want suggestions picked for you? <a href="for-you.html">Choose your interests</a>: they stay in your browser.</p>
 </div></section>
 
-<section class="section foryou-home" data-foryou-home><div class="wrap">
+<section class="section foryou-home hidden" data-foryou-home><div class="wrap">
   <div class="sec-head"><h2>{TRAIL}Picked for you</h2><a href="for-you.html">Change what you see</a></div>
   <div class="list" data-suggestions data-limit="5"></div>
-  <div class="note" data-foryou-invite><p><strong>Want suggestions?</strong> Tell us what you're into, and the site will
-    pick the events, conferences and opportunities most likely to suit you. It's kept only in your browser.</p>
-    <div class="actions"><a class="btn btn-navy" href="for-you.html">Choose my interests</a></div></div>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -583,7 +1059,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="sec-head"><h2>{TRAIL}Conferences</h2><a href="conferences.html">All {len(confs)} conferences</a></div>
+  <div class="sec-head"><h2>{TRAIL}Conferences in the UK and Europe</h2><a href="conferences.html">All {len(confs)} worldwide</a></div>
   <div class="list">{conf_next or '<p class="empty">No upcoming conferences found this week.</p>'}</div>
 </div></section>
 
@@ -606,14 +1082,14 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     present = {c for e in events for c in org_codes(e["org"])}
     rows = [(e, " ".join(org_codes(e["org"]))) for e in events]
     also = "".join(f'<li><a href="{esc(u)}"{ext(u)}>{esc(n)}</a></li>' for n, u in se.MANUAL)
-    past = "".join(f'<li>{fmt(date_of(e["date"]))}: {esc(e["title"])}</li>' for e in own_past)
-    ev = page_head("Events", "Our own talks and workshops, and what's on across the UK's nuclear membership groups.")
+    past = "".join(past_card(e) for e in own_past)
+    ev = page_head("Events", "Our own talks and workshops, and what's on across the UK's nuclear membership groups.", tabs_for="events.html")
     ev += f"""
 <section class="section"><div class="wrap">
-  <div class="sec-head"><h2>{TRAIL}Our events</h2></div>
+  <div class="sec-head"><h2>{TRAIL}Our events</h2><a href="calendar.html">See everything on a calendar</a></div>
   <div class="list" data-gap>{''.join(own_event_row(e, True) for e in own_up) or '<p class="empty">Our next event will be announced soon.</p>'}</div>
-  {f'<details class="small"><summary>Past events</summary><ul>{past}</ul></details>' if past else ''}
 </div></section>
+{f'<section class="section" id="past"><div class="wrap"><div class="sec-head"><h2>{TRAIL}Past events</h2></div><div class="pasts">{past}</div></div></section>' if past else ''}
 <section class="section" id="digest"><div class="wrap" data-filter-list>
   <div class="sec-head"><h2>{TRAIL}Across the UK</h2></div>
   <div class="tools">{chips([(k, v) for k, v in ORG_FILTERS if k in present], "Organisation", "All organisations")}
@@ -625,6 +1101,10 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 </div></section>"""
     write("events.html", layout("events.html", "Events", ev, "Our own events, and upcoming talks, webinars and socials from UK nuclear membership groups.", "events.html"))
 
+    # ---- calendar
+    write("calendar.html", layout("calendar.html", "Calendar", calendar_page(own, events, confs),
+          "Our events, UK nuclear events and conferences on a month-by-month calendar, with a feed to subscribe to.", "calendar.html"))
+
     # ---- conferences
     present_f = [f for f, _ in FIELDS if any(c["field"] == f for c in confs)]
     crow = [(c, FIELD_KEYS.get(c["field"], "other")) for c in confs]
@@ -635,7 +1115,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         f'<section><h3>{esc(f)}</h3><ul>' + "".join(
             f'<li><a href="{esc(s["url"])}"{ext(s["url"])}>{esc(s["name"])}</a><span>{esc(s["organiser"])}. {esc(s["what"])}</span></li>'
             for s in items) + "</ul></section>" for f, items in by_field.items())
-    cf = page_head("Conferences", "Conferences, symposia and schools in nuclear physics, medicine, radiation protection, fusion and energy.")
+    cf = page_head("Conferences", "Conferences, symposia and schools in nuclear physics, medicine, radiation protection, fusion and energy.", tabs_for="conferences.html")
     cf += f"""
 <section class="section"><div class="wrap" data-filter-list>
   <div class="sec-head"><h2>{TRAIL}Upcoming</h2></div>
@@ -660,9 +1140,13 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     write("conferences.html", layout("conferences.html", "Conferences", cf, "Upcoming nuclear conferences, symposia and schools by field, and the major conference series.", "conferences.html"))
 
     # ---- news and articles
-    def listing(kind, items, title, intro, empty, extra=""):
+    def listing(kind, items, title, intro, empty, extra="", front=None):
         cards = "".join(post_card(i, kind) for i in items)
-        body = page_head(title, intro) + f'<section class="section"><div class="wrap">{f'<div class="posts">{cards}</div>' if cards else f'<p class="note">{empty}</p>'}</div></section>{extra}'
+        body = page_head(title, intro, tabs_for=f"{kind}.html")
+        if front:                                   # a page with its own layout (News)
+            body += front(cards)
+        else:
+            body += f'<section class="section"><div class="wrap">{f'<div class="posts">{cards}</div>' if cards else f'<p class="note">{empty}</p>'}</div></section>{extra}'
         write(f"{kind}.html", layout(f"{kind}.html", title, body, intro, f"{kind}.html"))
         for i in items:
             d = date_of(i.get("date"))
@@ -672,7 +1156,8 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
             post = f'{head}<div class="wrap article">{by}<div class="prose doc">{markdown(i["body"])}</div><p><a href="../{kind}.html">Back to {title.lower()}</a></p></div>'
             write(f"{kind}/{i['slug']}.html", layout(f"{kind}/{i['slug']}.html", i["title"], post, i.get("summary", i["title"]), f"{kind}.html"))
 
-    listing("news", news, "News", "What the network is doing, and nuclear news that matters to early-career researchers.", "No news yet.")
+    listing("news", news, "News", "What the network is doing, and the latest nuclear news from the UK and around the world.",
+            "No news from the network yet.", front=lambda cards: news_front(found_news or [], cards))
     write_for_us = f"""
 <section class="form-band" id="write"><div class="wrap">
   <div class="form-intro"><h2>{TRAIL}Write for us</h2>
@@ -680,7 +1165,9 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
       600 to 1,200 words in plain language, with a picture or two if you have them. The committee reads every piece
       before it goes up and will agree any edits with you.</p></div>
   {mail_form("article", "Article for the website", "Working title", ARTICLE_FIELDS, "Write the email",
-             "When your email app opens, attach the article (Word or PDF) and any pictures before you send it.")}
+             "When your email app opens, attach the article (Word or PDF) and any pictures before you send it.",
+             api_send="Send my idea", api_note="No need to attach anything yet: we'll reply by email and you can send the article and pictures then.",
+             thanks="We'll reply by email within a week, and you can send us the article and any pictures then.")}
 </div></section>"""
     listing("articles", articles, "Articles", "Writing by our members: their research, visits, placements and careers.",
             'No articles yet. <a href="#write">Be the first to write one</a>.', write_for_us)
@@ -693,8 +1180,39 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         f'{f"<span>Closes {fmt(date_of(o["closes"]))}</span>" if date_of(o.get("closes")) else ""}'
         f'{f"<span>via {esc(o["source"])}</span>" if o.get("source") else ""}</div>'
         f'{f"<p class=\"muted small\">{inline(o["body"])}</p>" if o.get("body") else ""}</div></article>' for o in opps)
-    op = page_head("Opportunities", "PhD studentships, research posts, fellowships and placements in nuclear fields.")
-    op += f"""<section class="section"><div class="wrap"><div class="list">{orows or '<p class="empty">Nothing open right now. Check back soon, or join the network to get them by email.</p>'}</div>
+    op = page_head("Opportunities", "Ways to get involved with the network, and PhD studentships, research posts, fellowships and placements in nuclear fields.")
+    # our own roles and schemes: (title, what it is, button label, link)
+    mail = lambda subject: f"mailto:{CFG['email']}?subject={urllib.parse.quote(subject)}"
+    # our own form pages when the form server is on; otherwise a Microsoft Form link from site.json, or an email
+    form = lambda key, subject: role_page_name(key) if forms_api() else (CFG.get("forms", {}).get(key) or mail(subject))
+    if forms_api():
+        for key, (r_title, r_subject, r_intro, r_fields) in ROLE_FORMS.items():
+            form_page(role_page_name(key), r_title, esc(r_intro), "opportunities.html", "Back to opportunities",
+                      mail_form(key, r_subject, "Full name", r_fields, "Write the email", api_send="Send",
+                                sections={"name": "About you", r_fields[4 if r_fields[3][0] == "status" else 3][0]: "About the role" if "rep" in key or "ambassador" in key else "What you'd like",
+                                          "consent": "Finally"}),
+                      "opportunities.html", f"{r_title}: Chadwick Institute Young Nuclear Network")
+    ours_roles = [
+        ("Year reps", "Be the network's voice for your year of study: pass on news, tell us what people want, and help at events.",
+         "I'd like to be a year rep", form("year_rep", "Year rep")),
+        ("Cohort reps", "In a doctoral cohort such as RAPTOR or SATURN-2? Link your cohort with the network and bring its ideas to the committee.",
+         "I'd like to be a cohort rep", form("cohort_rep", "Cohort rep")),
+        ("Company ambassadors", "On a placement, internship or industry-funded PhD? Be our link with your company and help set up talks and visits.",
+         "I'd like to be an ambassador", form("company_ambassador", "Company ambassador")),
+        ("Write for us", "Write about your research, a conference, a site visit or your career path. We'll help you edit it and publish it here.",
+         "Pitch an article", "articles.html#write"),
+        ("Find me a mentor", "Get matched with someone a few steps ahead of you, in academia or industry, for occasional career conversations.",
+         "Find me a mentor", form("mentor", "Find me a mentor")),
+    ]
+    role_cards = "".join(f'<li><strong>{esc(t_)}</strong><span>{esc(d_)}</span><a class="btn btn-line" href="{esc(u_)}"{ext(u_)}>{esc(l_)}</a></li>'
+                         for t_, d_, l_, u_ in ours_roles)
+    op += f"""<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Our opportunities</h2></div>
+  <ul class="ways aims roles">{role_cards}</ul>
+</div></section>"""
+    few = (f'<p class="small muted more-by-email">Only a few open right now. New ones go out by email first: '
+           f'<a href="join.html#signup">join the mailing list</a>.</p>') if 0 < len(opps) < 5 else ""
+    op += f"""<section class="section"><div class="wrap"><div class="sec-head"><h2>{TRAIL}PhDs, jobs and placements</h2></div><div class="list">{orows or '<p class="empty">Nothing open right now. New opportunities go out by email first: <a href="join.html#signup">join the mailing list</a>.</p>'}</div>{few}
   <div class="ask"><p><strong>Have an opportunity for nuclear PGRs and postdocs?</strong> Send us the details and a link.</p>{email_block()}</div></div></section>"""
     write("opportunities.html", layout("opportunities.html", "Opportunities", op, "PhDs, jobs, placements and bursaries for nuclear researchers.", "opportunities.html"))
 
@@ -727,34 +1245,41 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     # ---- join
     ACCOUNT_ROUTE = f"""
 <section class="section"><div class="wrap"><div class="route">
-  <div><h2>Create a free account</h2>
-    <p>The easiest way to join. Keep a profile, get suggestions that follow you between devices, see member exclusives
+  <div><h2>Want more? Create a free account</h2>
+    <p>Optional. Keep a profile, get suggestions that follow you between devices, see member exclusives
       such as talk recordings and slides, and choose whether to appear in the members' directory.</p></div>
-  <div class="actions"><a class="btn btn-navy" href="members.html#create">Create a free account</a>
+  <div class="actions"><a class="btn btn-line" href="members.html#create">Create an account</a>
     <a class="btn btn-line" href="members.html">Sign in</a></div>
 </div></div></section>"""
     jn = page_head("Join the network", "Free, and open to anyone at the University of Liverpool with an interest in nuclear science and technology, whatever their department.")
     jn += f"""
-<section class="section"><div class="wrap cols">
-  <div><h2>{TRAIL}Who it's for</h2>
-    <p>Mainly PhD, MPhil and MRes students and postdocs, including the RAPTOR and SATURN-2 doctoral cohorts.
-      Undergraduates and MSc students are welcome at most events, and some events are open to early-career
-      professionals in industry.</p></div>
-  <div><h2>{TRAIL}What you get</h2>
-    <ul class="checks">
-      <li><strong>Talks.</strong> Industry and academic speakers on fission, fusion, decommissioning, radiation protection,
-        nuclear medicine, policy and careers.</li>
-      <li><strong>Workshops.</strong> Practical sessions, from detectors to Monte Carlo modelling and routes to chartership.</li>
-      <li><strong>Site visits.</strong> Visits and industry evenings with employers in the North West.</li>
-      <li><strong>An audience.</strong> A place to try out your research on people from other departments.</li>
-      <li><strong>News.</strong> Our summer school, events digest and opportunities by email.</li></ul></div>
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Who it's for</h2></div>
+  <p class="about-lede join-who">Mainly PhD, MPhil and MRes students and postdocs, including the RAPTOR and SATURN-2 doctoral
+    cohorts. Undergraduates and MSc students are welcome at most events, and some are open to early-career professionals in industry.</p>
 </div></section>
-{ACCOUNT_ROUTE if accounts_on() else ""}<section class="form-band" id="signup"><div class="wrap">
-  <div class="form-intro"><h2>{TRAIL}{"Or just join the mailing list" if accounts_on() else "Sign up"}</h2><p>It takes under a minute. We use your details only to tell you about the
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}What you get</h2></div>
+  <ul class="ways aims">
+    <li><strong>Talks</strong><span>Industry and academic speakers on fission, fusion, decommissioning, radiation protection,
+      nuclear medicine, policy and careers.</span></li>
+    <li><strong>Workshops</strong><span>Practical sessions, from detectors to Monte Carlo modelling and routes to chartership.</span></li>
+    <li><strong>Site visits</strong><span>Visits and industry evenings with employers in the North West.</span></li>
+    <li><strong>An audience</strong><span>A place to try out your research on people from other departments.</span></li>
+    <li><strong>News by email</strong><span>Our summer school, events digest and opportunities.</span></li>
+    <li><strong>Free</strong><span>No fees, and you can leave at any time.</span></li>
+  </ul>
+  <div class="actions join-jump"><a class="btn btn-gold" href="#signup">Join the mailing list</a></div>
+</div></section>
+<section class="form-band" id="signup"><div class="wrap">
+  <div class="form-intro"><h2>{TRAIL}Join the mailing list</h2><p>It takes under a minute. We use your details only to tell you about the
     network's events and opportunities; they stay with the committee and are never shared with partners. You can leave
     at any time. See our <a href="privacy.html">privacy notice</a>.</p></div>
-  {mail_form("join", "Join the network", "Full name", JOIN_FIELDS, "Write my sign-up email")}
+  {mail_form("join", "Join the network", "Full name", JOIN_FIELDS, "Sign up by email",
+             "The button opens your email app with this message ready. Press send there to join.",
+             api_send="Sign up", thanks="You're on the list. Our next email will tell you what's coming up.")}
 </div></section>
+{ACCOUNT_ROUTE if accounts_on() else ""}
 <section class="section"><div class="wrap"><div class="ask"><p><strong>Questions first?</strong> Ask us anything.</p>{email_block()}</div></div></section>"""
     write("join.html", layout("join.html", "Join the network", jn, "Join the Chadwick Institute Young Nuclear Network: free for nuclear researchers at Liverpool.", "join.html"))
 
@@ -770,7 +1295,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     ]
     way_list = "".join(f"<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>" for t, d in ways)
     pt = page_head("Work with us", "Whether you can give one talk or would like to do more over time, we'd love to hear from you. "
-                   "There's no fee, no minimum and no yearly commitment: just whatever suits you.")
+                   "There's no fee, no minimum and no yearly commitment: just whatever suits you.", tabs_for="partners.html")
     pt += f"""
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2>{TRAIL}Ways to help</h2></div>
@@ -797,39 +1322,61 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 <section class="form-band" id="register"><div class="wrap">
   <div class="form-intro"><h2>{TRAIL}Get in touch</h2><p>Tell us a little about yourself and what you'd like to do. Tick as many
     or as few as you like; we'll reply within a week.</p></div>
-  {mail_form("partner", "Getting involved", "Organisation", PARTNER_FIELDS, "Write the email")}
+  {mail_form("partner", "Getting involved", "Organisation", PARTNER_FIELDS, "Write the email", api_send="Send")}
 </div></section>"""
     write("partners.html", layout("partners.html", "Work with us", pt, "Give a one-off talk, host a visit or help in another way: work with the Chadwick Institute Young Nuclear Network.", "partners.html"))
 
     # ---- about
-    ab = page_head("About the network", f"{esc(CFG['tagline'])}")
+    aims = [("Community", "A cross-disciplinary community of nuclear researchers at Liverpool."),
+            ("Industry", "Lasting relationships with employers, starting with the North West nuclear cluster."),
+            ("Professional development", "Support towards membership of professional bodies, CPD and, in time, chartership."),
+            ("Skills", "Practical, employer-relevant training, starting with an annual summer school."),
+            ("Visibility", "A higher profile for Liverpool's nuclear research, regionally and nationally."),
+            ("Outreach", "Public engagement and schools outreach on nuclear science and radiation.")]
+    partners = [("Nuclear Institute", "https://www.nuclearinst.com/"),
+                ("Nuclear Institute Young Generation Network", "https://www.nuclearinst.com/about/ygn/"),
+                ("Society for Radiological Protection", "https://srp-uk.org/"),
+                ("British Nuclear Medicine Society", "https://www.bnms.org.uk/"),
+                ("Institute of Physics and Engineering in Medicine (IPEM)", "https://www.ipem.ac.uk/"),
+                ("UK Fusion Student Network", "https://www.ukfsn.co.uk/"),
+                ("Employers across the North West nuclear cluster", "https://nwna.co.uk/")]
+    aim_list = "".join(f"<li><strong>{esc(t_)}</strong><span>{esc(d_)}</span></li>" for t_, d_ in aims)
+    partner_list = "".join(f'<li><a href="{esc(u)}"{ext(u)}>{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in partners)
+    ab = page_head("About the network", f"{esc(CFG['tagline'])}", tabs_for="about.html")
     ab += f"""
-<section class="section"><div class="wrap cols">
-  <div class="prose"><h2>{TRAIL}Who we are</h2>
-    <p>Nuclear researchers at Liverpool sit across Physics, Engineering, Chemistry, Environmental Sciences, Medicine and
-      beyond, yet rarely meet. The Chadwick Institute Young Nuclear Network brings them together: a student-led
-      community of PGRs and postdocs, hosted by the Chadwick Institute for Nuclear Innovation.</p>
-    <p>The Institute, launched in June 2026, is named after Sir James Chadwick, who discovered the neutron and held the
-      Chair of Physics at Liverpool.</p></div>
-  <div class="prose"><h2>{TRAIL}What we aim to do</h2><ul class="checks">
-    <li><strong>Community.</strong> A cross-disciplinary community of nuclear researchers at Liverpool.</li>
-    <li><strong>Industry.</strong> Lasting relationships with employers, starting with the North West nuclear cluster.</li>
-    <li><strong>Professional development.</strong> Support towards membership of professional bodies, CPD and, in time, chartership.</li>
-    <li><strong>Skills.</strong> Practical, employer-relevant training, starting with an annual summer school.</li>
-    <li><strong>Visibility.</strong> A higher profile for Liverpool's nuclear research, regionally and nationally.</li>
-    <li><strong>Outreach.</strong> Public engagement and schools outreach on nuclear science and radiation.</li></ul></div>
+<section class="section"><div class="wrap about-intro">
+  <p class="about-lede">Nuclear researchers at Liverpool sit across Physics, Engineering, Chemistry, Environmental Sciences,
+    Medicine and beyond, yet rarely meet. We bring them together: a student-led community of PGRs and postdocs, hosted by
+    the Chadwick Institute for Nuclear Innovation.</p>
+  <aside class="about-aside"><figure class="chadwick"><img src="images/about/james_chadwick.jpg" width="800" height="600"
+      alt="Sir James Chadwick in a tweed suit, round glasses and a patterned tie, looking down to his left, around 1945" loading="lazy" decoding="async">
+      <figcaption>Los Alamos National Laboratory, c. 1945 ·
+        <a href="https://commons.wikimedia.org/wiki/File:James_Chadwick.jpg" target="_blank" rel="noopener noreferrer">Commons</a></figcaption></figure>
+    <div class="chadwick-text"><p class="who"><strong>Sir James Chadwick</strong> <span>1891–1974 · Nobel Prize in Physics, 1935</span></p>
+    <p>The Institute, launched in June 2026, is named after him. He discovered the neutron and held the Chair of Physics at Liverpool.</p></div></aside>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}What we aim to do</h2></div>
+  <ul class="ways aims">{aim_list}</ul>
 </div></section>
 {committee_section()}
-<section class="section"><div class="wrap cols">
-  <div class="prose"><h2>{TRAIL}How we're run</h2>
-    <p>The student committee above runs the network and makes its decisions. Prof Peter Bryant, Director of the Chadwick
+<section class="section"><div class="wrap cols about-pair">
+  <div><h2>{TRAIL}How we're run</h2>
+    <p>The student committee runs the network and makes its decisions. Prof Peter Bryant, Director of the Chadwick
       Institute, is our academic adviser.</p></div>
-  <div class="prose"><h2>{TRAIL}Who we work with</h2>
-    <p>The Nuclear Institute and its Young Generation Network, the Society for Radiological Protection, the British
-      Nuclear Medicine Society, the UK Fusion Student Network and employers across the North West nuclear cluster.</p></div>
+  <div><h2>{TRAIL}Who we work with</h2>
+    <ul class="partner-list">{partner_list}</ul></div>
 </div></section>
-<section class="section"><div class="wrap"><div class="prose"><h2>{TRAIL}Contact</h2>{email_block()}
-  <p><a href="{CFG['linktree']}"{ext(CFG['linktree'])}>Instagram, LinkedIn and more on our Linktree</a></p></div></div></section>"""
+
+<section class="band"><div class="wrap">
+  <div><h2>{TRAIL}Get in touch</h2>
+    <p>Questions, ideas, or want to help run something? Email us, or find us on Instagram and LinkedIn.</p>
+    <div class="about-contact">{email_block()}</div></div>
+  <div class="actions"><a class="btn btn-navy" href="{CFG['linkedin']}"{ext(CFG['linkedin'])}>Follow us on LinkedIn</a>
+    <a class="btn btn-line" href="{CFG['linktree']}"{ext(CFG['linktree'])}>Instagram and more</a>
+    <a class="btn btn-line" href="partners.html">Work with us</a></div>
+</div></section>"""
     write("about.html", layout("about.html", "About", ab, "About the Chadwick Institute Young Nuclear Network: who we are, what we do and who we work with.", "about.html"))
 
     # ---- research: members' papers and reports. Locked (no entries or files published) until research_open is true
@@ -838,10 +1385,11 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     share = f"""
 <section class="form-band" id="share"><div class="wrap">
   <div class="form-intro"><h2>{TRAIL}Share your paper</h2><p>Members can share a paper, preprint, report or thesis chapter. Send us
-    the details and a link (a DOI or arXiv link is best); if it isn't published anywhere, attach the file to the email.
+    the details and a link (a DOI or arXiv link is best); if it isn't published anywhere, we'll ask you for the file.
     The committee checks each one before it goes up.</p></div>
   {mail_form("paper", "Paper for the research page", "Title", PAPER_FIELDS, "Write the email",
-             "If you're sending a file, attach it in your email app before you send.")}
+             "If you're sending a file, attach it in your email app before you send.",
+             api_send="Send", api_note="Sending a file? We'll reply by email so you can attach it.")}
 </div></section>"""
     if is_open:
         rows = []
@@ -897,18 +1445,24 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     shares them with partners or anyone else. You can download your data or delete your account at any time from the
     Account tab; deleting it removes your profile straight away. Accounts unused for three years are deleted.</p>
   <h2>Signing up</h2>
-  <p>The forms on this website don't send or store anything themselves: pressing the button opens your own
-    email app with a message to the network's mailbox, and nothing reaches us until you send it. We ask only for what
+  <p>When you send one of the forms on this website, your answers go to a small form server run by the student
+    committee on a computer in Liverpool, and are kept there in a private database. Only the committee can
+    read them. The server doesn't keep your IP address: it holds a scrambled, one-way version in memory for an hour, only to block floods of
+    spam. If the server can't be reached, the form opens your own email app instead, and nothing reaches us until you press send.
+    We ask only for what
     we need to run the network: your name, email, department and interests (or, if you'd like to work with us, your organisation and
-    contact details). Your details are seen only by the student committee, used only to tell you about the network's events
-    and opportunities, and never shared with partners or anyone else. We follow the University of Liverpool's data
-    protection policy.</p>
+    contact details), plus anything a particular form asks for, such as an entry for a competition. Your details are seen only by
+    the student committee, used only for the reason the form gives, and never shared with partners or anyone else. Sign-ups and
+    entries for a single event are deleted after it. We follow the University of Liverpool's data protection policy.</p>
   <h2>Leaving or asking about your data</h2>
   <p>Every email we send has an unsubscribe link. To see, correct or delete what we hold about you, email us and we'll
     do it within a month.</p>{email_block()}
-  <h2>Other organisations' events</h2>
+  <h2>Other organisations' events and news</h2>
   <p>Event and conference listings are collected from other organisations' public pages. We keep only the title, dates,
     place, organiser and a link; descriptions and images stay on their sites.</p>
+  <p>The News page shows headlines from news sites' public feeds: we keep only the headline, date, source, link and the
+    address of the story's picture. Those pictures load straight from the publisher's website, so, as with any
+    picture on the web, your browser contacts that site when you open the News page. We never send it anything else.</p>
 </div></div></section>"""
     write("privacy.html", layout("privacy.html", "Privacy", pv, "How the Chadwick Institute Young Nuclear Network handles personal data."))
     nf = page_head("Page not found", 'That page has moved or never existed. Try the <a href="index.html">home page</a> or our <a href="events.html">events</a>.')
@@ -938,6 +1492,9 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     for n in news[:12]:
         items.append({"kind": "news", "title": n["title"], "url": f"news/{n['slug']}.html", "start": n.get("date", ""),
                       "org": "News", "region": "uk", "fields": interests_of(n["title"] + " " + n.get("summary", "") + " " + n["body"][:600])})
+    for s in found_news or []:                   # nuclear news from other sites
+        items.append({"kind": "news", "title": s["title"], "url": s["url"], "start": s["date"], "org": s["source"],
+                      "region": s["region"], "fields": interests_of(s["title"])})
     seen, unique = set(), []                     # an IOP conference is both an event and a conference: keep one
     for it in sorted(items, key=lambda i: i["kind"] != "conference"):
         k = (re.sub(r"\W", "", it["title"].lower()), it["start"])
@@ -1177,29 +1734,44 @@ def members_page() -> str:
 
 
 def committee_section() -> str:
-    """Meet the committee: each member with their role and the relationships they look after
-    (content/committee.csv: name, role, studentship, relationships separated by ;)."""
+    """Meet the committee: each member with their role, studentship and bio (content/committee.csv; the
+    relationships column is not shown). Long bios show their first sentence, with the rest under "Read more"."""
     f = CONTENT / "committee.csv"
     if not f.exists():
         return ""
     people = list(csv.DictReader(f.open(encoding="utf-8-sig")))
-    cards = "".join(
-        f'''<li><h3>{esc(m["name"])}</h3><p class="role">{esc(m["role"])}</p>
-  {f'<p class="small">{esc(m["studentship"])}</p>' if m.get("studentship") else ""}{f'<p class="small">{inline(m["bio"])}</p>' if m.get("bio") else ""}<p class="small muted">Looks after</p><ul>{"".join(f"<li>{esc(x.strip())}</li>" for x in m["relationships"].split(";") if x.strip())}</ul></li>'''
-        for m in people)
-    return f'''<section class="section" id="committee"><div class="wrap">
+
+    def bio(text):
+        if not text:
+            return ""
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip(), maxsplit=1)
+        if len(text) < 170 or len(parts) < 2:
+            return f'<p class="bio">{inline(text)}</p>'
+        return (f'<p class="bio">{inline(parts[0])}</p><details class="more"><summary><span>Read more</span></summary>'
+                f'<p class="bio">{inline(parts[1])}</p></details>')
+
+    def card(m):
+        initials = "".join(w[0] for w in m["name"].split()[:2]).upper()
+        study = f'<p class="small muted">{esc(m["studentship"])}</p>' if m.get("studentship") else ""
+        return (f'<li><div class="who"><span class="avatar" aria-hidden="true">{esc(initials)}</span>'
+                f'<div><h3>{esc(m["name"])}</h3><p class="role">{esc(m["role"])}</p></div></div>{study}{bio(m.get("bio", ""))}</li>')
+    cards = "".join(card(m) for m in people)
+    return f"""<section class="section" id="committee"><div class="wrap">
   <div class="sec-head"><h2>{TRAIL}Meet the committee</h2></div>
-  <p class="intro">We're PhD students who wanted a place for nuclear researchers at Liverpool to meet each other and the
-    people they'll work with. Each of us looks after a few relationships, so if you'd like to work with one of these
-    organisations, that's the person to talk to.</p>
+  <p class="lead-in">We're PhD students who wanted a place for nuclear researchers at Liverpool to meet each other and the
+    people they'll work with.</p>
   <ul class="committee">{cards}</ul>
-</div></section>'''
+</div></section>"""
 
 
 def post_card(i: dict, kind: str) -> str:
     d = date_of(i.get("date"))
     by = f'<p class="byline">{esc(i["author"])}</p>' if i.get("author") else ""
-    return (f'<article class="post">{f"<time datetime={d.isoformat()}>{fmt(d, False)}</time>" if d else ""}'
+    # a picture on top (image: file in content/images/, image_alt), or the logo on sand if there isn't one
+    pic = (f'<img src="images/{esc(i["image"])}" alt="{esc(i.get("image_alt", ""))}" loading="lazy" decoding="async">'
+           if i.get("image") else f'<div class="ph" aria-hidden="true">{LOGO}</div>')
+    return (f'<article class="post"><a class="post-img" href="{kind}/{esc(i["slug"])}.html" tabindex="-1" aria-hidden="true">{pic}</a>'
+            f'{f"<time datetime={d.isoformat()}>{fmt(d, False)}</time>" if d else ""}'
             f'<h3><a href="{kind}/{esc(i["slug"])}.html">{esc(i["title"])}</a></h3>{by}'
             f'<p class="muted">{inline(i.get("summary", ""))}</p></article>')
 
@@ -1211,6 +1783,7 @@ def main():
         data = json.loads((OUT / "events.json").read_text(encoding="utf-8"))
         scraped, errors = [e for e in data["events"] if e["end"] >= TODAY.isoformat()], {}
         found_opps = data.get("opportunities", [])
+        found_news = data.get("news", [])
     else:
         import scrape_events
         scraped, errors = scrape_events.collect()
@@ -1220,6 +1793,12 @@ def main():
             found_opps = scrape_events.scrape_opportunities()
         except Exception as e:                                  # opportunities are extra: never block the build
             print(f"Opportunities: {e}"); found_opps = []
+        try:
+            import scrape_news
+            found_news, news_errors = scrape_news.collect()
+            errors = {**errors, **{f"news: {k}": v for k, v in news_errors.items()}}
+        except Exception as e:                                  # news is extra too
+            print(f"News: {e}"); found_news = []
     # start from a clean site/ (keeping nothing old), then the assets and pictures
     OUT.mkdir(exist_ok=True)
     for old in sorted(OUT.rglob("*"), reverse=True):   # empty site/: files first, then the folders that will let go
@@ -1232,13 +1811,13 @@ def main():
         shutil.copytree(CONTENT / "images", OUT / "images", dirs_exist_ok=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     (OUT / "events.json").write_text(json.dumps(
-        {"scraped": dt.datetime.now().isoformat(timespec="minutes"), "errors": errors, "events": scraped, "opportunities": found_opps},
+        {"scraped": dt.datetime.now().isoformat(timespec="minutes"), "errors": errors, "events": scraped, "opportunities": found_opps, "news": found_news},
         indent=1, ensure_ascii=False), encoding="utf-8")
     with open(OUT / "events.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=["start", "end", "org", "title", "location", "category", "url"], extrasaction="ignore")
         w.writeheader()
         w.writerows(scraped)
-    build(scraped, errors, found_opps)
+    build(scraped, errors, found_opps, found_news)
 
 
 if __name__ == "__main__":

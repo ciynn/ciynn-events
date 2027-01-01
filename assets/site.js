@@ -14,6 +14,7 @@
     var signedIn = !!(s && (s.refresh_token || (s.expires_at && s.expires_at * 1000 > Date.now())));
     join.textContent = '';
     join.classList.toggle('me', signedIn);
+    if (join.dataset.href) join.setAttribute('href', signedIn ? join.dataset.href.replace(/join\.html$/, 'members.html') : join.dataset.href);
     if (!signedIn) { join.textContent = join.dataset.label; join.removeAttribute('aria-label'); return; }
     var meta = (s.user && s.user.user_metadata) || {};
     var name = me.name || meta.full_name || meta.username || '';
@@ -104,41 +105,93 @@
       navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy this message:', text); });
     } else { window.prompt('Copy this message:', text); }
   }
+  // Site forms. With data-api the answers are posted to the network's form server; if that fails (or there is
+  // no data-api) the visitor's email app opens with the message filled in instead.
   document.querySelectorAll('[data-mailform]').forEach(function (form) {
     var message = '';
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var bad = [];
-      form.querySelectorAll('input, select, textarea').forEach(function (el) {
-        var field = el.closest('.field, .agree');
-        var ok = el.checkValidity();
-        if (field) field.classList.toggle('invalid', !ok);
-        if (!ok) bad.push(el);
-      });
-      form.querySelector('[data-error]').classList.toggle('hidden', bad.length === 0);
-      if (bad.length) { bad[0].focus(); return; }
-
-      var lines = [], seen = {};
-      form.querySelectorAll('input, select, textarea').forEach(function (el) {
+    var inputs = function () {
+      return Array.prototype.filter.call(form.querySelectorAll('input, select, textarea'), function (el) { return !el.closest('.hp'); });
+    };
+    var answers = function () {
+      var out = [], seen = {};
+      inputs().forEach(function (el) {
         var name = el.name;
         if (!name || seen[name]) return;
         if (el.type === 'checkbox' && el.closest('.boxes')) {
           seen[name] = true;
           var ticked = Array.prototype.map.call(form.querySelectorAll('.boxes input[name="' + CSS.escape(name) + '"]:checked'), function (c) { return c.value; });
-          lines.push(name + ': ' + (ticked.join(', ') || '-'));
+          out.push([name, ticked.join(', '), 'list']);
+        } else if (el.type === 'radio') {
+          seen[name] = true;
+          var on = form.querySelector('input[type=radio][name="' + CSS.escape(name) + '"]:checked');
+          out.push([name, on ? on.value : '', 'text']);
         } else if (el.type === 'checkbox') {
-          lines.push((el.checked ? '[x] ' : '[ ] ') + name);
+          out.push([name, el.checked ? 'Yes' : 'No', 'agree']);
         } else {
-          lines.push(name + ': ' + (el.value.trim() || '-'));
+          out.push([name, el.value.trim(), 'text']);
         }
+      });
+      return out;
+    };
+    var byEmail = function (list, fallback) {
+      var lines = list.map(function (a) {
+        return a[2] === 'agree' ? (a[1] === 'Yes' ? '[x] ' : '[ ] ') + a[0] : a[0] + ': ' + (a[1] || '-');
       });
       var who = form.querySelector('[name="' + CSS.escape(form.dataset.subjectField) + '"]');
       var subject = form.dataset.subject + (who && who.value.trim() ? ': ' + who.value.trim() : '');
       message = lines.join('\n') + '\n\n(Sent from the network website.)';
-      form.querySelector('[data-sent]').classList.remove('hidden');
+      var box = form.querySelector('[data-sent]');
+      box.querySelector('[data-sent-fallback]').classList.toggle('hidden', !fallback);
+      box.classList.remove('hidden');
       window.location.href = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(message);
       form.dataset.lastSubject = subject;
+    };
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var bad = [];
+      inputs().forEach(function (el) {
+        var field = el.closest('.field, .agree');
+        var ok = el.checkValidity();
+        if (field) field.classList.toggle('invalid', !ok);
+        if (!ok) bad.push(el);
+      });
+      form.querySelectorAll('[data-need-one]').forEach(function (set) {   // a required tick-list: at least one box
+        var ok = !!set.querySelector('input:checked');
+        set.classList.toggle('invalid', !ok);
+        if (!ok) bad.push(set.querySelector('input'));
+      });
+      var err = form.querySelector('[data-error]');
+      err.textContent = 'Please fill in the boxes marked in gold.';
+      err.classList.toggle('hidden', bad.length === 0);
+      if (bad.length) { bad[0].focus(); return; }
+      var list = answers();
+      if (!form.dataset.api) { byEmail(list, false); return; }
+
+      var button = form.querySelector('button[type="submit"]'), label = button.textContent;
+      button.disabled = true; button.textContent = 'Sending...';
+      var fields = {};
+      list.forEach(function (a) { fields[a[0]] = a[1]; });
+      var trap = form.querySelector('.hp input');
+      fetch(form.dataset.api, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, mode: 'cors', credentials: 'omit',
+        body: JSON.stringify({ form: form.dataset.form, fields: fields, website: trap ? trap.value : '', ms: Math.round(performance.now()) })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          button.disabled = false; button.textContent = label;
+          if (res.ok) {
+            form.querySelectorAll('.grid, .actions, .muted, [data-error], [data-sent]').forEach(function (x) { x.classList.add('hidden'); });
+            var done = form.querySelector('[data-sent-api]');
+            done.classList.remove('hidden'); done.focus();
+            form.scrollIntoView({ block: 'nearest' });
+          } else if (res.error === 'email') {
+            err.textContent = 'Please check your email address.'; err.classList.remove('hidden');
+          } else if (res.error === 'fast') {
+            err.textContent = 'That was very quick! Please check your answers and press the button again.'; err.classList.remove('hidden');
+          } else {
+            byEmail(list, true);
+          }
+        }, function () { button.disabled = false; button.textContent = label; byEmail(list, true); });
     });
     var copy = form.querySelector('[data-copy-form]');
     if (copy) copy.addEventListener('click', function () {
@@ -146,20 +199,57 @@
     });
     form.addEventListener('input', function (ev) {
       var field = ev.target.closest('.invalid');
-      if (field && ev.target.checkValidity()) field.classList.remove('invalid');
+      if (field && (ev.target.checkValidity() && (!field.hasAttribute('data-need-one') || field.querySelector('input:checked')))) field.classList.remove('invalid');
     });
+  });
+
+  // News preview: clicking a headline from another site opens a card with its source and a link to the full story.
+  // Ctrl/Cmd/Shift-click and middle-click still go straight to the story; without this script the link just works.
+  var sd = document.querySelector('[data-story-dialog]');
+  if (sd && typeof sd.showModal === 'function') {
+    var q = function (k) { return sd.querySelector('[data-sd-' + k + ']'); };
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[data-preview]');
+      if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      ev.preventDefault();
+      var src = a.dataset.source || 'the publisher';
+      q('title').textContent = a.textContent;
+      q('source').textContent = src;
+      q('topics').textContent = a.dataset.topics || '';
+      q('date').textContent = a.dataset.date || '';
+      q('place').textContent = a.dataset.place || '';
+      ['topics', 'date', 'place'].forEach(function (k) { q(k).classList.toggle('hidden', !q(k).textContent); });
+      var link = q('link'); link.href = a.href; link.textContent = 'Read the full story on ' + src + '\u2019s website';
+      var img = a.dataset.img || '';
+      q('fig').classList.toggle('hidden', !img);
+      if (img) q('img').src = /^https?:/.test(img) ? img : new URL(img, document.baseURI).href;
+      q('credit').textContent = a.dataset.credit || '';
+      q('credit').classList.toggle('hidden', !a.dataset.credit);
+      sd.showModal();
+      link.focus();
+    });
+    q('close').addEventListener('click', function () { sd.close(); });
+    sd.addEventListener('click', function (ev) { if (ev.target === sd) sd.close(); });   // click outside the card
+    q('img').addEventListener('error', function () { q('fig').classList.add('hidden'); });
+  }
+
+  // News pictures are shown from the publishers' sites: if one fails, use our own photo instead
+  document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+    var swap = function () { if (img.dataset.fallback) { img.src = img.dataset.fallback; img.removeAttribute('data-fallback'); } };
+    img.addEventListener('error', swap);
+    if (img.complete && img.naturalWidth === 0) swap();
   });
 
   // Zoomable map: wheel or pinch to zoom, drag to move, buttons for keyboard and phones. Markers keep their
   // size on screen as you zoom, so close-together places separate.
   document.querySelectorAll('svg[data-zoomable]').forEach(function (svg) {
     var frame = svg.parentNode, box = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);
-    var W = box[2], H = box[3], vb = { x: 0, y: 0, w: W, h: H }, MAX = 8;
+    var W = box[2], H = box[3], vb = { x: 0, y: 0, w: W, h: H }, MAX = +svg.dataset.maxZoom || 8;
     var sized = svg.querySelectorAll('[data-r], [data-fs]'), pending = false, dragged = false;
     function draw() {
       pending = false;
       svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
-      var k = W / vb.w, s = 1 / Math.pow(k, 0.75);        // markers shrink a little less than the map grows
+      var k = W / vb.w, s = 1 / Math.pow(k, +svg.dataset.markerExp || 0.75);   // markers shrink a little less than the map grows
       sized.forEach(function (el) {
         if (el.dataset.r) el.setAttribute('r', (el.dataset.r * s).toFixed(2));
         if (el.dataset.fs) el.style.fontSize = (el.dataset.fs * s).toFixed(2) + 'px';
@@ -226,6 +316,10 @@
       b.addEventListener('click', function () {
         if (b.dataset.zoom === 'in') zoomAt(1.8);
         else if (b.dataset.zoom === 'out') zoomAt(1 / 1.8);
+        else if (b.dataset.view) {                         // a preset area, e.g. the UK: "x y w h" in map units
+          var v = b.dataset.view.split(' ').map(Number), w = Math.max(v[2], v[3] * W / H);
+          vb = { x: v[0] + v[2] / 2 - w / 2, y: v[1] + v[3] / 2 - w * H / W / 2, w: w, h: w * H / W }; clamp(); redraw();
+        }
         else { vb = { x: 0, y: 0, w: W, h: H }; redraw(); }
       });
     });
@@ -352,6 +446,7 @@
     if (!lists.length) return;
     var ready = prefs && ((prefs.interests && prefs.interests.length) || trained());
     document.querySelectorAll('[data-foryou-invite]').forEach(function (el) { el.classList.toggle('hidden', !!ready); });
+    document.querySelectorAll('[data-foryou-home]').forEach(function (el) { el.classList.toggle('hidden', !ready); });
     lists.forEach(function (list) {
       list.textContent = '';
       if (!ready) {
@@ -361,14 +456,18 @@
       var learned = document.querySelector('[data-learned]');
       if (learned) learned.textContent = describeModel(data.fields);
       var now = new Date(), picks = [];
-      data.items.forEach(function (it) { var r = score(it, prefs, data.fields, now); if (r) picks.push({ it: it, r: r }); });
+      var kinds = list.dataset.kinds ? list.dataset.kinds.split(' ') : null;   // e.g. only news on the News page
+      data.items.forEach(function (it) {
+        if (kinds && kinds.indexOf(it.kind) < 0) return;
+        var r = score(it, prefs, data.fields, now); if (r) picks.push({ it: it, r: r });
+      });
       picks.sort(function (a, b) { return b.r.s - a.r.s || (a.it.start || '9').localeCompare(b.it.start || '9'); });
       picks = picks.slice(0, +list.dataset.limit || 10);
       if (!picks.length) {
         list.innerHTML = '<p class="empty">Nothing matches right now. Try adding an interest, or travelling a bit further.</p>';
         return;
       }
-      var KIND = { ours: 'Our event', event: 'Event', conference: 'Conference', opportunity: 'Opportunity', news: 'News' };
+      var KIND = { ours: 'Our event', event: 'Event', conference: 'Conference', opportunity: 'Opportunity', news: 'Our news' };
       picks.forEach(function (p) {
         var it = p.it, a = document.createElement('article'), url = /^https?:/.test(it.url) ? it.url : root + it.url;
         a.className = 'row suggestion';
@@ -382,7 +481,12 @@
         if (/^https?:/.test(it.url)) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
         h.appendChild(link);
         var meta = document.createElement('div'); meta.className = 'meta';
-        var kind = document.createElement('span'); kind.className = 'org'; kind.textContent = KIND[it.kind] || it.kind; meta.appendChild(kind);
+        var kind = document.createElement('span'); kind.className = 'org';
+        kind.textContent = it.kind === 'news' && /^https?:/.test(it.url) ? 'News' : (KIND[it.kind] || it.kind); meta.appendChild(kind);
+        if (it.kind === 'news' && /^https?:/.test(it.url)) {        // other sites' news: the source shows in the preview
+          link.dataset.preview = ''; link.dataset.source = it.org || '';
+          if (d) link.dataset.date = d.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
         if (it.place) { var pl = document.createElement('span'); pl.textContent = it.place; meta.appendChild(pl); }
         if (p.r.why.length) { var w = document.createElement('span'); w.className = 'why'; w.textContent = 'Because: ' + p.r.why.slice(0, 2).join(', '); meta.appendChild(w); }
         body.appendChild(h); body.appendChild(meta);
@@ -475,4 +579,34 @@
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     });
   });
+})();
+
+// Calendar: one month at a time (this month first), previous and next buttons, and ticks for what to show
+(function () {
+  'use strict';
+  var cal = document.querySelector('[data-cal]');
+  if (!cal) return;
+  var months = [].slice.call(cal.querySelectorAll('.cal-month'));
+  var i = 0;
+  cal.classList.add('paged');
+  function show(n) {
+    i = Math.max(0, Math.min(months.length - 1, n));
+    months.forEach(function (m, k) { m.classList.toggle('on', k === i); });
+  }
+  cal.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-cal-step]');
+    if (!b) return;
+    show(i + Number(b.getAttribute('data-cal-step')));
+    var again = months[i].querySelector('[data-cal-step="' + b.getAttribute('data-cal-step') + '"]:not(:disabled)') ||
+                months[i].querySelector('[data-cal-step]:not(:disabled)');
+    if (again) again.focus();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target.closest('input, textarea, select')) return;
+    if (ev.key === 'ArrowLeft') show(i - 1); else if (ev.key === 'ArrowRight') show(i + 1);
+  });
+  cal.querySelectorAll('[data-cal-kind]').forEach(function (box) {
+    box.addEventListener('change', function () { cal.classList.toggle('no-' + box.getAttribute('data-cal-kind'), !box.checked); });
+  });
+  show(0);
 })();
