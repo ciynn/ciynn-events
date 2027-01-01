@@ -23,6 +23,7 @@ the website, GitHub or any form service.
 import csv
 import datetime as dt
 import html
+import hashlib
 import json
 import re
 import shutil
@@ -467,7 +468,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={asset_v('style.css')}">
 <link rel="alternate" type="application/rss+xml" title="News" href="{root}feed.xml">
 {head_extra}</head>
 <body>
@@ -497,7 +498,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
       Updated {fmt(TODAY, False)}.</p>
   </div>
 </footer>
-<script src="{root}assets/site.js" defer></script>
+<script src="{root}assets/site.js?v={asset_v('site.js')}" defer></script>
 </body>
 </html>
 """
@@ -506,6 +507,12 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
 def page_head(title: str, intro: str = "", crumb: str = "", tabs_for: str = "") -> str:
     return (f'<section class="page-head"><div class="wrap">{subnav(tabs_for) if tabs_for else ""}{crumb}<h1>{title}</h1>'
             f'{f"<p>{intro}</p>" if intro else ""}</div></section>')
+
+
+def asset_v(name: str) -> str:
+    """A short fingerprint of an asset file: links carry ?v=<it>, so browsers fetch a changed file straight away
+    instead of using a cached old copy (Cloudflare tells them to keep files for hours)."""
+    return hashlib.sha256((HERE / "assets" / name).read_bytes()).hexdigest()[:10]
 
 
 def short(url: str) -> str:
@@ -1745,7 +1752,7 @@ def members_page() -> str:
   <noscript><p class="note">The members' area needs JavaScript.</p></noscript>
 </div></section>
 <script src="{SUPABASE_JS[0]}" integrity="{SUPABASE_JS[1]}" crossorigin="anonymous" defer></script>
-<script src="assets/members.js" defer></script>"""
+<script src="assets/members.js?v={asset_v('members.js')}" defer></script>"""
     csp = CSP.replace("script-src 'self'", "script-src 'self' https://cdn.jsdelivr.net") \
              .replace("connect-src 'self'", f"connect-src 'self' {url}")
     return layout("members.html", "Members", body, "Your free members' account: profile, suggestions, exclusives and directory.", "members.html", csp=csp)
