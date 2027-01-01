@@ -663,3 +663,13 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 .about-aside .chadwick-text p { margin: 0; }
 .about-aside .who strong { display: block; font-size: 1.15rem; line-height: 1.25; }
 .about-aside .who span { font-size: .85rem; }
+
+/* LinkedIn and WhatsApp buttons, with the brands' logos */
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.social a { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px 9px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--fg); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.social a:hover { border-color: var(--navy, #1F2B7D); box-shadow: 0 2px 8px rgba(18, 26, 74, .08); }
+.social svg { width: 22px; height: 22px; flex: none; }
+.actions .social { margin: 0; }
+.foot-social { display: inline-flex; align-items: center; gap: 7px; }
+.foot-social svg { width: 16px; height: 16px; flex: none; }

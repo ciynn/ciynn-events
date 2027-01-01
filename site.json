@@ -6,6 +6,7 @@
   "email": "ChadwickInstituteNetwork@outlook.com",
   "linktree": "https://linktr.ee/chadwick_institute_network",
   "linkedin": "https://www.linkedin.com/company/chadwick-institute-young-nuclear-network",
+  "whatsapp": "https://chat.whatsapp.com/EmBvCY4iIlLB7IN15OtHA6",
   "base_url": "https://ciynn.com/",
   "_comment": "The sign-up, partner and article forms address their emails to 'email' above. research_open: false keeps the Research page locked (nothing from content/research/ is published); set it to true to open it.",
   "research_open": false,
