@@ -29,7 +29,7 @@ START = "2027-01-02"   # day 1
 ISOTOPE_ELEMENTS = "U I Cs Co Sr Rn Tc Ra Th Po Xe Kr Ir Lu Pb K Mo".split()
 # sets people have already played, kept exactly as they were when the question list changes (set 1 first)
 PINNED = [
-    ["Name a UK nuclear site: a power station, lab, or fuel, defence or waste site", "Name a chemical element found in the human body",
+    ["Name a UK nuclear site: a power station, lab, fuel or waste site", "Name a chemical element found in the human body",
      "Name a type of radiation", "Name an isotope of uranium", "Name a word or name associated with Chernobyl"],
 ]
 

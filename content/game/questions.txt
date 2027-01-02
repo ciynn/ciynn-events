@@ -14,7 +14,7 @@
 # small typos are forgiven, and "Hinkley Point B" also matches "Hinkley Point".
 # Add new questions at the end: the daily order depends on the order here.
 
-## Name a UK nuclear site: a power station, lab, or fuel, defence or waste site
+## Name a UK nuclear site: a power station, lab, fuel or waste site
 topic: Power stations
 2 Calder Hall | Sellafield | Windscale
 3 Chapelcross
@@ -34,21 +34,13 @@ topic: Power stations
 *3 Winfrith     # its steam-generating heavy water reactor supplied the grid, 1968-90
 1 Harwell
 2 Culham
-2 Aldermaston | AWE Aldermaston
 2 Capenhurst
 2 Springfields
 2 Drigg | LLWR
-3 Burghfield
 3 Risley     # the UKAEA's northern headquarters, near Warrington
 3 Daresbury
 3 Amersham
-3 Faslane
-3 Devonport
-3 Rosyth
-3 Barrow-in-Furness | Barrow
-3 Raynesway | Rolls-Royce Raynesway | Derby
 3 Rutherford Appleton Laboratory | RAL
-3 Coulport
 3 Lillyhall | Workington
 3 Windscale Piles | Windscale piles
 
