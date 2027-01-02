@@ -939,6 +939,16 @@ ORG_FILTERS = [("NI", "Nuclear Institute"), ("YGN", "YGN"), ("SRP", "SRP"), ("Wi
                ("IPEM", "IPEM"), ("IOP", "IOP"), ("NIA", "NIA")]
 
 
+# Resources: the question each group answers, and a line on what's in it
+RES_GROUPS = {
+    "Law and regulation": ("What does UK law require?", "The regulations for work with radiation and for nuclear sites, and the official guidance on meeting them."),
+    "International standards": ("What do the international bodies recommend?", "The principles and dose limits that national rules are built on."),
+    "Medical": ("Working with patients?", "The rules for medical exposures and for giving radioactive substances to people."),
+    "Policy and strategy": ("Where is UK nuclear heading?", "Plans for new nuclear power, fuel, waste, decommissioning and fusion."),
+    "Data and tools": ("Need a number?", "Databases and programs for nuclear data, power reactors and stopping powers."),
+}
+
+
 def chips(options, label, every) -> str:
     """The filter for a list: a drop-down of the options, with "every" first."""
     o = f'<option value="all">{esc(every)}</option>' + "".join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in options)
@@ -1359,15 +1369,29 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     res = list(csv.DictReader(rpath.open(encoding="utf-8-sig"))) if rpath.exists() else []
     groups = list(dict.fromkeys(r["group"] for r in res))
     gkey = {g: re.sub(r"[^a-z]", "", g.lower())[:14] for g in groups}
-    rrows = []
+    kinds = list(dict.fromkeys(r["kind"] for r in res))
+
+    def res_item(r, cls="res"):
+        yr = f'<span>{esc(r["year"])}</span>' if r.get("year") else ""
+        return (f'<article class="{cls}" data-month="{gkey[r["group"]]}" data-tags="{esc(r["kind"].lower())}">'
+                f'<p class="res-kind k-{esc(r["kind"].lower())}">{esc(r["kind"])}</p>'
+                f'<h4><a href="{esc(r["url"])}"{ext(r["url"])}>{esc(r["title"])}</a></h4>'
+                f'<p class="res-what">{esc(r["what"])}</p>'
+                f'<p class="res-by"><span>{esc(r["publisher"])}</span>{yr}</p></article>')
+    starters = [r for r in res if r.get("start")]
+    start_html = "".join(
+        f'<li><p class="res-kind k-{esc(r["kind"].lower())}">{esc(r["kind"])}</p>'
+        f'<h3><a href="{esc(r["url"])}"{ext(r["url"])}>{esc(r["title"])}</a></h3>'
+        f'<p>{esc(r["start"])}</p><p class="res-by"><span>{esc(r["publisher"])}</span></p></li>' for r in starters)
+    topic_cards = []
     for g in groups:
-        rrows.append(f'<h3 class="month" data-month-head="{gkey[g]}">{esc(g)}</h3>')
-        for r in (x for x in res if x["group"] == g):
-            yr = f'<span>{esc(r["year"])}</span>' if r.get("year") else ""
-            rrows.append(f'<article class="res" data-month="{gkey[g]}" data-tags="{gkey[g]} {esc(r["kind"].lower())}">'
-                         f'<h4><a href="{esc(r["url"])}"{ext(r["url"])}>{esc(r["title"])}</a></h4>'
-                         f'<div class="meta"><span class="org">{esc(r["kind"])}</span><span>{esc(r["publisher"])}</span>{yr}</div>'
-                         f'<p>{esc(r["what"])}</p></article>')
+        ask, intro = RES_GROUPS.get(g, (g, ""))
+        items = [r for r in res if r["group"] == g]
+        topic_cards.append(
+            f'<section class="res-topic" id="{gkey[g]}" data-month-head="{gkey[g]}">'
+            f'<header><p class="res-group">{esc(g)} <span>{len(items)}</span></p><h3>{esc(ask)}</h3>'
+            f'{f"<p>{esc(intro)}</p>" if intro else ""}</header>'
+            f'<div class="res-items">{"".join(res_item(r) for r in items)}</div></section>')
     rs = page_head("Resources", "Recordings of our talks, and the laws, standards, strategies and data used across the nuclear industry.")
     recorded = talks()
     for v in recorded:
@@ -1379,13 +1403,21 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   <p class="lead-in">Watch our past talks, with subtitles in English and other languages, adjustable speed and a transcript you can search.</p>
   <div class="talks">{"".join(talk_card(v) for v in recorded)}</div>
 </div></section>"""
+    jump = "".join(f'<a href="#{gkey[g]}">{esc(RES_GROUPS.get(g, (g, ""))[0])}</a>' for g in groups)
     rs += f"""
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Start here</h2></div>
+  <p class="lead-in">New to the field? These three cover most of what you'll need in your first year.</p>
+  <ol class="res-start">{start_html}</ol>
+</div></section>
 <section class="section"><div class="wrap" data-filter-list>
-  <div class="tools">{chips([(gkey[g], g) for g in groups], "Show", "Everything")}
+  <div class="sec-head"><h2>{TRAIL}Find what you need</h2></div>
+  <nav class="res-jump" aria-label="Questions">{jump}</nav>
+  <div class="tools">{chips([(k.lower(), k) for k in kinds], "Type", "Every type")}
     <label class="search"><span class="small muted">Search</span><input type="search" data-search placeholder="Title or publisher"></label></div>
   <p class="count"><span data-shown>{len(res)}</span> resources</p>
-  <div class="res-list">{"".join(rrows)}</div>
-  <p class="empty hidden" data-none>Nothing matches. Try another section or clear the search.</p>
+  <div class="res-topics">{"".join(topic_cards)}</div>
+  <p class="empty hidden" data-none>Nothing matches. Try another type or clear the search.</p>
   <div class="ask"><p><strong>Know a document every nuclear researcher should have?</strong> Send us the link.</p>{email_block()}</div>
 </div></section>"""
     write("resources.html", layout("resources.html", "Resources", rs, "Key laws, standards, strategies and data for the nuclear industry, with links to the official sources.", "resources.html"))
