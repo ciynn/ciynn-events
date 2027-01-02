@@ -22,15 +22,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "content" / "game" / "ground_states.csv"
 QUESTIONS = HERE / "content" / "game" / "questions.txt"
-SETS = 50
+SETS = 30
 MIN_ANSWERS = 25
 START = "2027-01-02"   # day 1
 # the isotope questions: only elements people across the nuclear industry (medicine, energy, protection, regulation) know
-ISOTOPE_ELEMENTS = "U I Cs Co Sr Rn Tc Ra".split()
+ISOTOPE_ELEMENTS = "U I Cs Co Sr Rn Tc Ra Th Po Xe Kr Ir Lu Pb K Mo".split()
 # sets people have already played, kept exactly as they were when the question list changes (set 1 first)
 PINNED = [
-    ["Name something that glows in the dark", "Name a chemical element used in medicine, for treatment, scans or drugs",
-     'Name a word containing "ray"', "Name something very cold", "Name a kind of battery"],
+    ["Name a UK nuclear site: a power station, lab, or fuel, defence or waste site", "Name a chemical element found in the human body",
+     "Name a type of radiation", "Name an isotope of uranium", "Name a word or name associated with Chernobyl"],
 ]
 
 NAMES = """hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon
@@ -75,6 +75,12 @@ ELEMENT_LISTS = [
     ("Name an element whose proton number is a magic number", "He O Ca Ni Sn Pb"),
     ("Name an alkaline earth metal", "Be Mg Ca Sr Ba Ra"),
     ("Name an element in the same group as carbon", "C Si Ge Sn Pb Fl"),
+    ("Name a lanthanide or an actinide", "La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr"),
+    ("Name an element made inside a nuclear reactor, by fission or by neutron capture",
+     "H He C N Ar Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce "
+     "Pr Nd Pm Sm Eu Gd Tb Dy Np Pu Am Cm Bk Cf"),
+    ("Name an element named after a person, a god or something in space",
+     "Th Ti Pm V Nb Ta He Se Te Ce Pd U Np Pu Hg Sm Gd Cm Es Fm Md No Lr Rf Sg Bh Mt Rg Cn Fl Og"),
     ("Name an element in the same group as oxygen", "O S Se Te Po Lv"),
     ("Name an element in the same group as nitrogen", "N P As Sb Bi Mc"),
     ("Name a transition metal from scandium to zinc", "Sc Ti V Cr Mn Fe Co Ni Cu Zn"),
@@ -89,6 +95,8 @@ def _nuclides():
     for r in rows:
         z, n = int(r["z"]), int(r["n"])
         if not 1 <= z <= 118:
+            continue
+        if not (r["half_life"] or r.get("discovery")):       # predicted but never seen (the table lists those too)
             continue
         sec = float(r["half_life_sec"]) if r["half_life_sec"] else None
         disc = r.get("discovery") or ""
@@ -262,10 +270,15 @@ def build() -> dict:
     need = (SETS - len(PINNED)) * 5
     if len(allq) - len(used) < need:
         raise ValueError(f"{len(allq)} questions with {MIN_ANSWERS}+ answers; {SETS} sets need {need}")
-    # use every pool in proportion, trimming the biggest pools if there are spare questions
+    # one lighter question a set; the other four from the nuclear pools in proportion, trimming the biggest if spare
+    sets_left = SETS - len(PINNED)
     take = [len(pl) for pl in pools]
+    take[1] = min(take[1], sets_left)
+    if take[0] + take[2] + take[3] < need - take[1]:
+        raise ValueError(f"not enough nuclear questions: {take[0] + take[2] + take[3]} for {need - take[1]}")
     while sum(take) > need:
-        take[take.index(max(take))] -= 1
+        big = max((0, 2, 3), key=lambda i: take[i])
+        take[big] -= 1
     # place item j of a pool of size k at (j + 0.5) / k along the line, then cut the line into fives
     line = sorted(((j + 0.5) / k, pi, j) for pi, k in enumerate(take) for j in range(k))
     chunks = [[pools[pi][j] for _, pi, j in line[i:i + 5]] for i in range(0, need, 5)]

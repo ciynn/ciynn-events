@@ -1449,6 +1449,7 @@ topic: Particles
 
 ## Name a winner of the Nobel Prize in Physics since 2000
 topic: People
+theme: general
 3 Zhores Alferov | Alferov
 3 Herbert Kroemer | Kroemer
 3 Jack Kilby | Kilby
@@ -1523,6 +1524,7 @@ topic: People
 
 ## Name a scientist with a unit named after them
 topic: People
+theme: general
 1 Isaac Newton | Newton
 1 James Joule | Joule
 1 James Watt | Watt
@@ -1563,6 +1565,7 @@ topic: People
 
 ## Name a law, equation or principle named after a scientist (give the name)
 topic: Physics
+theme: general
 1 Newton | Newton's laws
 1 Ohm | Ohm's law
 2 Coulomb | Coulomb's law
@@ -1608,6 +1611,7 @@ topic: Physics
 
 ## Name a British physicist (past or present)
 topic: People
+theme: general
 1 Isaac Newton | Newton
 1 Stephen Hawking | Hawking
 1 James Chadwick | Chadwick
@@ -1881,6 +1885,7 @@ topic: Vessels
 
 ## Name a famous experiment in the history of physics
 topic: History
+theme: general
 1 Geiger-Marsden experiment | gold foil experiment | Rutherford scattering
 1 Michelson-Morley experiment | Michelson-Morley
 1 Double-slit experiment | Young's double slit
@@ -2003,7 +2008,6 @@ topic: Careers
 2 Radiologist
 3 Nuclear medicine physician
 3 Dosimetrist
-2 Reactor physicist
 3 Fuel engineer
 2 Materials scientist
 3 NDT technician | non-destructive testing
@@ -2068,6 +2072,7 @@ kind: element
 ## Name a chemical element found in a smartphone
 topic: Elements
 kind: element
+theme: general
 1 Si
 1 Li
 1 Cu
@@ -2254,6 +2259,7 @@ kind: nuclide
 
 ## Name a physics prize or medal
 topic: People
+theme: general
 1 Nobel Prize
 2 Wolf Prize
 2 Breakthrough Prize
@@ -2469,6 +2475,7 @@ topic: Labs
 
 ## Name an SI unit (base or derived)
 topic: Physics
+theme: general
 1 Metre | meter | m
 1 Kilogram | kg
 1 Second | s
@@ -2533,6 +2540,7 @@ topic: Protection
 
 ## Name an American physicist (past or present)
 topic: People
+theme: general
 1 Richard Feynman | Feynman
 1 Robert Oppenheimer | J. Robert Oppenheimer | Oppenheimer
 1 Ernest Lawrence | Lawrence
@@ -2585,6 +2593,7 @@ topic: People
 
 ## Name a UK body that funds research
 topic: Funding
+theme: general
 1 UKRI | UK Research and Innovation
 1 STFC | Science and Technology Facilities Council
 1 EPSRC | Engineering and Physical Sciences Research Council
@@ -2616,6 +2625,7 @@ topic: Funding
 
 ## Name a scientific society or professional body
 topic: Careers
+theme: general
 1 Institute of Physics | IOP
 1 Royal Society
 1 Nuclear Institute | NI
@@ -2687,6 +2697,7 @@ topic: Policy
 
 ## Name a winner of the Nobel Prize in Chemistry since 2000
 topic: People
+theme: general
 3 Alan Heeger | Heeger
 3 Alan MacDiarmid | MacDiarmid
 3 Hideki Shirakawa | Shirakawa
@@ -2757,6 +2768,7 @@ topic: People
 
 ## Name a way of generating electricity
 topic: Energy
+theme: general
 1 Nuclear | nuclear power | fission
 1 Wind | wind power | wind turbines
 1 Solar | solar power | solar panels | photovoltaic | PV
@@ -2788,6 +2800,7 @@ topic: Energy
 
 ## Name a unit of energy or power
 topic: Units
+theme: general
 1 Joule | J
 1 Watt | W
 1 Kilowatt-hour | kWh | kilowatt hour
@@ -2879,6 +2892,7 @@ topic: Energy
 
 ## Name a form of energy
 topic: Science
+theme: general
 1 Kinetic
 1 Potential | gravitational potential
 1 Thermal | heat
@@ -2907,71 +2921,9 @@ topic: Science
 3 Latent heat
 *3 Helmholtz free energy
 
-## Name something that burns or stores fuel or energy in a home
-topic: Home
-theme: general
-1 Boiler | gas boiler
-1 Battery | batteries
-1 Cooker | oven | hob | gas hob
-1 Fire | open fire | fireplace
-1 Candle
-1 Heat pump | air source heat pump
-1 Solar panels
-2 Log burner | wood burner | wood-burning stove
-2 Hot water tank | hot water cylinder | immersion heater
-2 Storage heater
-2 Home battery | Powerwall
-2 Electric car | EV
-2 Barbecue | BBQ
-2 Aga | range cooker
-2 Oil tank | oil boiler
-2 Gas fire
-2 Lighter
-2 Matches
-3 Paraffin heater | kerosene heater
-3 Calor gas | LPG bottle | gas bottle
-3 Power bank
-3 Patio heater
-3 Thermal store
-3 Ground source heat pump
-3 Coal bunker | coal scuttle
-3 UPS | uninterruptible power supply
-3 Hand warmer
-*3 Night storage heater
-
-## Name a fossil fuel or a fuel made from one
-topic: Energy
-1 Coal
-1 Oil | crude oil | petroleum
-1 Natural gas | gas | methane
-1 Petrol | gasoline
-1 Diesel
-2 Kerosene | paraffin
-2 Jet fuel | aviation fuel | Jet A-1
-2 Propane
-2 Butane
-2 LPG | liquefied petroleum gas | autogas
-2 LNG | liquefied natural gas
-2 Coke
-2 Heating oil | fuel oil
-2 Lignite | brown coal
-2 Anthracite
-2 Peat
-3 Bitumen | tar
-3 Shale gas
-3 Shale oil | oil shale
-3 Tar sands | oil sands
-3 Bunker fuel | heavy fuel oil | marine fuel oil
-3 Naphtha
-3 Town gas | coal gas
-3 Red diesel | gas oil
-3 Bituminous coal
-3 Coalbed methane
-3 Avgas | aviation gasoline
-*3 Orimulsion
-
 ## Name a hospital department
 topic: Medicine
+theme: general
 1 A&E | accident and emergency | emergency department | ED | casualty
 1 Radiology | X-ray department | imaging
 1 Oncology | cancer
@@ -3004,42 +2956,9 @@ topic: Medicine
 3 Neonatal | NICU | special care baby unit
 *3 Sterile services | decontamination | CSSD
 
-## Name a job in a hospital
-topic: Medicine
-1 Doctor
-1 Nurse
-1 Surgeon
-1 Radiographer
-1 Porter
-1 Paramedic
-2 Midwife
-2 Pharmacist
-2 Physiotherapist
-2 Anaesthetist | anesthesiologist
-2 Radiologist
-2 Consultant
-2 Healthcare assistant | HCA
-2 Receptionist
-2 Cleaner | domestic
-2 Oncologist
-2 Medical physicist | clinical scientist
-2 Dietitian
-2 Occupational therapist | OT
-3 Dosimetrist
-3 Sonographer
-3 Phlebotomist
-3 Radiation protection adviser | RPA
-3 Therapeutic radiographer
-3 Biomedical scientist
-3 Clinical technologist
-3 Chaplain
-3 Medical secretary
-3 Operating department practitioner | ODP
-3 Speech and language therapist
-*3 Perfusionist
-
 ## Name a type of cancer
 topic: Medicine
+theme: general
 1 Breast cancer | breast
 1 Lung cancer | lung
 1 Prostate cancer | prostate
@@ -3073,6 +2992,7 @@ topic: Medicine
 
 ## Name an organ or tissue in the human body
 topic: Body
+theme: general
 1 Heart
 1 Brain
 1 Lungs | lung
@@ -3106,6 +3026,7 @@ topic: Body
 
 ## Name a bone in the human body
 topic: Body
+theme: general
 1 Skull | cranium
 1 Femur | thigh bone
 1 Rib | ribs
@@ -3140,6 +3061,7 @@ topic: Body
 
 ## Name a medical test, scan or procedure
 topic: Medicine
+theme: general
 1 X-ray
 1 MRI | magnetic resonance imaging
 1 CT scan | CT | CAT scan
@@ -3174,6 +3096,7 @@ topic: Medicine
 
 ## Name a piece of personal protective equipment (PPE)
 topic: Safety
+theme: general
 1 Gloves
 1 Hard hat | helmet | safety helmet
 1 Safety glasses | goggles | eye protection
@@ -3242,6 +3165,7 @@ topic: Protection
 
 ## Name a safety sign, symbol or hazard warning
 topic: Safety
+theme: general
 1 Radiation trefoil | trefoil | radiation symbol | radiation warning
 1 Fire exit | emergency exit
 1 No smoking
@@ -3276,6 +3200,7 @@ topic: Safety
 
 ## Name a health and safety term or practice used at work
 topic: Safety
+theme: general
 1 Risk assessment
 1 PPE | personal protective equipment
 1 Near miss
@@ -3410,6 +3335,7 @@ topic: Regulation
 
 ## Name a UK government department, agency or public body
 topic: Government
+theme: general
 1 NHS
 1 HM Treasury | Treasury
 1 Home Office
@@ -3443,179 +3369,9 @@ topic: Government
 3 National Audit Office | NAO
 *3 Committee on Radioactive Waste Management | CoRWM
 
-## Name a project management term or tool
-topic: Projects
-1 Gantt chart | Gantt
-1 Milestone
-1 Risk register
-1 Budget
-1 Deadline
-1 Scope
-1 Stakeholder
-2 Critical path
-2 Work breakdown structure | WBS
-2 RACI | RACI matrix
-2 Baseline
-2 Deliverable
-2 Dependency
-2 Contingency
-2 Change control | change request
-2 Lessons learned
-2 Business case
-2 Kick-off meeting | kick-off
-2 Project charter | project initiation document | PID
-2 Scope creep
-3 Earned value | earned value management | EVM
-3 Float | slack
-3 Stage gate | gate review
-3 Burndown chart
-3 Issue log
-3 Cost performance index | CPI
-3 Schedule performance index | SPI
-3 Sprint
-3 PERT chart | PERT
-3 Resource levelling
-3 Benefits realisation
-3 Critical chain
-*3 Monte Carlo schedule risk analysis | schedule risk analysis | QSRA
-
-## Name a project management method, framework or qualification
-topic: Projects
-1 Agile
-1 PRINCE2
-1 Scrum
-1 Waterfall
-1 Kanban
-2 PMP | Project Management Professional
-2 Lean
-2 Six Sigma | Lean Six Sigma
-2 APM PFQ | APM Project Fundamentals
-2 APM PMQ | APM Project Management Qualification
-2 Chartered Project Professional | ChPP
-2 MSP | Managing Successful Programmes
-2 PMBOK
-2 SAFe | Scaled Agile Framework
-2 Critical path method | CPM
-2 ITIL
-3 CAPM
-3 PRINCE2 Agile
-3 Stage-Gate
-3 Extreme Programming | XP
-3 DSDM
-3 Scrumban
-3 P3O
-3 MoP | Management of Portfolios
-3 M_o_R | Management of Risk
-3 PERT
-3 Earned value management | EVM
-3 IPMA
-3 Critical chain project management | CCPM
-*3 Theory of constraints
-
-## Name a piece of business jargon or an office acronym
-topic: Business
-1 KPI | key performance indicator
-1 ROI | return on investment
-1 ASAP | as soon as possible
-1 Synergy
-1 Touch base
-1 Going forward
-1 Circle back
-2 Deep dive
-2 Low-hanging fruit
-2 Blue-sky thinking
-2 Think outside the box
-2 Bandwidth
-2 Action item
-2 Stakeholder
-2 EOD | end of day
-2 OOO | out of office
-2 FYI | for your information
-2 Move the needle
-2 Paradigm shift
-2 Win-win
-2 Best practice
-3 Boil the ocean
-3 Run it up the flagpole
-3 Open the kimono
-3 Helicopter view
-3 Drill down
-3 Pain point
-3 Core competency
-3 Leverage
-3 Single source of truth
-*3 Parking lot | park it
-
-## Name a piece of software used at work
-topic: Business
-1 Microsoft Excel | Excel
-1 Microsoft Word | Word
-1 Microsoft Teams | Teams
-1 Outlook
-1 PowerPoint
-1 Zoom
-2 SharePoint
-2 OneDrive
-2 Slack
-2 Google Docs
-2 Google Sheets
-2 Microsoft Project | MS Project
-2 Primavera P6 | Primavera | P6
-2 Jira
-2 AutoCAD
-2 SAP
-2 MATLAB
-2 Python
-2 Adobe Acrobat | Acrobat
-2 OneNote
-3 Power BI
-3 Confluence
-3 Trello
-3 Asana
-3 Visio
-3 SolidWorks
-3 Revit
-3 Salesforce
-3 Tableau
-3 LabVIEW
-3 ANSYS
-*3 Maximo | IBM Maximo
-
-## Name something you might find in a meeting room
-topic: Home
-theme: general
-1 Table
-1 Chairs
-1 Whiteboard
-1 Projector
-1 Screen | TV | monitor
-2 Flipchart
-2 Laptop
-2 Marker pens | whiteboard markers
-2 Water jug | jug of water
-2 Coffee
-2 Biscuits
-2 Clock
-2 Phone | conference phone | speakerphone
-2 Camera | webcam
-2 Plug sockets | sockets
-2 Post-it notes | sticky notes
-2 HDMI cable
-2 Agenda
-3 Eraser | whiteboard rubber
-3 Clicker | presentation remote
-3 Plant
-3 Blinds
-3 Air conditioning
-3 Microphone
-3 Notepad
-3 Pens
-3 Glasses
-3 Bin
-*3 Room booking panel | booking screen
-
 ## Name a branch of engineering
 topic: Engineering
+theme: general
 1 Mechanical engineering | mechanical
 1 Electrical engineering | electrical
 1 Civil engineering | civil
@@ -3649,6 +3405,7 @@ topic: Engineering
 
 ## Name a material used in engineering or construction
 topic: Engineering
+theme: general
 1 Steel
 1 Concrete
 1 Wood | timber
@@ -3682,76 +3439,9 @@ topic: Engineering
 3 Polyethylene | HDPE
 *3 Hastelloy
 
-## Name a tool you'd find in a toolbox
-topic: Tools
-1 Hammer
-1 Screwdriver
-1 Spanner | wrench
-1 Pliers
-1 Saw | hacksaw
-1 Tape measure
-2 Drill
-2 Spirit level
-2 Allen key | hex key
-2 Stanley knife | utility knife
-2 Chisel
-2 File
-2 Socket set
-2 Adjustable spanner
-2 Mallet
-2 Wire cutters
-2 Torque wrench
-2 Crowbar
-3 Wire strippers
-3 Multimeter
-3 Pipe wrench
-3 Vice grips | mole grips
-3 Bradawl
-3 Set square
-3 Soldering iron
-3 Plane
-3 Punch | centre punch
-3 Feeler gauge
-3 Vernier calipers | calipers
-3 Tenon saw
-*3 Spokeshave
-
-## Name a type of valve or pump
-topic: Engineering
-1 Ball valve
-1 Gate valve
-1 Centrifugal pump
-1 Check valve | non-return valve
-2 Butterfly valve
-2 Globe valve
-2 Relief valve | safety valve | pressure relief valve
-2 Solenoid valve
-2 Needle valve
-2 Plug valve
-2 Diaphragm valve
-2 Piston pump
-2 Submersible pump
-2 Peristaltic pump
-2 Diaphragm pump
-2 Gear pump
-2 Jet pump
-3 Pinch valve
-3 Isolation valve
-3 Control valve
-3 Thermostatic valve
-3 Screw pump
-3 Vane pump
-3 Turbopump | turbomolecular pump
-3 Vacuum pump
-3 Axial pump
-3 Lobe pump
-3 Canned motor pump
-3 Electromagnetic pump     # pumps liquid metal coolant in sodium-cooled reactors
-3 Reactor coolant pump
-*3 Archimedes screw
-
 ## Name a way of testing a material without damaging it (non-destructive testing)
 topic: Engineering
+theme: general
 1 Ultrasonic testing | ultrasound | UT
 1 X-ray | radiography | radiographic testing | RT
 1 Visual inspection | visual testing | VT
@@ -3783,77 +3473,9 @@ topic: Engineering
 3 Muon tomography
 *3 Positron annihilation spectroscopy
 
-## Name a part of a car
-topic: Tools
-1 Engine
-1 Wheel | wheels
-1 Steering wheel
-1 Brakes
-1 Tyres | tires
-1 Gearbox
-2 Exhaust
-2 Battery
-2 Windscreen | windshield
-2 Bonnet | hood
-2 Boot | trunk
-2 Radiator
-2 Clutch
-2 Alternator
-2 Headlights
-2 Seatbelt
-2 Airbag
-2 Handbrake
-2 Fuel tank
-2 Spark plug
-3 Catalytic converter     # contains platinum, palladium and rhodium
-3 Crankshaft
-3 Camshaft
-3 Differential
-3 Suspension
-3 Dipstick
-3 Fan belt
-3 Radiator cap
-3 Distributor
-3 Turbocharger | turbo
-3 Wing mirror
-*3 Big end
-
-## Name a part of a building
-topic: Tools
-1 Roof
-1 Wall
-1 Door
-1 Window
-1 Floor
-1 Stairs | staircase
-2 Foundations
-2 Ceiling
-2 Chimney
-2 Basement | cellar
-2 Loft | attic
-2 Lift | elevator
-2 Corridor
-2 Lobby | foyer | reception
-2 Balcony
-2 Gutter
-2 Beam
-2 Column | pillar
-3 Lintel
-3 Joist
-3 Rafter
-3 Soffit
-3 Parapet
-3 Fascia
-3 Damp-proof course
-3 Cavity wall
-3 Eaves
-3 Skirting board
-3 Dado rail
-3 Atrium
-*3 Plenum
-
 ## Name a planet, dwarf planet or moon in our Solar System
 topic: Space
+theme: general
 1 Earth
 1 Mars
 1 Jupiter
@@ -3891,6 +3513,7 @@ topic: Space
 
 ## Name a space mission, telescope or spacecraft
 topic: Space
+theme: general
 1 Apollo 11 | Apollo
 1 Hubble | Hubble Space Telescope
 1 International Space Station | ISS
@@ -3964,6 +3587,7 @@ theme: general
 
 ## Name a gas
 topic: Science
+theme: general
 1 Oxygen
 1 Nitrogen
 1 Hydrogen
@@ -3999,6 +3623,7 @@ topic: Science
 
 ## Name a metal
 topic: Science
+theme: general
 1 Iron
 1 Gold
 1 Silver
@@ -4281,7 +3906,6 @@ theme: general
 
 ## Name a food rich in potassium (and so naturally a little radioactive, from potassium-40)
 topic: Food
-theme: general
 1 Banana | bananas
 1 Potato | potatoes
 1 Brazil nuts | Brazil nut     # also high in radium
@@ -4321,7 +3945,6 @@ theme: general
 
 ## Name an animal that has been seen in the Chernobyl exclusion zone
 topic: Nature
-theme: general
 1 Wolf | wolves
 1 Dog | dogs | stray dogs
 1 Wild horse | Przewalski's horse | horses
@@ -4358,98 +3981,6 @@ theme: general
 3 Bees | bumblebees
 3 Spiders
 *3 Black fungus | Cladosporium sphaerospermum | radiotrophic fungus     # not an animal, but it grows on the reactor walls
-
-## Name something that runs on a battery
-topic: Home
-theme: general
-1 Phone | mobile phone | smartphone
-1 Laptop
-1 Torch | flashlight
-1 Remote control | TV remote
-1 Electric car | EV
-1 Watch
-2 Smoke alarm
-2 Tablet | iPad
-2 Headphones | earbuds
-2 Calculator
-2 Electric toothbrush
-2 Camera
-2 Drone
-2 E-bike | electric bike
-2 Electric scooter | e-scooter
-2 Hearing aid
-2 Pacemaker
-2 Toy car | toys
-2 Game controller | controller
-2 Cordless drill | power tool
-2 Doorbell | video doorbell
-3 Defibrillator | AED
-3 Dosimeter | electronic personal dosimeter
-3 Geiger counter
-3 Car key fob | key fob
-3 Kitchen scales | scales
-3 Thermometer
-3 Insulin pump
-3 Wheelchair | mobility scooter
-3 Robot vacuum | Roomba
-3 Vape | e-cigarette
-3 Fitness tracker | Fitbit
-3 Bike light
-3 Submarine     # conventional submarines run on batteries underwater
-*3 Mars rover     # Curiosity and Perseverance charge their batteries from a plutonium-238 generator
-
-## Name a company in the FTSE 100
-topic: Business
-1 BP
-1 Shell
-1 Rolls-Royce     # makes reactors for Royal Navy submarines and designs an SMR
-1 HSBC
-1 Tesco
-1 Barclays
-2 BAE Systems     # builds the Royal Navy's nuclear submarines
-2 Unilever
-2 AstraZeneca
-2 GSK | GlaxoSmithKline
-2 Vodafone
-2 BT | BT Group
-2 Lloyds | Lloyds Banking Group
-2 NatWest
-2 Diageo
-2 Rio Tinto
-2 Centrica
-2 National Grid
-2 SSE
-2 Sainsbury's | J Sainsbury
-2 Marks & Spencer | M&S
-2 Next
-2 Aviva
-2 Legal & General
-2 Prudential
-2 Glencore
-2 Anglo American
-2 British American Tobacco | BAT
-2 Reckitt
-2 Burberry
-3 RELX
-3 London Stock Exchange Group | LSEG
-3 Compass Group
-3 Experian
-3 Haleon
-3 Severn Trent
-3 United Utilities
-3 Whitbread
-3 Rightmove
-3 Auto Trader
-3 Admiral
-3 Smiths Group
-3 IMI
-3 Halma
-3 Spirax | Spirax-Sarco
-3 Rentokil
-3 Kingfisher
-3 Ashtead
-3 Croda
-*3 Weir Group | Weir
 
 ## Name a town, village or lake in Cumbria
 topic: Places
@@ -4493,71 +4024,6 @@ theme: general
 3 Haweswater
 3 Silloth
 *3 Beckermet
-
-## Name a unit of length
-topic: Units
-1 Metre | meter | m
-1 Kilometre | kilometer | km
-1 Centimetre | cm
-1 Millimetre | mm
-1 Mile
-1 Foot | feet
-1 Inch
-2 Yard
-2 Micrometre | micron | µm
-2 Nanometre | nm
-2 Light year
-2 Nautical mile
-2 Furlong
-2 Astronomical unit | AU
-2 Parsec
-2 Ångström | angstrom
-3 Fermi | femtometre     # about the size of a nucleus
-3 Picometre
-3 Chain
-3 Rod | pole | perch
-3 Fathom
-3 League
-3 Hand
-3 Cubit
-3 Thou | mil
-3 Span
-3 Link
-3 Planck length
-*3 Barleycorn
-
-## Name a unit of time
-topic: Units
-1 Second
-1 Minute
-1 Hour
-1 Day
-1 Week
-1 Year
-2 Month
-2 Decade
-2 Century
-2 Millennium
-2 Fortnight
-2 Millisecond
-2 Microsecond
-2 Nanosecond
-2 Leap year
-2 Half-life
-3 Picosecond
-3 Femtosecond
-3 Attosecond
-3 Aeon | eon
-3 Epoch
-3 Era
-3 Jiffy
-3 Moment
-3 Sidereal day
-3 Olympiad
-3 Lustrum
-3 Planck time
-3 Quarter
-*3 Shake     # ten nanoseconds, named in the Manhattan Project
 
 ## Name a word beginning with "iso"
 topic: Words
@@ -4625,55 +4091,6 @@ theme: general
 3 Thermolysis
 *3 Thermidor     # as in lobster thermidor
 
-## Name a word ending in "-ology"
-topic: Words
-theme: general
-1 Biology
-1 Psychology
-1 Radiology
-1 Geology
-1 Technology
-2 Sociology
-2 Theology
-2 Archaeology
-2 Astrology
-2 Cardiology
-2 Dermatology
-2 Neurology
-2 Oncology
-2 Ecology
-2 Zoology
-2 Criminology
-2 Meteorology
-2 Anthropology
-2 Pathology
-2 Immunology
-2 Virology
-2 Toxicology
-2 Methodology
-2 Terminology
-2 Ideology
-2 Apology
-3 Radiobiology
-3 Seismology
-3 Volcanology
-3 Entomology
-3 Ornithology
-3 Etymology
-3 Haematology | hematology
-3 Epidemiology
-3 Endocrinology
-3 Gerontology
-3 Oceanology
-3 Cosmology
-3 Tribology
-3 Metrology
-3 Ufology
-3 Campanology     # bell-ringing
-3 Dendrochronology     # tree-ring dating
-3 Hydrology
-*3 Speleology     # caves
-
 ## Name a part of the eye
 topic: Body
 theme: general
@@ -4703,132 +4120,9 @@ theme: general
 3 Tear film
 *3 Bruch's membrane     # a thin layer between the retina and the choroid
 
-## Name something you'd find in a first aid kit
-topic: Safety
-1 Plasters | plaster | band-aid
-1 Bandage | bandages
-1 Antiseptic wipes | wipes
-1 Gloves | disposable gloves
-1 Scissors
-2 Tweezers
-2 Safety pins
-2 Gauze | gauze pads
-2 Dressing | sterile dressing
-2 Triangular bandage | sling
-2 Tape | medical tape | surgical tape
-2 Eye wash | eyewash
-2 Eye pad
-2 Burn gel | burns dressing
-2 Cold pack | ice pack
-2 Thermometer
-2 Foil blanket | space blanket | emergency blanket
-2 Face shield | resuscitation face shield | CPR mask
-2 Painkillers | paracetamol | ibuprofen
-2 Antiseptic cream
-3 Finger dressing
-3 Blister plasters
-3 Crepe bandage
-3 Tourniquet
-3 Instructions | first aid guidance leaflet
-3 Saline | sterile water
-3 Microporous tape
-3 Cotton wool
-3 Hand sanitiser
-3 Clinical waste bag
-3 Shears | tough cut scissors
-3 Potassium iodide tablets | iodine tablets     # handed out near some nuclear sites in an emergency
-*3 Prussian blue     # an antidote for caesium and thallium poisoning
-
-## Name a currency
-topic: Business
-1 Pound | pound sterling | sterling | GBP
-1 Euro
-1 US dollar | dollar
-1 Yen
-2 Yuan | renminbi
-2 Rupee | Indian rupee
-2 Canadian dollar
-2 Australian dollar
-2 Swiss franc | franc
-2 Rouble | ruble
-2 Krona | Swedish krona
-2 Krone | Norwegian krone | Danish krone
-2 Peso
-2 Real | Brazilian real
-2 Rand
-2 Won
-2 Lira | Turkish lira
-2 Bitcoin
-3 Dirham
-3 Riyal
-3 Zloty
-3 Forint
-3 Shekel
-3 Baht
-3 Dong
-3 Ringgit
-3 Naira
-3 Shilling
-3 Dinar
-3 Koruna
-3 Leu
-3 Hryvnia
-3 Rupiah
-3 Kwacha
-3 Peseta
-3 Deutschmark | mark
-3 Drachma
-3 Guilder
-3 Escudo
-*3 Tenge     # Kazakhstan, the world's biggest uranium producer
-
-## Name a shape
-topic: Science
-1 Circle
-1 Square
-1 Triangle
-1 Rectangle
-1 Hexagon
-1 Pentagon
-2 Octagon
-2 Oval | ellipse
-2 Star
-2 Heart
-2 Diamond | rhombus
-2 Trapezium | trapezoid
-2 Parallelogram
-2 Sphere
-2 Cube
-2 Cylinder
-2 Cone
-2 Pyramid
-2 Heptagon
-2 Crescent
-3 Nonagon
-3 Decagon
-3 Dodecagon
-3 Kite
-3 Torus | doughnut     # the shape of a tokamak's plasma
-3 Cuboid
-3 Prism
-3 Tetrahedron
-3 Octahedron
-3 Dodecahedron
-3 Icosahedron
-3 Hemisphere
-3 Annulus | ring
-3 Semicircle
-3 Sector
-3 Parabola
-3 Hyperbola
-3 Spiral
-3 Helix
-3 Möbius strip | Mobius strip
-3 Trefoil     # the radiation symbol
-*3 Reuleaux triangle
-
 ## Name a piece of equipment in a science lab
 topic: Science
+theme: general
 1 Microscope
 1 Test tube
 1 Beaker
@@ -4873,193 +4167,10 @@ topic: Science
 3 Laminar flow cabinet
 *3 Kipp's apparatus
 
-## Name a programming language
-topic: Business
-1 Python
-1 Java
-1 JavaScript
-1 C
-1 C++
-1 HTML
-2 SQL
-2 R
-2 MATLAB
-2 PHP
-2 Ruby
-2 Swift
-2 Go
-2 Rust
-2 Kotlin
-2 TypeScript
-2 Fortran     # still runs many reactor physics codes
-2 BASIC | Visual Basic | VBA
-2 Perl
-2 Scratch
-2 Assembly
-3 COBOL
-3 Pascal
-3 Lisp
-3 Haskell
-3 Julia
-3 Scala
-3 Lua
-3 Bash | shell
-3 Prolog
-3 Ada
-3 Delphi
-3 Erlang
-3 Objective-C
-3 Dart
-3 Elixir
-3 F#
-3 Simula
-3 Smalltalk
-3 Logo
-3 ALGOL
-*3 LabVIEW | G
-
-## Name a gemstone, mineral or rock
-topic: Geology
-1 Diamond
-1 Granite
-1 Ruby
-1 Emerald
-1 Sapphire
-1 Marble
-2 Quartz
-2 Amethyst
-2 Pearl
-2 Opal
-2 Topaz
-2 Garnet
-2 Jade
-2 Slate
-2 Limestone
-2 Sandstone
-2 Basalt
-2 Chalk
-2 Coal
-2 Obsidian
-2 Flint
-2 Amber
-3 Pitchblende | uraninite     # the uranium ore the Curies worked with
-3 Turquoise
-3 Lapis lazuli
-3 Aquamarine
-3 Onyx
-3 Jet     # found at Whitby
-3 Malachite
-3 Feldspar
-3 Mica
-3 Gypsum
-3 Pumice
-3 Shale
-3 Gneiss
-3 Schist
-3 Peridot
-3 Tourmaline
-3 Moonstone
-3 Zircon     # zircons hold uranium and are used to date the oldest rocks on Earth
-3 Autunite
-3 Torbernite
-3 Carnotite
-3 Monazite
-*3 Trinitite     # the glass left by the Trinity test
-
-## Name a winner of the Nobel Peace Prize (person or organisation)
-topic: History
-theme: general
-1 Martin Luther King | Martin Luther King Jr
-1 Nelson Mandela | Mandela
-1 Malala Yousafzai | Malala
-1 Barack Obama | Obama
-1 Mother Teresa
-2 Dalai Lama
-2 Desmond Tutu | Tutu
-2 Aung San Suu Kyi
-2 Mikhail Gorbachev | Gorbachev
-2 Jimmy Carter | Carter
-2 Al Gore | Gore
-2 IAEA | International Atomic Energy Agency     # 2005
-2 Mohamed ElBaradei | ElBaradei     # 2005, with the IAEA
-2 Kofi Annan | Annan
-2 United Nations | UN
-2 Red Cross | International Committee of the Red Cross | ICRC
-2 Médecins Sans Frontières | MSF | Doctors Without Borders
-2 European Union | EU
-2 Woodrow Wilson
-2 Lech Wałęsa | Lech Walesa
-2 Andrei Sakharov | Sakharov     # a physicist behind the Soviet H-bomb who became a campaigner
-3 Joseph Rotblat | Rotblat     # left the Manhattan Project on grounds of conscience
-3 Pugwash Conferences | Pugwash
-3 ICAN | International Campaign to Abolish Nuclear Weapons
-3 IPPNW | International Physicians for the Prevention of Nuclear War
-3 Linus Pauling | Pauling     # also won the Chemistry prize
-3 Nihon Hidankyo     # 2024, survivors of Hiroshima and Nagasaki
-3 Albert Schweitzer
-3 Willy Brandt
-3 Henry Kissinger | Kissinger
-3 Yasser Arafat | Arafat
-3 Shimon Peres
-3 Yitzhak Rabin
-3 Wangari Maathai
-3 Muhammad Yunus
-3 Juan Manuel Santos
-3 Abiy Ahmed
-3 World Food Programme
-3 OPCW
-3 IPCC
-3 Amnesty International
-3 Maria Ressa
-3 Narges Mohammadi
-3 Philip Noel-Baker
-*3 Eisaku Satō | Eisaku Sato     # for Japan's non-nuclear principles
-
-## Name a way to save energy or cut carbon at home
-topic: Energy
-1 Turn off lights | switch off lights
-1 Insulation | loft insulation | cavity wall insulation
-1 Double glazing
-1 Solar panels
-1 Heat pump
-1 LED bulbs | LED lighting
-2 Turn the thermostat down | lower the thermostat
-2 Smart meter
-2 Draught excluders | draught proofing
-2 Shorter showers
-2 Wash at 30 degrees | cooler wash
-2 Air dry clothes | washing line
-2 Switch off standby | turn off at the plug
-2 Electric car
-2 Walk | walking
-2 Cycle | cycling
-2 Public transport
-2 Home battery
-2 Smart thermostat
-2 Thermostatic radiator valves | TRVs
-2 Lagging | hot water tank jacket
-2 Recycle | recycling
-3 Triple glazing
-3 Underfloor insulation
-3 External wall insulation
-3 Solar thermal | solar water heating
-3 Green tariff | renewable tariff
-3 Batch cooking
-3 Only boil what you need | fill the kettle less
-3 Lids on pans
-3 Thick curtains
-3 Reflective radiator panels
-3 Eat less meat
-3 Fly less
-3 Time-of-use tariff | off-peak electricity
-3 Energy-efficient appliances | A-rated appliances
-3 Chimney balloon
-3 Mechanical ventilation with heat recovery | MVHR
-*3 Defrost the freezer
-
 ## Name a low-carbon or clean energy technology
 topic: Energy
-1 Nuclear power | nuclear
+theme: general
+1 Nuclear power | Nuclear fission | Fission
 1 Wind turbine | wind
 1 Solar panel | solar
 1 Heat pump
@@ -5096,10 +4207,11 @@ topic: Energy
 3 Tidal lagoon
 3 Agrivoltaics
 3 Heat pump water heater
-*3 Nuclear cogeneration | nuclear district heating     # using reactor heat for towns or industry, as at Switzerland's Beznau
+*3 Nuclear cogeneration | Cogeneration     # using reactor heat for towns or industry, as at Switzerland's Beznau
 
 ## Name a greenhouse gas or air pollutant
 topic: Energy
+theme: general
 1 Carbon dioxide | CO2
 1 Methane
 1 Carbon monoxide
@@ -5131,146 +4243,6 @@ topic: Energy
 3 Polycyclic aromatic hydrocarbons | PAHs
 3 Tropospheric ozone
 *3 Peroxyacetyl nitrate | PAN
-
-## Name a famous ship or submarine
-topic: History
-theme: general
-1 Titanic | RMS Titanic
-1 Mayflower
-1 HMS Victory | Victory
-1 Mary Rose
-1 Cutty Sark
-2 HMS Dreadnought | Dreadnought     # also the first British nuclear submarine
-2 Queen Mary | RMS Queen Mary | Queen Mary 2
-2 Queen Elizabeth 2 | QE2
-2 Bismarck
-2 Lusitania
-2 Santa Maria
-2 Golden Hind
-2 HMS Beagle | Beagle
-2 SS Great Britain | Great Britain
-2 USS Nautilus | Nautilus     # the first nuclear-powered submarine
-2 HMS Belfast
-2 Endeavour | HMS Endeavour
-2 Endurance
-2 Bounty | HMS Bounty
-2 Yamato
-2 USS Enterprise     # the first nuclear-powered aircraft carrier
-2 HMS Queen Elizabeth
-2 USS Missouri
-3 Kursk     # a Russian nuclear submarine lost in 2000
-3 K-19
-3 NS Savannah     # a nuclear-powered merchant ship
-3 Lenin     # the first nuclear-powered icebreaker
-3 Otto Hahn     # a German nuclear-powered ship
-3 Mutsu     # a Japanese nuclear-powered ship
-3 Rainbow Warrior
-3 Marie Celeste | Mary Celeste
-3 HMS Warrior | Warrior
-3 Vasa
-3 Kon-Tiki
-3 Calypso
-3 Arctic Sunrise
-3 Sir David Attenborough | Boaty McBoatface
-3 Royal Yacht Britannia | Britannia
-3 HMS Conqueror     # the only nuclear submarine to sink a ship in combat
-3 HMS Hood
-3 Great Eastern | SS Great Eastern
-3 Thresher | USS Thresher
-*3 Sevmorput     # a nuclear-powered cargo ship
-
-## Name a subject you can study at GCSE or A level
-topic: Education
-1 Maths | mathematics
-1 English | English literature | English language
-1 Physics
-1 Chemistry
-1 Biology
-1 History
-2 Geography
-2 French
-2 Spanish
-2 German
-2 Art | art and design
-2 Music
-2 Drama
-2 Computer science | computing
-2 Religious studies | RE
-2 Physical education | PE
-2 Design and technology | DT
-2 Economics
-2 Business | business studies
-2 Psychology
-2 Sociology
-2 Further maths | further mathematics
-2 Combined science | double science
-2 Latin
-2 Politics | government and politics
-2 Media studies
-3 Classical civilisation
-3 Ancient Greek | Greek
-3 Electronics
-3 Geology
-3 Astronomy
-3 Statistics
-3 Philosophy
-3 Law
-3 Accounting
-3 Food preparation and nutrition | food technology
-3 Film studies
-3 Citizenship
-3 Environmental science
-3 Dance
-3 Engineering
-3 Welsh
-3 Mandarin | Chinese
-3 Archaeology
-*3 Textiles
-
-## Name a qualification, degree or professional title
-topic: Education
-1 GCSE
-1 A level
-1 Degree | bachelor's degree
-1 PhD | doctorate
-1 Master's | master's degree
-2 BSc
-2 BA
-2 MSc
-2 MA
-2 MEng
-2 MBA
-2 BTEC
-2 HND
-2 HNC
-2 NVQ
-2 Apprenticeship
-2 T level
-2 Scottish Highers | Highers
-2 International Baccalaureate | IB
-2 Chartered Engineer | CEng
-2 Incorporated Engineer | IEng
-2 Engineering Technician | EngTech
-2 Chartered Physicist | CPhys
-2 Chartered Chemist | CChem
-3 Chartered Scientist | CSci
-3 Chartered Radiation Protection Professional | CRadP
-3 Chartered Project Professional | ChPP
-3 Chartered Accountant | ACA | ACCA
-3 Chartered Manager | CMgr
-3 MPhys
-3 MChem
-3 MRes
-3 EngD
-3 PGCE
-3 PGDip | postgraduate diploma
-3 Foundation degree
-3 Degree apprenticeship
-3 MD
-3 DSc
-3 Professional Doctorate
-3 Fellowship | FRS
-*3 Radiation Protection Adviser certificate | RPA2000
 
 ## Name a word that rhymes with "fission"
 topic: Words
@@ -5332,261 +4304,6 @@ theme: general
 3 Transition
 3 Repetition
 *3 Metaphysician
-
-## Name a trade or skilled job
-topic: Careers
-1 Electrician
-1 Plumber
-1 Carpenter | joiner
-1 Builder
-1 Welder
-1 Mechanic
-2 Bricklayer
-2 Plasterer
-2 Painter and decorator | decorator
-2 Roofer
-2 Scaffolder
-2 Tiler
-2 Glazier
-2 Gas engineer | Gas Safe engineer
-2 Locksmith
-2 Stonemason
-2 Landscaper | gardener
-2 Fitter | pipefitter
-2 Machinist
-2 Crane operator
-2 Surveyor
-2 Steel fixer
-3 Steeplejack
-3 Thatcher
-3 Blacksmith
-3 Farrier
-3 Cooper
-3 Wheelwright
-3 Upholsterer
-3 Cabinet maker
-3 Instrument technician
-3 Rigger
-3 Fabricator
-3 Lagger | insulation engineer
-3 Millwright
-3 Toolmaker
-3 Shipwright
-3 Sheet metal worker
-3 Glassblower
-3 Boilermaker
-*3 Decontamination operative     # cleans up radioactive contamination
-
-## Name a piece of construction plant or machinery
-topic: Engineering
-1 Crane | tower crane
-1 Digger | excavator
-1 Bulldozer | dozer
-1 Dumper | dump truck
-1 Cement mixer | concrete mixer
-2 JCB | backhoe loader
-2 Forklift
-2 Road roller | steamroller
-2 Cherry picker | MEWP
-2 Scissor lift
-2 Telehandler
-2 Mobile crane
-2 Crawler crane
-2 Piling rig
-2 Tipper lorry | tipper
-2 Concrete pump
-2 Grader
-2 Compactor | plate compactor | wacker plate
-2 Skid steer | Bobcat
-2 Jackhammer | pneumatic drill
-2 Generator
-3 Tunnel boring machine | TBM
-3 Asphalt paver | paver
-3 Trencher
-3 Scraper
-3 Pile driver
-3 Dragline
-3 Wheel loader
-3 Demolition robot | Brokk     # also used to dismantle radioactive plant
-3 Gantry crane
-3 Goliath crane
-3 Big Carl     # one of the world's largest land cranes, at Hinkley Point C
-3 Mini digger
-3 Road planer
-3 Slipform paver
-3 Vibratory roller
-*3 Kentledge
-
-## Name something you'd find in an office
-topic: Business
-1 Desk
-1 Chair | office chair
-1 Computer | PC | laptop
-1 Printer
-1 Stapler
-2 Filing cabinet
-2 Photocopier
-2 Phone | telephone
-2 Monitor | screen
-2 Keyboard
-2 Mouse
-2 Whiteboard
-2 Kettle
-2 Water cooler
-2 Pens
-2 Paper clips
-2 Hole punch
-2 Post-it notes | sticky notes
-2 Notebook
-2 Calendar
-2 Shredder
-2 Plant
-2 Coat stand
-2 Bin
-3 Franking machine
-3 Laminator
-3 Sellotape | tape dispenser
-3 Rubber band
-3 Drawing pins
-3 Highlighter
-3 Ring binder | lever arch file
-3 Desk lamp
-3 Footrest
-3 Headset
-3 Docking station
-3 Fire extinguisher
-3 Noticeboard
-3 Pigeonholes
-3 Fax machine
-3 Rolodex
-*3 Paperweight
-
-## Name a kind of document you might write or receive at work
-topic: Business
-1 Email
-1 Report
-1 Invoice
-1 Contract
-1 Letter
-2 Memo
-2 Minutes | meeting minutes
-2 Agenda
-2 Proposal
-2 Presentation
-2 Spreadsheet
-2 Policy
-2 Procedure
-2 Risk assessment
-2 Business case
-2 Budget
-2 CV | résumé
-2 Job description
-2 Purchase order
-2 Timesheet
-2 Payslip
-2 Newsletter
-3 Safety case
-3 Method statement
-3 Permit to work
-3 Technical specification | spec
-3 Statement of work
-3 Terms of reference
-3 Non-disclosure agreement | NDA
-3 Memorandum of understanding | MoU
-3 Service level agreement | SLA
-3 Tender | invitation to tender | ITT
-3 Project initiation document | PID
-3 Lessons learned report
-3 Audit report
-3 Non-conformance report | NCR
-3 Engineering change request | change request
-3 Condition report
-3 White paper
-3 Briefing note
-*3 Wiring diagram
-
-## Name an illness or disease
-topic: Medicine
-1 Cold | common cold
-1 Flu | influenza
-1 Covid | COVID-19 | coronavirus
-1 Cancer
-1 Diabetes
-1 Chickenpox
-2 Measles
-2 Mumps
-2 Asthma
-2 Malaria
-2 Tuberculosis | TB
-2 Pneumonia
-2 Heart disease
-2 Stroke
-2 Dementia | Alzheimer's
-2 Parkinson's
-2 Arthritis
-2 Norovirus
-2 Tonsillitis
-2 Bronchitis
-2 Meningitis
-2 Hepatitis
-2 HIV | AIDS
-2 Ebola
-3 Cholera
-3 Typhoid
-3 Polio
-3 Smallpox
-3 Tetanus
-3 Rabies
-3 Leprosy
-3 Scurvy
-3 Rickets
-3 Gout
-3 Lupus
-3 Shingles
-3 Sepsis
-3 Lyme disease
-3 Whooping cough
-3 Acute radiation syndrome | radiation sickness
-3 Silicosis
-3 Asbestosis
-3 Legionnaires' disease
-3 Mesothelioma
-*3 Radium jaw     # suffered by the "Radium Girls" who painted watch dials
-
-## Name a vitamin or mineral in your diet
-topic: Medicine
-1 Vitamin C
-1 Vitamin D
-1 Iron
-1 Calcium
-1 Vitamin A
-2 Vitamin B12
-2 Vitamin E
-2 Vitamin K
-2 Vitamin B6
-2 Folic acid | folate | vitamin B9
-2 Potassium
-2 Zinc
-2 Magnesium
-2 Sodium | salt
-2 Iodine     # the thyroid needs it, which is why iodine tablets block radioactive iodine
-2 Thiamine | vitamin B1
-2 Riboflavin | vitamin B2
-2 Niacin | vitamin B3
-2 Omega-3
-3 Biotin | vitamin B7
-3 Pantothenic acid | vitamin B5
-3 Selenium
-3 Copper
-3 Manganese
-3 Chromium
-3 Molybdenum
-3 Phosphorus
-3 Fluoride
-3 Chloride
-3 Choline
-3 Sulphur
-*3 Cobalt     # at the heart of vitamin B12
 
 ## Name a phrase or idiom that uses a nuclear or science word
 topic: Words
@@ -5685,6 +4402,7 @@ theme: general
 
 ## Name a job you could do with a physics or engineering degree
 topic: Careers
+theme: general
 1 Engineer
 1 Teacher | physics teacher
 1 Researcher | scientist
@@ -5730,112 +4448,9 @@ topic: Careers
 3 Parliamentary adviser | policy adviser
 *3 Rocket scientist
 
-## Name something that is measured in a blood test
-topic: Medicine
-1 Cholesterol
-1 Glucose | Blood sugar | Sugar
-1 Haemoglobin | Hemoglobin | Hb
-1 Iron
-1 White blood cells | White cell count | White blood cell count | WBC
-1 Red blood cells | Red cell count | RBC
-2 Platelets | Platelet count
-2 Vitamin D
-2 Vitamin B12 | B12
-2 Thyroid | TSH | Thyroid function
-2 Liver function | LFT | LFTs
-2 Kidney function | eGFR
-2 Blood group | Blood type
-2 Ferritin
-2 Potassium
-2 Sodium
-2 HbA1c
-2 PSA
-2 CRP | C-reactive protein
-3 Creatinine
-3 Urea
-3 Folate | Folic acid
-3 Calcium
-3 Clotting | INR | Clotting time
-3 Troponin
-3 ESR
-3 Albumin
-3 Bilirubin
-3 Triglycerides
-3 Lymphocytes | Lymphocyte count     # lymphocytes fall quickly after a large radiation dose, so the count helps estimate the dose
-3 Cortisol
-3 Testosterone
-*3 Dicentric chromosomes | Dicentric assay | Dicentric chromosome assay     # the standard blood test for estimating radiation dose after an accident
-
-## Name a medicine or a drug used in medicine
-topic: Medicine
-1 Paracetamol | Acetaminophen | Calpol
-1 Ibuprofen | Nurofen
-1 Aspirin
-1 Penicillin
-1 Insulin
-1 Antibiotics | Antibiotic
-2 Amoxicillin
-2 Morphine
-2 Codeine
-2 Antihistamine | Cetirizine | Loratadine
-2 Statins | Statin | Simvastatin | Atorvastatin
-2 Metformin
-2 Warfarin
-2 Salbutamol | Ventolin
-2 Omeprazole
-2 Diazepam | Valium
-2 Sertraline
-2 Fluoxetine | Prozac
-2 Steroids | Prednisolone
-3 Levothyroxine
-3 Amlodipine
-3 Ramipril
-3 Lisinopril
-3 Heparin
-3 Adrenaline | Epinephrine | EpiPen
-3 Lithium
-3 Methotrexate
-3 Cisplatin     # a platinum-based chemotherapy drug
-3 Tamoxifen
-3 Digoxin
-3 Chemotherapy
-*3 Potassium iodide | Iodine tablets | KI     # taken after a radioactive release to keep radioactive iodine out of the thyroid
-
-## Name a kind of doctor or medical specialist
-topic: Careers
-1 GP | General practitioner | Family doctor
-1 Surgeon
-1 Cardiologist
-1 Paediatrician | Pediatrician
-1 Oncologist
-1 Psychiatrist
-1 Dermatologist
-1 Radiologist
-2 Neurologist
-2 Anaesthetist | Anesthetist | Anaesthesiologist | Anesthesiologist
-2 Gynaecologist | Gynecologist
-2 Obstetrician
-2 Orthopaedic surgeon | Orthopedic surgeon
-2 Ophthalmologist
-2 ENT surgeon | ENT
-2 Neurosurgeon
-2 Pathologist
-2 Urologist
-3 Nephrologist
-3 Endocrinologist
-3 Gastroenterologist
-3 Haematologist | Hematologist
-3 Rheumatologist
-3 Geriatrician
-3 Immunologist
-3 Respiratory physician | Pulmonologist
-3 Clinical oncologist | Radiation oncologist
-3 Histopathologist
-3 Interventional radiologist
-*3 Nuclear medicine physician     # uses radioactive tracers to diagnose and treat disease
-
 ## Name something that can cause cancer
 topic: Health
+theme: general
 1 Smoking | Tobacco | Cigarettes
 1 Sunlight | UV | Ultraviolet | Sunburn
 1 Asbestos
@@ -5869,107 +4484,10 @@ topic: Health
 3 Betel nut | Areca nut
 *3 Thorotrast     # a thorium-based X-ray contrast agent used until the 1950s
 
-## Name a symptom of illness
-topic: Medicine
-1 Cough
-1 Fever | High temperature
-1 Headache
-1 Nausea | Feeling sick
-1 Vomiting | Being sick
-1 Tiredness | Fatigue
-1 Rash
-1 Sore throat
-2 Dizziness
-2 Diarrhoea | Diarrhea
-2 Pain
-2 Runny nose
-2 Sneezing
-2 Shortness of breath | Breathlessness
-2 Chest pain
-2 Itching
-2 Swelling
-2 Chills | Shivering
-2 Sweating
-2 Loss of appetite
-2 Weight loss
-3 Blurred vision
-3 Confusion
-3 Palpitations
-3 Numbness
-3 Hair loss
-3 Bleeding
-3 Bruising
-3 Insomnia
-*3 Erythema     # reddening of the skin; after a very high radiation dose it is one of the first signs
-
-## Name a part of the heart or the circulatory system
-topic: Body
-1 Artery | Arteries
-1 Vein | Veins
-1 Aorta
-1 Ventricle | Left ventricle | Right ventricle
-1 Atrium | Left atrium | Right atrium
-1 Valve | Heart valve
-1 Capillary | Capillaries
-2 Vena cava
-2 Pulmonary artery
-2 Pulmonary vein
-2 Coronary artery
-2 Mitral valve
-2 Aortic valve
-2 Tricuspid valve
-2 Septum
-2 Carotid artery
-2 Jugular vein
-3 Pulmonary valve
-3 Femoral artery
-3 Pericardium
-3 Myocardium
-3 Endocardium
-3 Sinoatrial node | SA node | Sinus node
-3 Atrioventricular node | AV node
-3 Purkinje fibres | Purkinje fibers
-3 Chordae tendineae | Heart strings
-3 Papillary muscle
-3 Arteriole
-*3 Bundle of His     # carries the signal that makes the ventricles beat
-
-## Name a muscle in the human body
-topic: Body
-1 Biceps
-1 Triceps
-1 Quadriceps | Quads
-1 Hamstring | Hamstrings
-1 Heart | Cardiac muscle
-1 Glutes | Gluteus maximus
-1 Abs | Abdominals | Rectus abdominis
-2 Calf | Gastrocnemius
-2 Pecs | Pectorals | Pectoralis major
-2 Deltoid | Deltoids
-2 Trapezius | Traps
-2 Lats | Latissimus dorsi
-2 Diaphragm
-2 Obliques
-2 Tongue
-3 Soleus
-3 Sartorius
-3 Masseter
-3 Tibialis anterior
-3 Rotator cuff
-3 Erector spinae
-3 Iliopsoas | Hip flexors
-3 Adductors
-3 Rhomboids
-3 Serratus anterior
-3 Sternocleidomastoid
-3 Orbicularis oculi
-3 Buccinator
-3 Frontalis
-*3 Stapedius     # in the middle ear, the smallest muscle in the body
-
 ## Name a chemical element used in medicine, for treatment, scans or drugs
 topic: Elements
 kind: element
+theme: general
 1 I
 1 Tc
 1 Fe
@@ -6006,43 +4524,9 @@ kind: element
 3 Pb
 *3 At     # astatine-211, tested for targeted alpha therapy
 
-## Name a cell or substance found in blood
-topic: Science
-1 Red blood cells | Red blood cell | Erythrocytes
-1 White blood cells | White blood cell | Leucocytes | Leukocytes
-1 Platelets | Thrombocytes
-1 Plasma
-1 Haemoglobin | Hemoglobin
-1 Oxygen
-2 Iron
-2 Glucose | Sugar
-2 Antibodies | Antibody
-2 Lymphocytes | Lymphocyte     # among the most radiation-sensitive cells in the body
-2 Neutrophils | Neutrophil
-2 Water
-2 Carbon dioxide | CO2
-2 Cholesterol
-2 Hormones | Hormone
-2 Salt | Sodium
-2 T cells | T cell
-2 B cells | B cell
-3 Monocytes | Monocyte
-3 Eosinophils | Eosinophil
-3 Basophils | Basophil
-3 Macrophages | Macrophage
-3 Serum
-3 Fibrinogen
-3 Albumin
-3 Clotting factors | Clotting factor
-3 Potassium
-3 Urea
-3 Insulin
-3 Stem cells
-3 Bilirubin
-*3 Reticulocytes | Reticulocyte     # young red blood cells, just out of the bone marrow
-
 ## Name a part of a wind turbine
 topic: Engineering
+theme: general
 1 Blade | Blades
 1 Tower
 1 Rotor
@@ -6075,6 +4559,7 @@ topic: Engineering
 
 ## Name a part of the electricity network, from power station to plug
 topic: Electricity
+theme: general
 1 Generator | Power station | Power plant
 1 Pylon | Pylons
 1 Substation
@@ -6106,77 +4591,9 @@ topic: Electricity
 3 Ring main
 *3 Synchronous condenser     # a spinning machine that steadies grid voltage without making power
 
-## Name a kind of battery
-topic: Energy
-1 Lithium-ion | Li-ion | Lithium ion | Lithium
-1 AA
-1 AAA
-1 Alkaline
-1 Car battery
-1 Rechargeable
-2 Lead-acid | Lead acid
-2 Nickel-metal hydride | NiMH
-2 Nickel-cadmium | NiCd
-2 C | C battery
-2 D | D battery
-2 9-volt | 9V | PP3
-2 Button cell | Coin cell | Watch battery
-2 Zinc-carbon | Zinc carbon
-2 Lithium iron phosphate | LFP | LiFePO4
-2 Sodium-ion | Sodium ion
-2 Solid-state | Solid state
-2 Lithium polymer | LiPo
-3 Flow battery
-3 Vanadium redox | Vanadium flow
-3 Silver oxide
-3 Zinc-air | Zinc air
-3 Mercury battery
-3 Lithium-sulphur | Lithium-sulfur | Li-S
-3 Nickel-iron | Edison battery
-3 Molten salt | Sodium-sulphur | Sodium-sulfur
-3 Zinc-bromine
-3 Voltaic pile
-*3 Betavoltaic | Atomic battery | Radioisotope battery     # turns the electrons from a beta emitter such as nickel-63 into a tiny current for decades
-
-## Name a word or phrase about climate change
-topic: Environment
-1 Global warming
-1 Greenhouse effect
-1 Net zero
-1 Carbon footprint
-1 Carbon dioxide | CO2
-1 Fossil fuels
-1 Emissions
-2 Sea level rise | Rising sea levels
-2 Melting ice caps | Melting glaciers | Ice caps
-2 Deforestation
-2 Carbon capture | CCS | Carbon capture and storage
-2 Paris Agreement
-2 COP | COP26 | COP21
-2 IPCC
-2 Kyoto Protocol
-2 Methane
-2 Carbon offset | Offsetting
-2 Carbon tax
-2 Extreme weather
-2 Heatwave
-2 Flooding
-2 Drought
-2 Renewables | Renewable energy
-3 Tipping point
-3 Permafrost
-3 Ocean acidification
-3 Albedo
-3 El Niño | El Nino
-3 Carbon budget
-3 Decarbonisation | Decarbonization
-3 Greenwashing
-3 1.5 degrees | 1.5C
-3 Carbon neutral
-*3 Keeling Curve     # the record of carbon dioxide at Mauna Loa, measured since 1958
-
 ## Name a UK power station that is not nuclear (past or present)
 topic: Power stations
+theme: general
 1 Drax
 1 Battersea
 1 Didcot
@@ -6217,284 +4634,9 @@ topic: Power stations
 3 Dogger Bank
 *3 Lots Road     # built in 1905 to power the London Underground
 
-## Name a fuel that isn't a fossil fuel
-topic: Fuel
-1 Wood
-1 Hydrogen
-1 Uranium
-1 Biomass
-1 Biofuel
-2 Ethanol | Bioethanol
-2 Biodiesel
-2 Plutonium
-2 Thorium
-2 Charcoal
-2 Wood pellets | Pellets
-2 Biogas
-2 Methanol
-2 Ammonia
-2 Food     # fuel for people
-2 Straw
-2 Dung
-2 Vegetable oil | Used cooking oil
-3 Deuterium
-3 Tritium
-3 MOX | Mixed oxide
-3 Hydrazine
-3 Bagasse
-3 Tallow
-3 Sugar | Glucose
-3 E-fuel | E-fuels | Synthetic fuel
-3 Sustainable aviation fuel | SAF
-3 Landfill gas
-3 Wood chips | Woodchip
-*3 Nitromethane     # the fuel for top-fuel drag racers
-
-## Name an electronic or electrical component
-topic: Electronics
-1 Resistor
-1 Capacitor
-1 Transistor
-1 Diode
-1 LED
-1 Switch
-1 Fuse
-1 Battery
-2 Bulb | Lamp
-2 Wire
-2 Inductor | Coil
-2 Relay
-2 Transformer
-2 Potentiometer | Variable resistor | Rheostat
-2 Thermistor
-2 LDR | Light-dependent resistor
-2 Microchip | Chip | Integrated circuit | IC
-2 Motor
-2 Speaker | Loudspeaker
-2 Buzzer
-2 Microphone
-2 Circuit breaker
-3 Thyristor
-3 Op-amp | Operational amplifier
-3 Crystal | Crystal oscillator | Quartz crystal
-3 Photodiode
-3 Solenoid
-3 MOSFET
-3 Zener diode
-3 Transducer
-3 Photomultiplier | Photomultiplier tube | PMT     # turns a flash of light into an electrical pulse; at the heart of many radiation detectors
-*3 Memristor     # a resistor that remembers how much current has passed through it
-
-## Name a kind of lamp or light bulb
-topic: Home
-1 LED
-1 Halogen
-1 Incandescent | Filament
-1 Fluorescent | Strip light | Fluorescent tube
-1 Energy-saving | CFL | Compact fluorescent
-2 Neon
-2 Sodium | Sodium lamp | Street lamp
-2 Spotlight
-2 Floodlight
-2 Lava lamp
-2 UV lamp | Black light | Ultraviolet
-2 Desk lamp
-2 Torch | Flashlight
-2 Headlamp | Head torch
-2 Xenon
-2 Tungsten
-2 Fairy lights
-2 Lantern
-3 Mercury vapour | Mercury vapor
-3 Metal halide
-3 Arc lamp
-3 OLED
-3 Gas lamp
-3 Oil lamp
-3 Candle
-3 Smart bulb
-3 Infrared lamp | Heat lamp
-3 Tilley lamp
-3 Limelight
-*3 Gas mantle     # old mantles glowed because they contained thorium, so they are slightly radioactive
-
-## Name a product made from crude oil
-topic: Industry
-1 Petrol | Gasoline
-1 Diesel
-1 Plastic | Plastics
-1 Jet fuel | Kerosene | Paraffin
-1 Tar | Asphalt | Bitumen
-1 Engine oil | Lubricant | Motor oil
-2 Candle wax | Paraffin wax | Wax
-2 Polyester
-2 Nylon
-2 LPG | Propane | Butane
-2 Vaseline | Petroleum jelly
-2 Tyres | Tires
-2 Heating oil | Fuel oil
-2 Polythene | Polyethylene
-2 PVC
-2 Polystyrene
-2 Crayons
-2 Detergent | Washing-up liquid
-3 Naphtha
-3 Fertiliser | Fertilizer
-3 Synthetic rubber
-3 Solvents | White spirit
-3 Antifreeze
-3 Cosmetics | Lipstick | Make-up
-3 Chewing gum
-3 Ink
-3 Aspirin
-3 Bin bags
-3 Acrylic
-3 Sulphur | Sulfur
-*3 Petroleum coke | Petcoke     # used to make the graphite in some reactor cores and in aluminium smelting
-
-## Name something that can be recycled
-topic: Waste
-1 Paper
-1 Cardboard
-1 Glass
-1 Plastic bottles | Plastic
-1 Cans | Aluminium cans | Tin cans
-1 Batteries
-2 Clothes | Textiles
-2 Electronics | E-waste
-2 Metal | Scrap metal
-2 Food waste
-2 Garden waste
-2 Newspapers
-2 Books
-2 Mobile phones
-2 Printer cartridges
-2 Foil | Aluminium foil
-2 Cartons | Tetra Pak
-2 Car batteries
-2 Tyres | Tires
-2 Cooking oil
-2 Light bulbs
-3 Wood
-3 Concrete | Rubble
-3 Engine oil
-3 Fridges
-3 Carpet
-3 Steel
-3 Copper
-3 Water
-3 Gold
-*3 Spent nuclear fuel     # reprocessing recovers the uranium and plutonium to make new fuel
-
-## Name a kind of pollution
-topic: Pollution
-1 Air pollution
-1 Water pollution
-1 Noise pollution
-1 Light pollution
-1 Plastic pollution
-1 Land pollution | Soil pollution
-2 Oil spill | Oil pollution
-2 Radioactive pollution | Radioactive contamination
-2 Chemical pollution
-2 Smog
-2 Acid rain
-2 Microplastics
-2 Litter
-2 Sewage
-2 Thermal pollution
-2 Visual pollution
-2 Carbon emissions | Emissions
-2 Exhaust fumes
-3 Particulates | PM2.5 | Particulate matter
-3 Agricultural runoff | Runoff
-3 Pesticides
-3 Nitrates
-3 Heavy metals
-3 Ozone
-3 Fly-tipping
-3 Marine pollution
-3 Space debris | Space junk
-3 Electromagnetic pollution
-3 Asbestos
-3 Dust
-*3 Forever chemicals | PFAS     # chemicals that barely break down in the environment
-
-## Name a chemical compound (its name or its formula)
-topic: Chemistry
-1 Water | H2O
-1 Carbon dioxide | CO2
-1 Salt | Sodium chloride | NaCl
-1 Methane | CH4
-1 Ammonia | NH3
-1 Glucose
-2 Baking soda | Sodium bicarbonate | Bicarbonate of soda
-2 Vinegar | Acetic acid | Ethanoic acid
-2 Bleach | Sodium hypochlorite
-2 Hydrogen peroxide | H2O2
-2 Ethanol | Alcohol
-2 Sucrose | Sugar
-2 Caffeine
-2 Ozone | O3
-2 Sulphuric acid | Sulfuric acid | H2SO4
-2 Hydrochloric acid | HCl
-2 Carbon monoxide | CO
-2 Chalk | Calcium carbonate | Limestone | CaCO3
-2 Rust | Iron oxide
-2 Aspirin
-2 Caustic soda | Sodium hydroxide | NaOH
-2 Nitrous oxide | Laughing gas
-3 Quartz | Silica | Silicon dioxide | SiO2
-3 Acetone | Nail varnish remover
-3 Citric acid
-3 Epsom salt | Magnesium sulphate | Magnesium sulfate
-3 Chlorophyll
-3 Boric acid     # dissolved in the coolant of pressurised water reactors to soak up neutrons
-3 Heavy water | D2O
-3 Uranium dioxide | UO2     # the ceramic in most reactor fuel pellets
-3 Propane
-3 Benzene
-3 Sulphur dioxide | Sulfur dioxide | SO2
-3 TNT | Trinitrotoluene
-*3 Uranium hexafluoride | UF6 | Hex     # the gas used to enrich uranium
-
-## Name an acid
-topic: Chemistry
-1 Hydrochloric acid | Hydrochloric
-1 Sulphuric acid | Sulfuric acid | Sulphuric | Sulfuric
-1 Citric acid | Citric
-1 Acetic acid | Ethanoic acid | Vinegar
-1 Nitric acid | Nitric
-1 Lactic acid | Lactic
-2 Stomach acid | Gastric acid
-2 Carbonic acid
-2 Phosphoric acid
-2 Hydrofluoric acid
-2 Ascorbic acid | Vitamin C
-2 Amino acid | Amino acids
-2 DNA | Deoxyribonucleic acid
-2 Folic acid
-2 Fatty acid | Fatty acids
-2 Formic acid | Methanoic acid
-2 Battery acid
-2 Salicylic acid
-3 Oxalic acid
-3 Tartaric acid
-3 Malic acid
-3 Benzoic acid
-3 Uric acid
-3 Butyric acid
-3 Hyaluronic acid
-3 Glycolic acid
-3 Perchloric acid
-3 Hydrocyanic acid | Prussic acid
-3 Boric acid     # added to reactor coolant, because boron absorbs neutrons
-3 Nitrous acid
-3 RNA | Ribonucleic acid
-*3 Fluoroantimonic acid     # the strongest acid known
-
 ## Name a branch of science
 topic: Science
+theme: general
 1 Physics
 1 Chemistry
 1 Biology
@@ -6533,6 +4675,7 @@ topic: Science
 
 ## Name a star or a constellation
 topic: Space
+theme: general
 1 The Sun | Sun
 1 Orion
 1 The Plough | Plough | Big Dipper
@@ -6571,6 +4714,7 @@ topic: Space
 
 ## Name a state of matter or a change of state
 topic: Physics
+theme: general
 1 Solid
 1 Liquid
 1 Gas
@@ -6602,76 +4746,9 @@ topic: Physics
 3 Superconductor | Superconductivity
 *3 Quark-gluon plasma     # the state of the universe a few microseconds after the Big Bang, recreated in heavy-ion collisions
 
-## Name something that uses or contains a magnet
-topic: Magnetism
-1 Compass
-1 Fridge magnet | Fridge door | Fridge
-1 MRI scanner | MRI
-1 Electric motor | Motor
-1 Speaker | Loudspeaker
-1 Generator
-2 Hard drive | Hard disk
-2 Maglev train | Maglev
-2 Headphones
-2 Microphone
-2 Credit card | Bank card
-2 Electromagnet
-2 Scrapyard crane | Crane
-2 Particle accelerator | Cyclotron | Synchrotron
-2 Transformer
-2 Induction hob
-2 Wind turbine
-2 Electric guitar
-3 Tokamak     # fusion machines hold the plasma with magnetic fields
-3 Mass spectrometer
-3 Cassette tape | Tape
-3 Magnetic stirrer
-3 Door catch | Cupboard door
-3 Doorbell
-3 Relay
-3 Earth | The Earth
-3 Magnetite | Lodestone
-3 Dynamo
-3 Alternator
-3 Metal detector
-*3 ISOLDE Solenoidal Spectrometer | ISS     # uses an old MRI magnet to bend protons from nuclear reactions onto its silicon detectors
-
-## Name a part of a living cell
-topic: Biology
-1 Nucleus     # radiation harms cells mainly by damaging the DNA in the nucleus
-1 Cell membrane | Membrane
-1 Cytoplasm
-1 Mitochondria | Mitochondrion
-1 DNA
-1 Cell wall
-2 Ribosome | Ribosomes
-2 Chromosome | Chromosomes
-2 Chloroplast | Chloroplasts
-2 Vacuole
-2 Golgi apparatus | Golgi body | Golgi
-2 Endoplasmic reticulum | ER
-2 Lysosome | Lysosomes
-2 Nucleolus
-2 Gene | Genes
-2 RNA
-2 Flagellum
-2 Cilia
-3 Centriole | Centrioles
-3 Cytoskeleton
-3 Vesicle | Vesicles
-3 Nuclear envelope | Nuclear membrane
-3 Peroxisome
-3 Plasmid
-3 Centrosome
-3 Microtubule | Microtubules
-3 Nuclear pore | Nuclear pores
-3 Proteasome
-3 Telomere | Telomeres
-3 Histone | Histones
-*3 Spindle | Mitotic spindle     # pulls chromosomes apart when a cell divides
-
 ## Name an instrument for measuring something
 topic: Measurement
+theme: general
 1 Ruler
 1 Thermometer
 1 Scales
@@ -6711,47 +4788,9 @@ topic: Measurement
 3 Thermocouple
 *3 Electroscope     # its gold leaves fall together when radiation ionises the air, as used by Becquerel and the Curies
 
-## Name a maths word or term
-topic: Maths
-1 Pi
-1 Fraction
-1 Equation
-1 Algebra
-1 Percentage
-1 Prime number | Prime
-1 Average | Mean
-2 Median
-2 Mode
-2 Calculus
-2 Integral | Integration
-2 Derivative | Differentiation
-2 Matrix
-2 Vector
-2 Logarithm | Log
-2 Square root
-2 Sine | Cosine | Tangent | Sin | Cos | Tan
-2 Probability
-2 Hypotenuse
-2 Radius
-2 Diameter
-2 Circumference
-2 Standard deviation
-2 Infinity
-3 Polynomial
-3 Factorial
-3 Fibonacci sequence | Fibonacci
-3 Exponential
-3 Quadratic
-3 Trigonometry
-3 Geometry
-3 Statistics
-3 Asymptote
-3 Imaginary number | Complex number
-3 Integer
-*3 Exponential decay     # how a radioactive sample shrinks: the same fraction decays in every half-life
-
 ## Name a scientific theory or big idea
 topic: Science
+theme: general
 1 Evolution | Natural selection
 1 Relativity | General relativity | Special relativity
 1 The Big Bang | Big Bang
@@ -6786,6 +4825,7 @@ topic: Science
 ## Name a chemical element used to make a car
 topic: Elements
 kind: element
+theme: general
 1 Fe
 1 C
 1 Al
@@ -6821,622 +4861,6 @@ kind: element
 3 O
 3 H
 *3 Ga     # in the LEDs of modern headlights
-
-## Name something you'd see on a payslip
-topic: Money
-1 Salary | Basic pay
-1 Tax | Income tax
-1 National Insurance | NI
-1 Pension
-1 Gross pay | Gross
-1 Net pay | Take-home pay | Net
-2 Tax code
-2 PAYE
-2 Overtime
-2 Bonus
-2 Deductions
-2 Student loan
-2 Holiday pay
-2 Sick pay | SSP
-2 National Insurance number | NI number
-2 Year to date
-2 Employee number | Payroll number
-2 Pay date
-2 Expenses
-2 Commission
-3 Salary sacrifice
-3 Pay period
-3 Shift allowance
-3 Tax period
-3 Employer's name
-3 Hours worked
-3 Allowances
-3 Union subscription | Union fees
-3 Maternity pay | Paternity pay
-3 Cycle to work scheme
-*3 Emergency tax code     # used when HMRC doesn't yet have your details, often on the first payslip of a new job
-
-## Name a way of getting to work
-topic: Travel
-1 Car | Drive | Driving
-1 Bus
-1 Train
-1 Walk | Walking | On foot
-1 Bike | Bicycle | Cycle | Cycling
-2 Tram
-2 Tube | Underground | Metro
-2 Motorbike | Motorcycle
-2 Taxi | Cab
-2 Ferry
-2 Scooter | E-scooter
-2 Car share | Lift share | Carpool
-2 Coach
-2 Electric car | EV
-2 Van
-2 Run | Running
-2 Moped
-2 Work from home     # no journey at all
-3 Plane | Fly
-3 Helicopter
-3 Boat
-3 Horse
-3 Skateboard
-3 Rollerblades | Roller skates
-3 Kayak | Canoe
-3 Segway
-3 Electric bike | E-bike
-3 Unicycle
-3 Park and ride
-3 Works bus | Shuttle bus     # large sites such as Sellafield run their own buses for staff
-*3 Cable car     # some cities, such as Medellín, use them as everyday public transport
-
-## Name a skill that employers look for
-topic: Careers
-1 Communication
-1 Teamwork
-1 Problem solving
-1 Leadership
-1 Time management
-1 Organisation | Organization
-2 Attention to detail
-2 IT skills | Computer skills
-2 Creativity
-2 Adaptability | Flexibility
-2 Reliability
-2 Critical thinking
-2 Numeracy
-2 Literacy | Writing
-2 Customer service
-2 Negotiation
-2 Project management
-2 Presenting | Presentation skills | Public speaking
-2 Resilience
-2 Initiative
-3 Emotional intelligence
-3 Work ethic
-3 Self-motivation
-3 Decision making
-3 Conflict resolution
-3 Data analysis
-3 Coding | Programming
-3 Languages | A foreign language
-3 Planning
-3 Empathy
-3 Listening
-3 Commercial awareness
-3 Safety awareness
-3 Punctuality
-*3 Security clearance     # many nuclear jobs need it, and it can take months to come through
-
-## Name a qualification, degree or certificate
-topic: Education
-1 GCSE | GCSEs
-1 A level | A levels
-1 Degree | Bachelor's degree
-1 PhD | Doctorate | DPhil
-1 Master's | Masters | Master's degree
-1 Apprenticeship
-2 BTEC
-2 BSc
-2 BA
-2 MSc
-2 MA
-2 MBA
-2 HND
-2 HNC
-2 NVQ
-2 Diploma
-2 MEng
-2 T level | T levels
-2 Highers | Scottish Highers
-2 International Baccalaureate | IB
-2 PGCE
-3 MPhil
-3 MRes
-3 EngD
-3 Chartered engineer | CEng
-3 IEng
-3 CPhys | Chartered physicist
-3 MBChB | MBBS
-3 LLB
-3 Foundation degree
-3 NEBOSH
-3 IOSH
-3 PRINCE2
-3 APM PMQ | PMQ
-3 CSCS card
-*3 RPA certificate | Radiation Protection Adviser     # the certificate that lets someone advise an employer on radiation safety by law
-
-## Name something written into an employment contract
-topic: Employment
-1 Salary | Pay | Wage
-1 Hours | Working hours
-1 Holiday | Annual leave | Holiday entitlement
-1 Notice period
-1 Job title
-1 Start date
-2 Pension
-2 Probation | Probation period
-2 Sick pay
-2 Place of work | Location
-2 Duties | Responsibilities
-2 Confidentiality
-2 Overtime
-2 Benefits
-2 Disciplinary procedure
-2 Grievance procedure
-2 Termination
-2 Maternity leave | Paternity leave | Parental leave
-2 Working from home | Remote working
-2 Bonus
-3 Non-compete | Restrictive covenant
-3 Intellectual property | IP
-3 Expenses
-3 Data protection
-3 Conflict of interest
-3 Garden leave
-3 Pay date
-3 Dress code
-3 Security clearance
-3 Company car
-3 Retirement age
-*3 Mobility clause     # lets the employer move you to another site
-
-## Name a role in a project team or organisation
-topic: Projects
-1 Project manager
-1 Manager
-1 Team leader
-1 Director
-1 CEO | Chief executive
-1 Engineer
-2 Sponsor | Project sponsor
-2 Stakeholder
-2 Planner | Scheduler
-2 Risk manager
-2 Quality manager
-2 Business analyst
-2 Scrum master
-2 Product owner
-2 Analyst
-2 Administrator | Admin
-2 Technician
-2 Supervisor
-2 Consultant
-2 Contractor
-2 CFO | Finance director
-2 Procurement | Buyer
-3 PMO | Project management office
-3 Commercial manager
-3 Contracts manager
-3 Cost engineer
-3 Document controller
-3 Safety officer | Safety adviser
-3 Programme manager | Program manager
-3 COO
-3 Chair | Chairman | Chairperson
-3 Secretary
-3 Intelligent customer
-*3 SQEP | Suitably qualified and experienced person     # nuclear sites must show that safety-related work is done by SQEP staff
-
-## Name a kind of risk a project or business faces
-topic: Risk
-1 Financial risk | Financial | Money
-1 Safety | Health and safety
-1 Delay | Schedule | Time
-1 Cost overrun | Going over budget | Budget
-1 Cyber attack | Cyber | Hacking
-2 Legal
-2 Reputational | Reputation
-2 Supply chain
-2 Political
-2 Environmental
-2 Regulatory
-2 Technical
-2 Market
-2 Operational
-2 Security
-2 Weather
-2 Fraud
-2 Currency | Exchange rate
-2 Inflation
-2 Fire
-2 Flood | Flooding
-2 Pandemic
-2 Scope creep
-3 Interest rate
-3 Credit
-3 Strategic
-3 Compliance
-3 Skills shortage
-3 Key person
-3 Contractual
-3 Terrorism
-3 Data loss
-3 Insolvency | Bankruptcy
-3 Industrial action | Strikes
-*3 Black swan     # a rare, unexpected event with huge effects, only obvious in hindsight
-
-## Name a word or phrase used in contracts or law
-topic: Law
-1 Clause
-1 Contract
-1 Agreement
-1 Breach
-1 Terms and conditions | T&Cs
-1 Signature
-2 Liability
-2 Indemnity
-2 Warranty
-2 Party | Parties
-2 Force majeure
-2 Termination
-2 Jurisdiction
-2 Arbitration
-2 Damages
-2 Witness
-2 Deed
-2 Confidentiality | NDA | Non-disclosure agreement
-2 Intellectual property | IP
-2 Negligence
-2 Consideration
-3 Exclusivity
-3 Obligations
-3 Schedule
-3 Recital | Recitals
-3 Precedent
-3 Tort
-3 Injunction
-3 Claimant
-3 Defendant
-3 Without prejudice
-3 Due diligence
-3 Governing law
-3 Severability
-*3 Paris Convention     # the international treaty on liability for nuclear accidents
-
-## Name something to do in a fire, evacuation or site emergency
-topic: Safety
-1 Raise the alarm | Sound the alarm
-1 Evacuate | Get out
-1 Assembly point | Muster point | Go to the assembly point
-1 Call 999 | Call the fire brigade | 999
-1 Use the stairs | Don't use the lift
-1 Fire exit
-2 Close doors | Close the door
-2 Roll call | Headcount
-2 Fire marshal | Fire warden
-2 Stay low | Crawl
-2 Fire extinguisher
-2 Fire blanket
-2 Leave your belongings
-2 Stop, drop and roll
-2 Walk, don't run
-2 Follow the signs
-2 Shelter | Shelter in place
-2 Switch off equipment
-3 Check for casualties
-3 First aid
-3 Sign out
-3 Wait for the all-clear
-3 Report to the control room
-3 Emergency lighting
-3 Cover your mouth | Wet cloth
-3 Feel doors for heat
-3 Sprinklers
-3 Breathing apparatus
-3 Don't go back in
-3 Iodine tablets | Potassium iodide
-*3 Go in, stay in, tune in     # the UK public advice in a radiation emergency: get indoors, stay there, follow the news
-
-## Name a way to sign off an email, or a stock email phrase
-topic: Email
-1 Kind regards
-1 Best wishes
-1 Regards
-1 Thanks
-1 Many thanks
-1 Cheers
-2 Best
-2 Yours sincerely
-2 Yours faithfully
-2 Warm regards
-2 All the best
-2 Speak soon
-2 Thanks in advance
-2 Please find attached
-2 Hope this finds you well | I hope this email finds you well
-2 Per my last email
-2 Just following up
-2 Let me know
-2 Thank you
-2 Sent from my iPhone
-3 Circling back
-3 Looking forward to hearing from you
-3 Take care
-3 Have a great weekend
-3 Out of office
-3 FYI
-3 Reply all
-3 Apologies for the delay
-3 Happy to discuss
-3 Kindest regards
-3 Best regards
-3 With thanks
-3 Sorry for the double email
-*3 Yours aye     # the traditional Royal Navy sign-off
-
-## Name a spreadsheet function or feature
-topic: Spreadsheets
-1 SUM
-1 AVERAGE
-1 VLOOKUP
-1 IF
-1 Pivot table
-1 Chart | Graph
-2 COUNT
-2 MAX
-2 MIN
-2 Filter
-2 Sort
-2 Conditional formatting
-2 XLOOKUP
-2 INDEX
-2 MATCH
-2 CONCATENATE | CONCAT
-2 COUNTIF
-2 SUMIF
-2 ROUND
-2 TODAY
-2 Macro | Macros | VBA
-2 Freeze panes
-2 AutoSum
-3 NOW
-3 Data validation
-3 IFERROR
-3 LEFT
-3 RIGHT
-3 LEN
-3 TRIM
-3 HLOOKUP
-3 Power Query
-3 OFFSET
-3 Goal Seek
-3 Solver
-3 SUMPRODUCT
-*3 LAMBDA     # lets you write your own reusable functions
-
-## Name a working pattern or arrangement
-topic: Working life
-1 Full time
-1 Part time
-1 9 to 5 | Nine to five
-1 Shift work | Shifts
-1 Remote working | Working from home | WFH
-1 Hybrid
-2 Night shift | Nights
-2 Day shift | Days
-2 Flexitime | Flexible working
-2 Compressed hours
-2 Job share
-2 Zero hours
-2 Overtime
-2 On call
-2 Four-day week
-2 Term time
-2 Freelance | Self-employed
-2 Contract | Contractor
-2 Weekends
-3 Annualised hours
-3 Rotating shifts
-3 12-hour shifts
-3 Continental shifts
-3 Earlies | Early shift
-3 Lates | Late shift
-3 Secondment
-3 Sabbatical
-3 Career break
-3 Split shift
-3 Back shift
-3 Graveyard shift
-3 Four on four off
-*3 Outage working     # the long, intense shifts during a reactor's refuelling and maintenance outage
-
-## Name something that glows in the dark
-topic: Light
-1 Glow stick | Glowstick
-1 Glow-in-the-dark stars | Stars | Ceiling stars
-1 Watch hands | Watch | Clock hands | Luminous watch
-1 Firefly | Fireflies
-1 Glow worm | Glow-worm
-1 Jellyfish
-2 Anglerfish
-2 Plankton | Bioluminescent plankton
-2 Exit sign | Exit signs     # some use tritium gas, which glows with no power supply
-2 Luminous paint | Phosphorescent paint
-2 Toys | Glow toys
-2 Light switch
-2 Mushrooms | Fungi | Foxfire
-2 Squid
-2 Radium dials | Radium paint
-2 Tritium keyring | Tritium
-2 Lanternfish
-3 Dinoflagellates
-3 Krill
-3 Fishing lure
-3 Compass dial | Compass
-3 Gun sights
-3 Bioluminescent bay
-3 Scorpions     # under ultraviolet light
-3 Uranium glass     # glows green under ultraviolet light
-3 Tonic water     # glows blue under ultraviolet light
-3 Highlighter pen
-3 Safety tape | Glow tape
-3 Cat's eyes
-3 Emergency signs
-*3 Cherenkov radiation     # the blue glow in the water of a reactor pool, from particles travelling faster than light does in water
-
-## Name something that keeps things cool
-topic: Cooling
-1 Fridge | Refrigerator
-1 Freezer
-1 Fan
-1 Air conditioning | Air con | AC
-1 Ice
-1 Cooling tower
-2 Radiator     # a car radiator cools the engine
-2 Heat sink
-2 Water
-2 Liquid nitrogen
-2 Ice pack
-2 Cool box | Cooler
-2 Heat pump
-2 Heat exchanger
-2 Chiller
-2 Coolant
-2 Sweat | Sweating
-2 Shade
-2 Open window
-2 Dry ice
-3 Evaporative cooling
-3 Peltier cooler | Thermoelectric cooler
-3 Cryostat
-3 Liquid helium
-3 Carbon dioxide gas     # cools the UK's advanced gas-cooled reactors
-3 Liquid sodium | Sodium
-3 Heavy water
-3 Ice house
-3 Cold room
-3 Spent fuel pool | Cooling pond
-*3 Dilution refrigerator     # cools experiments to a few thousandths of a degree above absolute zero
-
-## Name something very hot
-topic: Heat
-1 The Sun | Sun
-1 Lava | Magma
-1 Fire
-1 Oven
-1 Boiling water | Kettle
-1 Volcano
-2 Earth's core | The Earth's core
-2 Stars | A star
-2 Lightning
-2 Steam
-2 Welding torch | Blowtorch | Welding arc
-2 Furnace | Blast furnace
-2 Molten steel | Molten metal
-2 Chilli | Chilli pepper
-2 Coffee
-2 Tea
-2 Sauna
-2 Desert
-2 Venus
-2 Barbecue | BBQ
-2 Iron
-2 Hob | Cooker
-3 Candle flame
-3 Exhaust pipe
-3 Reactor core
-3 Re-entry | Spacecraft re-entry
-3 Mercury     # the planet
-3 Kiln
-3 Radiator
-3 Toaster
-3 Hair dryer
-3 Sun's core | Core of the Sun
-3 Supernova
-*3 Fusion plasma | Tokamak plasma     # around 150 million degrees, ten times hotter than the centre of the Sun
-
-## Name something very cold
-topic: Cold
-1 Ice
-1 Antarctica | South Pole
-1 North Pole | Arctic
-1 Freezer
-1 Snow
-1 Space | Outer space
-2 Liquid nitrogen
-2 Pluto
-2 Glacier
-2 Ice cream
-2 Dry ice
-2 Neptune
-2 Uranus
-2 Siberia
-2 Iceberg
-2 Liquid helium
-2 Absolute zero
-2 Fridge
-2 Frost
-2 Hail
-3 Everest | Mount Everest
-3 Vostok | Vostok Station
-3 Cosmic microwave background
-3 Moon craters | Shadowed craters on the Moon
-3 Superconducting magnet | MRI magnet
-3 Cryostat
-3 Greenland
-3 Comet
-3 LHC magnets     # the Large Hadron Collider's magnets run at 1.9 degrees above absolute zero
-3 Oymyakon
-3 Yakutsk
-*3 Boomerang Nebula     # the coldest known natural place, about one degree above absolute zero
-
-## Name something you could see through a microscope
-topic: Microscopes
-1 Cells
-1 Bacteria
-1 Blood cells | Blood
-1 Pollen
-1 Hair
-1 Skin cells
-2 Dust mite | Dust mites
-2 Virus | Viruses
-2 Crystals | Salt crystals
-2 Amoeba
-2 Paramecium
-2 Algae
-2 Yeast
-2 Sperm
-2 Tardigrade | Water bear
-2 Onion skin
-2 Plant cells
-2 Mould | Mold
-2 Fungal spores | Spores
-2 Plankton
-3 Diatoms
-3 Nerve cells | Neurons
-3 Atoms
-3 Chromosomes
-3 Sand grains | Sand
-3 Fleas
-3 Lice | Head lice
-3 Insect wings
-3 Fibres | Fibers
-3 Microplastics
-3 Cheek cells
-3 Cancer cells
-*3 Fission tracks     # damage trails left in minerals by fission fragments, etched and counted to date rocks
 
 ## Name a job, outside nuclear power, that works with radiation
 topic: Careers
@@ -7474,44 +4898,9 @@ topic: Careers
 3 Palaeontologist
 *3 Cabin crew     # aircrew get extra cosmic-ray dose at altitude, so UK airlines must assess it
 
-## Name a kind of engine or motor
-topic: Engines
-1 Petrol
-1 Diesel
-1 Jet
-1 Steam
-1 Electric
-1 Rocket
-2 Jet turbine | Gas turbine
-2 Turboprop
-2 Turbofan
-2 Ramjet
-2 Scramjet
-2 Stirling
-2 Two-stroke
-2 Four-stroke
-2 Rotary | Wankel
-2 V8
-2 Ion thruster | Ion engine
-2 Outboard motor
-2 Hybrid
-2 Hydrogen | Fuel cell
-2 Piston
-2 Combustion | Internal combustion
-3 Radial
-3 Hydraulic motor
-3 Stepper motor
-3 Linear motor
-3 Beam engine
-3 Traction engine
-3 Pulsejet
-3 Turbojet
-3 Turboshaft
-3 Hall thruster
-*3 Nuclear thermal rocket | NERVA     # heats hydrogen in a reactor; tested by the US in the 1960s
-
 ## Name a dam or a hydroelectric scheme
 topic: Energy
+theme: general
 1 Hoover Dam | Hoover
 1 Three Gorges
 1 Aswan | Aswan High Dam
@@ -7550,6 +4939,7 @@ topic: Energy
 
 ## Name a rule or habit for working safely in a lab
 topic: Lab
+theme: general
 1 Wear goggles | Goggles | Safety glasses
 1 Lab coat | Wear a lab coat
 1 Gloves | Wear gloves
@@ -7582,323 +4972,6 @@ topic: Lab
 3 Emergency shower
 3 No phones
 *3 Never add water to acid | Add acid to water     # the heat from adding water to strong acid can make it spit
-
-## Name an animal used in scientific research
-topic: Biology
-1 Mouse | Mice
-1 Rat | Rats
-1 Fruit fly | Drosophila
-1 Monkey | Primate | Macaque
-1 Rabbit
-1 Guinea pig
-2 Zebrafish
-2 Worm | Nematode | C. elegans
-2 Dog | Beagle
-2 Pig
-2 Frog | Xenopus
-2 Chicken | Chick embryo
-2 Sheep     # Dolly was cloned in 1996
-2 Cat
-2 Hamster
-2 Ferret
-2 Squid
-2 Chimpanzee
-3 Sea urchin
-3 Cockroach
-3 Bee | Honeybee
-3 Octopus
-3 Axolotl
-3 Naked mole rat
-3 Armadillo
-3 Horseshoe crab
-3 Leech
-3 Planarian | Flatworm
-3 Bat
-3 Cow
-*3 Tardigrade | Water bear     # survives radiation doses around a thousand times what would kill a person
-
-## Name something that needs a licence or permit
-topic: Regulation
-1 Driving | Car | Driving licence
-1 TV | Television | TV licence
-1 Fishing
-1 Gun | Firearm | Shotgun
-1 Alcohol | Selling alcohol | Pub
-1 Marriage
-2 Taxi
-2 Pilot | Flying
-2 Radio | Amateur radio
-2 Music | Playing music in public
-2 Building | Planning permission
-2 Drone
-2 Gambling | Betting
-2 Street trading | Market stall
-2 Scaffolding
-2 Skip | Skip on the road
-2 Software
-2 Doctor | Practising medicine
-2 Lawyer | Solicitor
-2 Pharmacy
-2 Import | Export
-2 Broadcasting
-3 Radioactive substances | Environmental permit
-3 Explosives | Fireworks
-3 Dangerous dog
-3 Motorbike
-3 HGV | Lorry
-3 Forklift
-3 Waste carrier
-3 Abstracting water | Water abstraction
-3 Hunting
-3 Demolition
-3 Dispensing controlled drugs
-*3 Nuclear site licence     # granted by the Office for Nuclear Regulation; a nuclear site can't run without one
-
-## Name something made of glass
-topic: Materials
-1 Window | Windows
-1 Bottle | Bottles
-1 Jar | Jars
-1 Mirror
-1 Glasses | Spectacles
-1 Drinking glass | Wine glass | Pint glass
-2 Lens | Lenses
-2 Phone screen | Screen
-2 Light bulb
-2 Windscreen | Windshield
-2 Test tube
-2 Beaker
-2 Vase
-2 Fibre optic cable | Optical fibre | Fibre optics
-2 Marbles
-2 Thermometer
-2 Aquarium | Fish tank
-2 Greenhouse
-2 Microscope slide
-2 Oven door
-2 Solar panel
-3 Stained glass
-3 Hourglass
-3 Christmas bauble | Baubles
-3 Watch face
-3 Glass wool | Insulation
-3 Glass ceiling
-3 Paperweight
-3 Chandelier
-3 Shower screen
-3 Cloche
-*3 Vitrified nuclear waste | Vitrified waste     # high-level waste is melted into glass blocks to lock it away
-
-## Name something made of steel
-topic: Materials
-1 Car | Cars
-1 Bridge | Bridges
-1 Cutlery | Knife | Knives | Spoon | Fork
-1 Ship | Ships
-1 Railway track | Rails
-1 Saucepan | Pans
-2 Girders | Skyscraper | Steel beams
-2 Nails
-2 Screws
-2 Cans | Tin cans
-2 Washing machine
-2 Rebar | Reinforcing bar
-2 Pipes
-2 Wind turbine tower
-2 Oil rig
-2 Scaffolding
-2 Tools | Spanner | Hammer
-2 Springs
-2 Razor blade
-2 Guitar strings
-2 Bike frame | Bicycle
-2 Sink
-3 Needles
-3 Surgical instruments | Scalpel
-3 Barbell | Weights
-3 Angel of the North
-3 Shipping container
-3 Wire
-3 Fridge
-3 Safe
-3 Sword
-3 Anchor
-*3 Reactor pressure vessel     # the thick steel vessel that holds the core of a water-cooled reactor
-
-## Name a kind of plastic
-topic: Plastics
-1 Polythene | Polyethylene | PE
-1 PVC | Vinyl
-1 Polystyrene | Styrofoam
-1 Nylon
-1 PET | Polyester
-1 Acrylic | Perspex | Plexiglass
-2 Polypropylene | PP
-2 Teflon | PTFE
-2 Bakelite
-2 Polycarbonate
-2 ABS     # Lego bricks
-2 Kevlar
-2 Silicone
-2 Polyurethane
-2 Melamine
-2 Lycra | Spandex | Elastane
-2 Epoxy
-2 Bioplastic | PLA
-2 HDPE
-2 LDPE
-3 Celluloid
-3 PEEK
-3 Mylar
-3 Neoprene
-3 Cling film
-3 Formica
-3 Nitrile
-3 Tupperware
-3 Polyimide | Kapton
-3 Delrin | Acetal
-*3 Polyvinyl toluene | PVT     # the base of many plastic scintillators, which flash when radiation passes through
-
-## Name a famous computer scientist or tech founder
-topic: People
-1 Alan Turing | Turing
-1 Bill Gates | Gates
-1 Steve Jobs | Jobs
-1 Tim Berners-Lee | Berners-Lee
-1 Ada Lovelace | Lovelace
-1 Mark Zuckerberg | Zuckerberg
-1 Elon Musk | Musk
-2 Charles Babbage | Babbage
-2 Grace Hopper | Hopper
-2 Steve Wozniak | Wozniak
-2 Larry Page
-2 Sergey Brin
-2 Jeff Bezos | Bezos
-2 Linus Torvalds | Torvalds
-2 John von Neumann | von Neumann     # also worked on the Manhattan Project
-2 Demis Hassabis | Hassabis
-2 Geoffrey Hinton | Hinton
-2 Sam Altman | Altman
-2 Tim Cook
-3 Dennis Ritchie
-3 Ken Thompson
-3 Donald Knuth
-3 Claude Shannon
-3 Jensen Huang
-3 Margaret Hamilton
-3 Tommy Flowers
-3 Alan Kay
-3 Guido van Rossum
-3 Bjarne Stroustrup
-3 Vint Cerf
-3 Satya Nadella
-3 Sophie Wilson
-*3 Nicholas Metropolis | Metropolis     # named the Monte Carlo method, first used to model neutrons at Los Alamos
-
-## Name a part of a computer
-topic: Computing
-1 CPU | Processor
-1 RAM | Memory
-1 Hard drive | Hard disk
-1 Keyboard
-1 Mouse
-1 Monitor | Screen
-1 Motherboard
-2 SSD
-2 Graphics card | GPU
-2 Power supply | PSU
-2 Fan
-2 Case
-2 USB port
-2 Network card | Wi-Fi card
-2 Sound card
-2 Heat sink
-2 Battery
-2 Touchpad | Trackpad
-2 Webcam
-2 Speakers
-2 DVD drive | CD drive | Optical drive
-3 BIOS
-3 Cache
-3 HDMI port
-3 Chip | Microchip
-3 Transistor
-3 Clock | Crystal
-3 Cables
-3 Thermal paste
-3 CMOS battery
-3 Expansion slot | PCIe slot
-*3 ECC memory     # corrects single bit-flips, some of which are caused by cosmic-ray neutrons
-
-## Name a word used with data or statistics
-topic: Data
-1 Average | Mean
-1 Median
-1 Mode
-1 Range
-1 Percentage
-1 Graph | Chart
-2 Histogram
-2 Outlier
-2 Correlation
-2 Regression
-2 Sample
-2 Population
-2 Standard deviation
-2 Variance
-2 Error bar | Error bars
-2 Uncertainty
-2 p-value
-2 Significance | Statistically significant
-2 Normal distribution | Bell curve
-2 Trend
-2 Dataset | Data set
-2 Scatter plot
-2 Bias
-3 Confidence interval
-3 Quartile | Interquartile range
-3 Null hypothesis
-3 Chi-squared | Chi squared
-3 Sigma
-3 Skew
-3 Extrapolation
-3 Interpolation
-3 Bayesian
-*3 Poisson distribution     # the counts from a radioactive source each second follow it
-
-## Name a word containing "ray"
-topic: Words
-1 X-ray
-1 Gamma ray | Gamma-ray
-1 Stingray
-1 Spray
-1 Tray
-1 Array
-2 Cosmic ray
-2 Pray
-2 Betray
-2 Crayon
-2 Stray
-2 Portray
-2 Fray
-2 Ray gun | Raygun
-2 Manta ray
-2 Sunray | Sun ray
-2 Hooray
-2 Astray
-2 Disarray
-2 Foray
-3 Moray
-3 Murray
-3 Rayon
-3 Rayleigh | Rayleigh scattering
-3 Death ray
-3 Ray tracing
-3 Stray light
-3 Spraying
-3 Grayscale | Gray
-3 Array detector
-*3 Cathode ray     # streams of electrons; studying them led J. J. Thomson to discover the electron
 
 ## Name something that decays or has a half-life
 topic: Radiation
@@ -7934,42 +5007,9 @@ topic: Radiation
 3 Bones
 *3 Free neutron | Neutron     # a neutron on its own lasts about 15 minutes on average before it decays
 
-## Name a kind of graph, chart or diagram
-topic: Charts
-1 Line graph
-1 Bar chart | Bar graph
-1 Pie chart
-1 Scatter plot | Scatter graph
-1 Histogram
-1 Venn diagram
-2 Box plot | Box and whisker
-2 Heat map | Heatmap
-2 Flow chart | Flowchart
-2 Gantt chart
-2 Pictogram
-2 Bubble chart
-2 Area chart
-2 Radar chart | Spider chart
-2 Waterfall chart
-2 Contour plot
-2 Organisation chart | Org chart
-2 Mind map
-3 Stem-and-leaf | Stem and leaf
-3 Dot plot
-3 Violin plot
-3 Polar plot
-3 Log plot | Logarithmic graph
-3 Sankey diagram
-3 Treemap
-3 Hertzsprung-Russell diagram | HR diagram
-3 Feynman diagram
-3 Phase diagram
-3 Dalitz plot
-3 Fishbone diagram | Ishikawa diagram
-*3 Segrè chart | Segre chart | Chart of the nuclides | Chart of nuclides     # every known nucleus laid out by protons and neutrons
-
 ## Name a UK science museum or scientific institution
 topic: Institutions
+theme: general
 1 Science Museum
 1 Natural History Museum
 1 Royal Society
@@ -8037,40 +5077,9 @@ topic: Words
 3 Demolition
 *3 Dead layer     # the thin skin of a silicon detector that absorbs energy without recording it
 
-## Name a word beginning with "tele"
-topic: Words
-1 Telephone
-1 Television
-1 Telescope
-1 Telegraph
-1 Telepathy
-1 Teleport
-2 Telecom | Telecommunications
-2 Teletext
-2 Telegram
-2 Telecommute | Teleworking | Telework
-2 Telephoto
-2 Telemarketing
-2 Teleconference
-2 Telethon
-2 Teletubbies
-2 Teleprompter
-2 Telekinesis
-2 Telex
-2 Telemetry
-3 Telecast
-3 Telepresence
-3 Telephonist
-3 Teleology
-3 Telemedicine | Telehealth
-3 Telegenic
-3 Teleshopping
-3 Telecentre
-3 Telesales
-*3 Teleoperation | Teleoperated     # controlling machines from a distance, as in remote handling of radioactive material
-
 ## Name a word beginning with "electr"
 topic: Words
+theme: general
 1 Electricity
 1 Electron
 1 Electric
@@ -8103,6 +5112,7 @@ topic: Words
 
 ## Name a rocket or launch vehicle
 topic: Space
+theme: general
 1 Saturn V | Saturn 5
 1 Falcon 9
 1 Space Shuttle | Shuttle
@@ -8137,116 +5147,9 @@ topic: Space
 3 N1
 *3 Black Arrow     # Britain's only home-grown rocket to reach orbit, in 1971
 
-## Name something you'd find on a building site
-topic: Construction
-1 Crane
-1 Digger | Excavator | JCB
-1 Hard hat | Helmet
-1 Scaffolding
-1 Cement mixer
-1 Bricks
-1 Hi-vis | High-visibility jacket
-2 Concrete
-2 Bulldozer
-2 Dumper truck | Dumper
-2 Wheelbarrow
-2 Portaloo | Portable toilet
-2 Skip
-2 Ladder
-2 Steel beams | Girders
-2 Rebar
-2 Sand
-2 Gravel
-2 Timber
-2 Drill
-2 Safety boots | Steel toecaps
-2 Site office | Site cabin
-2 Fence | Hoarding | Heras fencing
-3 Forklift | Telehandler
-3 Tower crane
-3 Piling rig
-3 Cherry picker
-3 Theodolite
-3 Spirit level
-3 Toolbox talk
-3 Permit to work
-3 Wheel wash
-3 Dust mask
-*3 Banksman | Banksperson     # the person who guides vehicles and cranes safely
-
-## Name a famous tunnel or underground place
-topic: Places
-1 Channel Tunnel | Chunnel | Eurotunnel
-1 Mersey Tunnel | Queensway | Kingsway
-1 London Underground | The Tube
-1 Catacombs of Paris | Paris Catacombs
-2 Blackwall Tunnel
-2 Dartford Tunnel | Dartford Crossing
-2 Seikan Tunnel
-2 Gotthard Base Tunnel | Gotthard
-2 Thames Tunnel
-2 Severn Tunnel
-2 Elizabeth line | Crossrail
-2 Holland Tunnel
-2 Lincoln Tunnel
-2 Cu Chi tunnels
-2 Churchill War Rooms | Cabinet War Rooms
-2 Williamson Tunnels
-2 LHC tunnel | CERN tunnel     # 27 km around, under the French-Swiss border
-2 Box Tunnel
-2 Laerdal Tunnel
-3 Standedge Tunnel
-3 Woodhead Tunnel
-3 Burlington Bunker
-3 Big Dig
-3 Gran Sasso
-3 SNOLAB
-3 Kamioka | Super-Kamiokande
-3 Onkalo     # Finland's deep repository for spent fuel
-3 Wieliczka Salt Mine
-3 Dover Castle tunnels
-3 Mont Blanc Tunnel
-3 Tyne Tunnel
-*3 Boulby     # a mine 1.1 km down in North Yorkshire, home to the UK's deep underground laboratory
-
-## Name something you might see in the sky
-topic: Sky
-1 The Sun | Sun
-1 The Moon | Moon
-1 Stars
-1 Clouds
-1 Planes | Aeroplane | Plane
-1 Birds
-1 Rainbow
-2 Aurora | Northern lights
-2 Satellites
-2 International Space Station | ISS
-2 Comet
-2 Shooting star | Meteor
-2 Lightning
-2 Kite
-2 Drone
-2 Helicopter
-2 Hot air balloon | Balloon
-2 Milky Way
-2 Planets
-2 Venus
-2 Contrail | Vapour trail
-2 Fireworks
-2 Eclipse
-3 Sundog
-3 Noctilucent clouds
-3 Starlink
-3 Blimp | Airship
-3 Halo
-3 Mars
-3 Jupiter
-3 Red sprite | Sprites
-3 Zodiacal light
-*3 Muons | Muon     # made when cosmic rays hit the upper air; one passes through your hand about every second
-
 ## Name a job on a ship or submarine
 topic: At sea
+theme: general
 1 Captain
 1 Sailor
 1 Engineer
@@ -8280,110 +5183,9 @@ topic: At sea
 3 Supply officer
 *3 Reactor panel operator | Nuclear watchkeeper     # on a nuclear submarine, watches over the reactor from the manoeuvring room
 
-## Name something that relies on satellites
-topic: Satellites
-1 Sat nav | GPS
-1 Weather forecasts | Weather
-1 Satellite TV | TV
-1 Google Maps | Maps
-1 Phone | Smartphone
-2 Aircraft navigation | Planes
-2 Ships | Shipping
-2 Uber | Taxis
-2 Fitness tracker | Smartwatch
-2 Drones
-2 Farming | Tractors
-2 Banking | Cash machines     # they use satellite time signals
-2 Mobile networks
-2 Rescue beacons | Search and rescue
-2 Pet trackers
-2 Car trackers
-2 Pokémon Go | Pokemon Go
-2 Geocaching
-2 Surveying
-2 Broadband | Satellite internet | Starlink
-2 Strava
-2 Delivery tracking
-3 Earthquake monitoring
-3 Military | Missiles
-3 Climate monitoring
-3 Trains
-3 Stock exchange timing
-3 Wildlife tracking
-3 Air quality monitoring
-3 Ocean monitoring
-*3 Nuclear test detection | Nuclear detonation detection     # GPS satellites also carry sensors to spot nuclear explosions
-
-## Name a common allergy or allergen
-topic: Health
-1 Pollen | Hay fever
-1 Peanuts | Nuts
-1 Dust mites | Dust
-1 Cats
-1 Dogs
-1 Bee stings | Wasp stings | Stings
-1 Shellfish
-2 Eggs
-2 Milk | Dairy
-2 Gluten | Wheat
-2 Soy | Soya
-2 Penicillin
-2 Latex
-2 Mould | Mold
-2 Fish
-2 Sesame
-2 Grass
-2 Strawberries
-2 Kiwi
-3 Celery
-3 Mustard
-3 Lupin
-3 Sulphites | Sulfites
-3 Nickel
-3 Perfume
-3 Horses
-3 Feathers
-3 Insect bites
-3 Plasters | Adhesive
-3 Aspirin
-*3 Iodinated contrast | Contrast dye     # the dye used in CT scans occasionally causes allergic reactions
-
-## Name a clock or way of keeping time
-topic: Time
-1 Big Ben
-1 Atomic clock
-1 Sundial
-1 Hourglass
-1 Stopwatch
-1 Grandfather clock
-2 Cuckoo clock
-2 Water clock
-2 Pendulum clock | Pendulum
-2 Quartz watch | Quartz
-2 Smartwatch
-2 Alarm clock
-2 Doomsday Clock     # set each year by the Bulletin of the Atomic Scientists
-2 Marine chronometer | Harrison | H4
-2 Astronomical clock | Prague astronomical clock
-2 Candle clock
-2 Digital clock
-2 Egg timer
-2 Metronome
-2 Caesium clock
-2 Speaking clock
-3 Shepherd Gate Clock
-3 Liver Building clock
-3 Time ball
-3 Optical clock
-3 Pulsar
-3 Radiocarbon dating | Carbon dating
-3 Long Now clock | Clock of the Long Now
-3 Fob watch | Pocket watch
-3 Tree rings
-*3 Thorium nuclear clock | Thorium clock     # an experimental clock that ticks with a transition in the nucleus of thorium-229
-
 ## Name a metric prefix, or a word for a big number
 topic: Units
+theme: general
 1 Kilo
 1 Mega
 1 Giga
@@ -8415,77 +5217,9 @@ topic: Units
 3 Quecto
 *3 Quetta     # added in 2022 with ronna, ronto and quecto, the newest prefixes
 
-## Name a type of insurance
-topic: Money
-1 Car insurance | Car
-1 Home insurance | Home
-1 Life insurance | Life
-1 Travel insurance | Travel
-1 Health insurance | Health
-1 Pet insurance | Pet
-2 Contents insurance | Contents
-2 Buildings insurance | Buildings
-2 Income protection
-2 Critical illness
-2 Business insurance
-2 Public liability
-2 Employers' liability
-2 Professional indemnity
-2 Landlord insurance
-2 Gadget insurance | Phone insurance
-2 Dental insurance
-2 Funeral plan | Funeral
-2 Mortgage protection
-2 Motorbike insurance
-3 Van insurance
-3 Boat insurance
-3 Wedding insurance
-3 Event insurance
-3 Cyber insurance
-3 Key person insurance
-3 Marine insurance
-3 Aviation insurance
-3 Crop insurance
-3 Legal expenses
-*3 Nuclear insurance pool | Nuclear Risk Insurers     # nuclear sites are insured by pools of insurers sharing the risk, in the UK through Nuclear Risk Insurers
-
-## Name a part of an aeroplane
-topic: Aircraft
-1 Wings | Wing
-1 Engine | Engines
-1 Cockpit
-1 Tail
-1 Fuselage
-1 Landing gear | Undercarriage
-1 Wheels
-2 Rudder
-2 Aileron | Ailerons
-2 Flaps
-2 Elevator
-2 Propeller
-2 Black box | Flight recorder
-2 Cabin
-2 Galley
-2 Overhead locker | Overhead bin
-2 Windows
-2 Nose cone | Nose
-2 Slats
-2 Spoilers
-2 Winglets
-2 Cargo hold | Hold
-2 Emergency exit
-2 Oxygen masks
-3 APU | Auxiliary power unit
-3 Pitot tube
-3 Transponder
-3 Fuel tanks
-3 Tail fin | Vertical stabiliser
-3 Horizontal stabiliser | Tailplane
-3 Radome
-*3 Depleted uranium counterweights     # some older airliners, such as early 747s, used depleted uranium to balance the control surfaces
-
 ## Name a part of a ship or submarine
 topic: At sea
+theme: general
 1 Hull
 1 Deck
 1 Bow
@@ -8520,41 +5254,9 @@ topic: At sea
 3 Sonar dome
 *3 Reactor compartment     # a nuclear submarine's reactor sits in its own shielded section amidships
 
-## Name an emergency or rescue service
-topic: Emergency
-1 Police
-1 Fire brigade | Fire service | Fire and rescue
-1 Ambulance
-1 Coastguard
-1 RNLI | Lifeboats
-1 Mountain rescue
-2 Air ambulance
-2 Cave rescue
-2 Lowland rescue
-2 St John Ambulance
-2 Red Cross
-2 NHS 111 | 111
-2 Bomb disposal
-2 Search and rescue helicopter
-2 Samaritans
-2 HART | Hazardous Area Response Team
-2 British Transport Police
-2 Lifeguards
-2 Army | Military
-2 Gas emergency | National Gas
-3 Highways | National Highways
-3 RAF Mountain Rescue
-3 Salvation Army
-3 Flood rescue
-3 Urban search and rescue | USAR
-3 Blood bikes
-3 Environment Agency
-3 Poisons service
-3 AA | RAC
-*3 Civil Nuclear Constabulary | CNC     # the armed police force that guards the UK's civil nuclear sites
-
 ## Name a science word ending in "-ation"
 topic: Words
+theme: general
 1 Radiation
 1 Evaporation
 1 Condensation
@@ -8591,6 +5293,7 @@ topic: Words
 
 ## Name an everyday or working use of a laser
 topic: Light
+theme: general
 1 Barcode scanner | Supermarket scanner
 1 Laser pointer
 1 CD player | DVD player | Blu-ray
@@ -8626,6 +5329,7 @@ topic: Light
 
 ## Name a place or job where robots are used
 topic: Robots
+theme: general
 1 Factories | Factory
 1 Car manufacturing | Car factory
 1 Surgery | Operating theatre
@@ -8662,6 +5366,7 @@ topic: Robots
 
 ## Name a word beginning with "photo"
 topic: Words
+theme: general
 1 Photograph | Photo
 1 Photon
 1 Photosynthesis
@@ -8694,150 +5399,9 @@ topic: Words
 3 Photomultiplier
 *3 Photodisintegration     # a high-energy gamma ray knocks a proton or neutron out of a nucleus
 
-## Name a word beginning with "hydro"
-topic: Words
-1 Hydrogen
-1 Hydroelectric | Hydroelectricity
-1 Hydrotherapy
-1 Hydrofoil
-1 Hydrocarbon | Hydrocarbons
-1 Hydrochloric acid | Hydrochloric
-2 Hydroponics
-2 Hydropower
-2 Hydrophobic
-2 Hydrophilic
-2 Hydroplane | Hydroplaning
-2 Hydrology
-2 Hydrosphere
-2 Hydrometer
-2 Hydrofluoric acid | Hydrofluoric
-2 Hydrolysis
-2 Hydrogen bomb | H-bomb
-2 Hydrogen peroxide
-2 Hydroxide
-2 Hydrocortisone
-2 Hydrothermal
-3 Hydrophone
-3 Hydrogenation | Hydrogenated
-3 Hydrostatic
-3 Hydrodynamics
-3 Hydrocephalus
-3 Hydroxyl
-3 Hydrography
-3 Hydrogel
-3 Hydroxyapatite
-*3 Hydrostatic test | Hydrotest     # pressure vessels and pipework are proved by filling them with water at high pressure
-
-## Name something you'd find on a hospital ward
-topic: Hospital
-1 Bed | Hospital bed
-1 Drip | IV | IV stand
-1 Nurse | Nurses
-1 Doctor
-1 Wheelchair
-1 Curtains
-1 Monitor | Heart monitor
-2 Call button | Nurse call button
-2 Oxygen
-2 Thermometer
-2 Blood pressure cuff | Blood pressure monitor
-2 Stethoscope
-2 Commode
-2 Bedpan
-2 Trolley
-2 Hoist
-2 Defibrillator | Defib
-2 Crash trolley | Crash cart
-2 Chart | Notes | Patient notes
-2 Wristband | Patient wristband
-2 Hospital gown | Gown
-2 Nurses' station | Nurses station
-2 Hand gel | Hand sanitiser
-2 Sharps bin
-2 Water jug
-2 Visitors
-3 Pulse oximeter | Oximeter
-3 Catheter
-3 Ventilator
-3 Bedside locker | Locker
-3 Walking frame | Zimmer frame
-3 Menu
-3 Side room
-3 Pressure mattress
-*3 Lead-lined room | Shielded side room     # patients having radioiodine treatment stay in a shielded room until their activity falls
-
-## Name a word beginning with "bio"
-topic: Words
-1 Biology
-1 Biography
-1 Biodegradable
-1 Biohazard
-1 Biofuel
-1 Biodiversity
-2 Biometric | Biometrics
-2 Biopsy
-2 Biosphere
-2 Biome
-2 Biotechnology | Biotech
-2 Biomass
-2 Bioluminescence | Bioluminescent
-2 Biochemistry
-2 Bionic
-2 Biopic
-2 Biological
-2 Bioplastic
-2 Biodiesel
-2 Biogas
-3 Biofilm
-3 Biomarker
-3 Bioethics
-3 Biosecurity
-3 Biorhythm
-3 Biofeedback
-3 Biomedical
-3 Biophysics
-3 Bioinformatics
-3 Biodome
-3 Bioassay     # measuring radioactivity in urine or faeces to check what a worker has taken in
-*3 Biological shield | Bioshield     # the thick concrete around a reactor that protects people from its radiation
-
-## Name a unit you might see on food packaging or in a recipe
-topic: Food
-1 Grams | Gram | g
-1 Kilograms | Kilogram | kg
-1 Calories | Kcal | Kilocalories
-1 Millilitres | Millilitre | ml
-1 Litres | Litre
-1 Teaspoon | Teaspoons | tsp
-1 Tablespoon | Tablespoons | tbsp
-2 Kilojoules | kJ
-2 Ounces | Ounce | oz
-2 Pounds | Pound | lb
-2 Cups | Cup
-2 Pints | Pint
-2 Fluid ounces | fl oz
-2 Degrees Celsius | Celsius | Centigrade
-2 Fahrenheit
-2 Gas mark
-2 Percent | Percentage
-2 Servings | Portions
-2 Pinch
-2 Milligrams | mg
-3 Micrograms
-3 Dash
-3 Handful
-3 Sprig
-3 Clove
-3 Knob
-3 Drop | Drops
-3 Quart
-3 Gallon
-3 Stick     # of butter, in American recipes
-3 Reference intake | RI
-*3 Becquerels per kilogram | Bq/kg     # the unit of food radioactivity limits, as used for food from around Fukushima
-
 ## Name something you'd find in a control room
 topic: Control room
+theme: general
 1 Screens | Monitors
 1 Computers
 1 Desks | Desk
@@ -8871,37 +5435,1135 @@ topic: Control room
 3 Handover sheet
 *3 Reactor trip button | Trip button | Scram button     # shuts the reactor down at once by dropping in the control rods
 
-## Name a word beginning with "mega"
-topic: Words
-1 Megabyte
-1 Megaphone
-1 Megawatt
-1 Megastar
-1 Megahertz
-1 Megapixel
-2 Megalodon
-2 Megalomaniac | Megalomania
-2 Megalith
-2 Megastore
-2 Megacity
-2 Megaton | Megatonne     # the energy of a million tonnes of TNT, used for the largest nuclear weapons
-2 Megafauna
-2 Megabus
-2 Megastructure
-2 Megavolt
-2 Megajoule
-2 Mega Drive
-2 Megadeth
-3 Megachurch
-3 Megadose
-3 Megatrend
-3 Megayacht
-3 Megaplex
-3 Megalopolis
-3 Megacorp | Megacorporation
-3 Megafire
-3 Megaflood
-3 Megaproject
-3 Megatherium
-*3 Megaelectronvolt | MeV     # the usual unit of energy in nuclear physics
+## Name a type of radiation
+topic: Radiation
+1 Alpha | Alpha particles | Alpha radiation
+1 Beta | Beta particles | Beta radiation | Beta minus | Electrons
+1 Gamma | Gamma rays | Gamma radiation
+1 X-rays | X-ray | X radiation
+2 Neutron | Neutrons | Neutron radiation
+2 Ultraviolet | UV
+2 Infrared | IR
+2 Microwaves | Microwave
+2 Radio waves | Radio
+2 Visible light | Light
+2 Cosmic rays | Cosmic radiation | Cosmic
+2 Ionising radiation | Ionising | Ionizing
+2 Non-ionising radiation | Non-ionising | Non-ionizing
+2 Positrons | Positron | Beta plus
+3 Protons | Proton radiation | Proton
+3 Heavy ions | Heavy ion
+3 Muons | Muon
+3 Cherenkov radiation | Cherenkov | Cerenkov
+3 Bremsstrahlung | Braking radiation
+3 Synchrotron radiation | Synchrotron
+3 Hawking radiation
+3 Annihilation radiation | Annihilation photons
+3 Auger electrons | Auger
+3 Conversion electrons | Internal conversion electrons
+3 Neutrinos | Neutrino
+3 Terahertz | Terahertz radiation
+3 Characteristic X-rays | Fluorescence X-rays
+3 Thermal radiation | Black-body radiation | Blackbody radiation
+3 Background radiation | Background
+3 Delta rays | Delta electrons
+*3 Transition radiation     # given off when a fast charged particle crosses between two materials
 
+## Name something that gives people a radiation dose in everyday life
+topic: Protection
+1 Radon | Radon gas
+1 Flying | Flights | Plane journey | Air travel
+1 X-ray | X-rays | Medical X-rays
+1 CT scan | CT | CAT scan
+1 Bananas | Banana
+2 Brazil nuts | Brazil nut
+2 Granite
+2 Cosmic rays | Cosmic radiation
+2 Food | Diet | Eating
+2 Your own body | Potassium-40 in the body | The body | Potassium-40
+2 Dental X-ray | Dentist
+2 Smoking | Cigarettes | Tobacco
+2 Rocks | Soil | The ground
+2 Building materials | Bricks | Concrete
+2 Mammogram
+2 PET scan | PET
+2 Nuclear medicine
+2 Living in Cornwall | Cornwall | Aberdeen
+3 Fallout | Nuclear fallout | Weapons test fallout
+3 Smoke detector | Smoke alarm
+3 Luminous watch | Radium watch | Tritium watch
+3 Uranium glass | Vaseline glass
+3 Gas lantern mantles | Thorium mantles | Camping lantern mantle
+3 Fertiliser | Fertilizer
+3 Drinking water | Water
+3 High altitude | Mountains | Living at altitude
+3 Coal power stations | Coal ash | Burning coal
+3 Fiestaware | Old orange pottery glaze
+3 Kitty litter | Cat litter
+3 Fluoroscopy
+*3 Sleeping next to someone     # each of us carries about 4,000 becquerels of potassium-40
+
+## Name a nuclear power station that has closed for good (anywhere in the world)
+topic: Power stations
+1 Chernobyl
+1 Fukushima Daiichi | Fukushima
+2 Three Mile Island | TMI
+1 Calder Hall
+2 Chapelcross
+2 Berkeley
+2 Bradwell
+2 Dungeness A
+2 Hinkley Point A | Hinkley Point B
+2 Hunterston A | Hunterston B | Hunterston
+2 Oldbury
+2 Sizewell A
+2 Trawsfynydd
+2 Wylfa
+2 Dounreay
+2 Winfrith
+2 Isar | Isar 2
+2 Neckarwestheim
+2 Emsland
+2 Brokdorf
+2 Grohnde
+2 Gundremmingen
+2 Fessenheim
+2 Ignalina
+2 Indian Point
+2 San Onofre
+2 Vermont Yankee
+2 Pilgrim
+2 Kozloduy     # units 1 to 4 are shut; 5 and 6 still run
+2 Barsebäck | Barseback
+2 Mühleberg | Muhleberg
+2 Doel     # some units
+2 Tihange     # some units
+2 Garigliano
+2 Trino
+2 Caorso
+2 Latina
+2 Zwentendorf     # finished but never switched on
+2 Kori 1 | Kori
+2 Monju
+2 Superphénix | Superphenix | Creys-Malville
+3 Phénix | Phenix
+3 Obninsk     # the first nuclear power station to supply a grid, 1954
+3 Shippingport
+3 Fort St. Vrain | Fort Saint Vrain
+3 Rancho Seco
+3 Shoreham     # finished, tested at low power, then never run
+3 Trojan
+3 Yankee Rowe
+3 Maine Yankee
+3 Zion
+3 Kewaunee
+3 Fort Calhoun
+3 Crystal River
+3 Dodewaard
+3 Greifswald | Lubmin
+3 Rheinsberg
+3 Kalkar     # a fast reactor finished but never run; now a theme park
+3 Bohunice A1 | Bohunice
+3 Aktau | BN-350
+3 Santa Maria de Garona | Garona
+3 Vandellós | Vandellos
+3 José Cabrera | Jose Cabrera | Zorita
+3 Gentilly
+3 Pickering     # some units
+*3 Lucens     # an underground Swiss reactor in a cavern; partly melted in 1969
+
+## Name a step or part of the nuclear fuel cycle
+topic: Fuel
+1 Mining | Uranium mining
+1 Enrichment | Enriching
+1 Reprocessing
+1 Waste disposal | Disposal | Geological disposal
+2 Milling | Uranium milling
+2 Yellowcake | U3O8
+2 Conversion
+2 Uranium hexafluoride | UF6 | Hex
+2 Centrifuge | Centrifuges | Gas centrifuge
+2 Fuel fabrication | Fabrication
+2 Fuel pellets | Pellets
+2 Fuel rods | Fuel pins | Rods
+2 Fuel assembly | Fuel assemblies | Fuel element
+2 Burning in a reactor | Irradiation | Reactor
+2 Spent fuel | Used fuel
+2 Cooling pond | Spent fuel pool | Fuel pond
+2 Dry cask storage | Dry storage | Casks
+2 Interim storage | Storage
+2 MOX | Mixed oxide fuel
+2 Vitrification
+2 Transport | Shipping | Transport flasks
+2 Tailings | Mill tailings
+3 Gaseous diffusion | Diffusion
+3 Depleted uranium | Tails | DU
+3 Deconversion
+3 PUREX
+3 Uranium dioxide | UO2
+3 Plutonium separation | Plutonium
+3 Cladding | Zircaloy
+3 In-situ leaching | ISL | In-situ recovery
+3 Heap leaching
+3 Laser enrichment | SILEX
+3 HALEU
+3 Recycling
+3 Once-through | Open fuel cycle
+3 Closed fuel cycle
+3 Breeding
+3 Transmutation
+3 Sintering
+*3 Electromagnetic separation | Calutron     # how the uranium for the Hiroshima bomb was enriched
+
+## Name a word that often comes after "nuclear"
+topic: Words
+1 Nuclear war | War
+1 Nuclear weapon | Weapons | Weapon
+1 Nuclear bomb | Bomb
+1 Nuclear waste | Waste
+1 Nuclear energy | Energy
+2 Nuclear fission | Fission
+2 Nuclear fusion | Fusion
+2 Nuclear family | Family
+2 Nuclear option | Option
+2 Nuclear winter | Winter
+2 Nuclear physics | Physics
+2 Nuclear medicine | Medicine
+2 Nuclear submarine | Submarine
+2 Nuclear fuel | Fuel
+2 Nuclear fallout | Fallout
+2 Nuclear test | Test | Testing
+2 Nuclear deterrent | Deterrent | Deterrence
+2 Nuclear accident | Accident | Disaster
+2 Nuclear engineer | Engineer | Engineering
+2 Nuclear safety | Safety
+2 Nuclear reaction | Reaction
+2 Nuclear disarmament | Disarmament
+2 Nuclear missile | Missile
+2 Nuclear meltdown | Meltdown
+3 Nuclear football | Football
+3 Nuclear envelope | Envelope
+3 Nuclear membrane | Membrane
+3 Nuclear magnetic resonance | Magnetic resonance | NMR
+3 Nuclear force | Force | Strong force
+3 Nuclear umbrella | Umbrella
+3 Nuclear club | Club
+3 Nuclear holocaust | Holocaust
+3 Nuclear spin | Spin
+3 Nuclear decommissioning | Decommissioning
+3 Nuclear isomer | Isomer
+3 Nuclear clock | Clock
+3 Nuclear regulator | Regulator | Regulation
+3 Nuclear physicist | Physicist
+3 Nuclear arms race | Arms race | Arms
+3 Nuclear shelter | Bunker | Fallout shelter
+3 Nuclear pore | Pore
+*3 Nuclear pasta | Pasta     # what matter may look like deep in a neutron star
+
+## Name a spacecraft or space mission powered by nuclear energy
+topic: Space
+1 Voyager 1 | Voyager | Voyager 2
+1 Curiosity
+1 Perseverance
+2 Cassini | Cassini-Huygens
+2 New Horizons
+2 Galileo
+2 Ulysses
+2 Pioneer 10 | Pioneer 11 | Pioneer
+2 Viking 1 | Viking 2 | Viking
+2 Apollo 12 | Apollo | ALSEP | Apollo 14 | Apollo 15 | Apollo 16 | Apollo 17
+2 Dragonfly     # due to launch to Titan in 2028
+3 Apollo 13     # its generator's plutonium fell into the Pacific, still sealed
+3 SNAP-10A | SNAP 10A     # the only US reactor flown in space, 1965
+3 Kosmos 954 | Cosmos 954     # a Soviet reactor satellite that crashed in Canada in 1978
+3 Transit | Transit 4A
+3 Nimbus III | Nimbus 3 | Nimbus
+3 Lunokhod | Lunokhod 1 | Lunokhod 2     # kept warm by polonium-210
+3 Chang'e 3 | Chang'e 4 | Chang'e | Yutu
+3 Sojourner | Mars Pathfinder
+3 Spirit | Opportunity | Mars Exploration Rovers
+3 LES-8 | LES-9
+3 TOPAZ | Kosmos 1818 | Kosmos 1867
+3 RORSAT | US-A
+3 Kilopower | KRUSTY
+3 Fission Surface Power
+3 Mars 96     # a Russian Mars probe with plutonium heaters; it fell back to Earth
+3 Nerva | NERVA | Project Rover     # nuclear rocket engines tested in the 1960s
+*3 Project Orion | Orion     # a spaceship meant to be pushed along by exploding nuclear bombs
+
+## Name a nuclear scientist who worked in Britain
+topic: People
+1 Ernest Rutherford | Rutherford
+1 James Chadwick | Chadwick
+2 John Cockcroft | Cockcroft
+2 Ernest Walton | Walton
+2 Frederick Soddy | Soddy
+2 Francis Aston | Aston
+2 Henry Moseley | Moseley
+2 Hans Geiger | Geiger
+2 Ernest Marsden | Marsden
+2 Niels Bohr | Bohr     # worked with Rutherford in Manchester, 1912
+2 Otto Frisch | Frisch
+2 Rudolf Peierls | Peierls
+2 Joseph Rotblat | Rotblat
+2 J. J. Thomson | JJ Thomson | Thomson
+2 Paul Dirac | Dirac
+2 William Penney | Penney
+2 Klaus Fuchs | Fuchs
+2 Cecil Powell | Powell
+2 Patrick Blackett | Blackett
+2 Peter Higgs | Higgs
+2 Jim Al-Khalili | Al-Khalili
+2 Brian Cox
+2 Mark Oliphant | Oliphant
+3 Christopher Hinton | Hinton
+3 Joan Freeman
+3 Harrie Massey | Massey
+3 Norman Feather | Feather
+3 Philip Dee | Dee
+3 Denys Wilkinson | Wilkinson
+3 Brian Flowers | Flowers
+3 Harriet Brooks | Brooks
+3 Samuel Devons | Devons
+3 Egon Bretscher | Bretscher
+3 Lew Kowarski | Kowarski
+3 Hans von Halban | Halban
+3 Charles Galton Darwin | Darwin
+3 Nevill Mott | Mott
+3 William Crookes | Crookes
+3 Jocelyn Bell Burnell | Bell Burnell
+3 Edward Appleton | Appleton
+3 John Adams     # ran CERN's PS and SPS builds, and Culham
+3 Basil Schonland | Schonland
+*3 Maurice Goldhaber | Goldhaber     # with Chadwick in Cambridge, he split the deuteron with gamma rays and measured the neutron's mass (1934)
+3 Herbert Skinner | Skinner
+
+## Name a coolant, moderator or fuel used in a nuclear reactor
+topic: Reactors
+1 Water | Light water | Ordinary water
+1 Uranium | Enriched uranium
+1 Graphite
+2 Heavy water | D2O
+2 Carbon dioxide | CO2
+2 Helium
+2 Sodium | Liquid sodium
+2 Plutonium
+2 MOX | Mixed oxide
+2 Uranium dioxide | UO2
+2 Molten salt | Salt | Fluoride salt
+2 Thorium
+2 Lead | Liquid lead
+2 Natural uranium
+2 Steam | Boiling water
+3 Lead-bismuth | Lead bismuth eutectic | LBE
+3 NaK | Sodium-potassium
+3 FLiBe
+3 Beryllium | Beryllium oxide
+3 Zirconium hydride | Uranium zirconium hydride | TRIGA fuel
+3 TRISO | Pebbles | Pebble fuel
+3 Uranium metal | Metallic uranium
+3 Uranium nitride
+3 Uranium carbide
+3 HALEU
+3 Highly enriched uranium | HEU
+3 Low enriched uranium | LEU
+3 Supercritical water
+3 Organic coolant | Terphenyl
+3 Air
+3 Nitrogen
+3 Uranium-233 | U-233
+*3 Mercury     # Clementine, the first fast reactor (Los Alamos, 1946), was cooled by mercury
+
+## Name an event in the history of nuclear science or power
+topic: History
+1 Chernobyl | Chernobyl disaster
+1 Fukushima | Fukushima disaster
+1 Hiroshima | Nagasaki | Atomic bombings
+1 Manhattan Project
+2 Discovery of X-rays | X-rays
+2 Discovery of radioactivity | Radioactivity
+2 Discovery of radium | Radium | Polonium
+2 Discovery of the nucleus | Gold foil experiment | Geiger-Marsden experiment
+2 Splitting the atom | Cockcroft-Walton
+2 Discovery of the neutron | Neutron
+2 Discovery of fission | Fission
+2 Chicago Pile-1 | Chicago Pile | First reactor
+2 Trinity | Trinity test
+2 Three Mile Island | TMI
+2 Windscale fire | Windscale
+2 Calder Hall | Calder Hall opens
+2 Atoms for Peace
+2 Cuban Missile Crisis
+2 NPT | Non-Proliferation Treaty
+2 Test Ban Treaty | Partial Test Ban Treaty
+2 Tsar Bomba
+2 Castle Bravo
+2 Obninsk
+2 ITER | ITER begins
+2 NIF ignition | Fusion ignition | National Ignition Facility
+2 JET record | JET
+3 Kyshtym | Mayak
+3 Goiânia | Goiania
+3 SL-1
+3 Lucky Dragon | Daigo Fukuryu Maru
+3 Shippingport
+3 Discovery of the positron | Positron
+3 Discovery of artificial radioactivity | Artificial radioactivity
+3 Hinkley Point C | Hinkley Point C go-ahead
+3 Oklo | Natural reactor
+3 Tokaimura | Tokai
+3 Palomares
+3 Thule
+*3 Radium Girls     # factory workers poisoned by radium paint in the 1920s, who took their bosses to court
+
+## Name something you'd find on a nuclear power station site
+topic: On site
+1 Reactor | Reactor building
+1 Turbine | Turbine hall
+1 Cooling tower | Cooling towers
+1 Control room
+1 Security fence | Fence | Security
+2 Dosimeter | Dosimeters | Personal dosimeter
+2 Hard hats | Hard hat
+2 Radiation signs | Trefoil | Warning signs
+2 Contamination monitor | Portal monitor | Hand and foot monitor
+2 Change room | Changing rooms
+2 Switchyard | Substation
+2 Pylons | Power lines
+2 Transformers | Transformer
+2 Diesel generators | Backup generators | Generators
+2 Spent fuel pond | Fuel pond | Cooling pond
+2 Waste store | Waste stores
+2 Stack | Chimney
+2 Water intake | Cooling water intake | Outfall
+2 Visitor centre
+2 Canteen
+2 Car park
+2 Training centre | Simulator
+2 Workshop | Workshops
+2 Laboratory | Lab
+2 Fire station | Fire engine
+2 Armed police | CNC | Civil Nuclear Constabulary
+2 Assembly point | Muster point
+2 Sirens | Emergency siren
+3 Health physics office | Health physics
+3 Dry fuel store | Cask store
+3 Sea wall | Flood defences
+3 Iodine tablets | Potassium iodide
+3 Turnstiles | Barriers
+3 Steam generators | Boilers
+3 Pressuriser | Pressurizer
+3 Emergency control centre
+3 Pipes | Pipework
+*3 Fish     # in the warm water near the outfall
+
+## Name a word or job used in nuclear decommissioning
+topic: Decommissioning
+1 Demolition | Knocking down
+1 Dismantling
+1 Decontamination
+1 Waste | Radioactive waste
+2 Defuelling | Defueling
+2 Care and maintenance
+2 Robots | Remote handling
+2 Cutting | Size reduction
+2 Characterisation | Surveys
+2 Cooling tower demolition | Blowdown
+2 Asbestos removal | Asbestos
+2 Packaging | Waste packaging
+2 Waste retrieval | Retrieval
+2 Grouting | Grout | Encapsulation
+2 Site clearance
+2 End state
+2 NDA | Nuclear Decommissioning Authority
+2 Magnox Ltd
+2 Sellafield
+2 Legacy ponds | Legacy silos | Silos
+2 ILW | LLW | Intermediate level waste | Low level waste
+2 Health physics | Radiation protection
+2 Project manager | Project management
+3 Free release | Clearance
+3 Safestore
+3 Entombment
+3 Interim end state
+3 Scabbling
+3 Dose rate | Dose
+3 Hot cells
+3 Glovebox | Gloveboxes
+3 Drones
+3 Water jet cutting | Laser cutting
+3 Concrete crushing
+3 Hazard reduction
+*3 Delicensing     # when the regulator lets a site, or part of it, leave nuclear regulation
+
+## Name a kind of radioactive waste, or a way to package or store it
+topic: Waste
+1 High level waste | HLW
+1 Intermediate level waste | ILW
+1 Low level waste | LLW
+1 Spent fuel | Used fuel
+2 Very low level waste | VLLW
+2 Vitrified waste | Glass | Glass logs
+2 Drums | 500 litre drum | 200 litre drum
+2 Casks | Dry casks | Flasks
+2 Geological disposal facility | GDF | Deep geological repository
+2 Cooling ponds | Ponds
+2 Grout | Grouted drums | Cement
+2 Concrete boxes | Steel boxes | 3 cubic metre box
+2 Shipping containers | ISO containers
+2 Plutonium
+2 Sludge
+2 Resins | Ion exchange resins
+2 Graphite | Reactor graphite
+2 Tailings | Mill tailings
+2 Contaminated clothing | PPE | Gloves
+2 Depleted uranium | DU
+2 Sealed sources | Disused sources
+2 Medical waste | Hospital waste
+2 Silos | Legacy silos
+3 Magnox swarf | Swarf | Cladding
+3 NORM | Naturally occurring radioactive material
+3 Synroc
+3 Copper canisters | KBS-3
+3 Supercompaction | Compaction
+3 Incineration
+3 Borehole disposal | Deep borehole
+3 Near-surface disposal | LLWR | Drigg
+3 Salt caverns | Salt
+3 Rubble | Concrete rubble
+3 Soil | Contaminated land
+*3 Fission products | Highly active liquor     # the liquid left after reprocessing, before it is turned into glass
+
+## Name a word or term used in fusion energy
+topic: Fusion
+1 Plasma
+1 Tokamak
+1 Deuterium
+1 Tritium
+2 Stellarator
+2 Ignition
+2 Magnetic confinement
+2 Inertial confinement | Inertial fusion
+2 Lasers | Laser
+2 Superconducting magnets | Magnets | Magnet
+2 Breeding blanket | Blanket
+2 Divertor
+2 Torus | Doughnut
+2 Neutrons | Neutron
+2 Helium
+2 Lithium
+2 ITER
+2 JET
+2 Q | Gain | Energy gain | Q value
+2 Lawson criterion | Triple product
+2 Heating | Neutral beam | Neutral beam injection
+2 Vacuum vessel
+2 Remote handling
+3 Spherical tokamak | STEP | MAST
+3 Tungsten
+3 Beryllium
+3 Disruption
+3 Confinement time
+3 Pinch | Z-pinch
+3 Hohlraum
+3 Radio-frequency heating | RF heating | ECRH | ICRH
+3 First wall
+3 Cryostat
+3 Tritium breeding ratio | TBR
+3 Stellar nucleosynthesis | The Sun
+3 Aneutronic | Proton-boron | p-B11
+3 Helium-3
+*3 Bremsstrahlung     # radiation the plasma loses as its electrons swerve past the ions
+
+## Name a word or name associated with Chernobyl
+topic: Chernobyl
+1 Pripyat
+1 Exclusion zone
+1 Reactor 4 | Unit 4
+1 RBMK
+1 Ukraine
+2 Sarcophagus
+2 New Safe Confinement | Arch
+2 Liquidators
+2 Red Forest
+2 Elephant's foot | Elephants foot
+2 Ferris wheel
+2 Duga radar | Duga | Russian Woodpecker
+2 Dyatlov | Anatoly Dyatlov
+2 Legasov | Valery Legasov
+2 Akimov | Aleksandr Akimov
+2 Toptunov | Leonid Toptunov
+2 Bryukhanov | Viktor Bryukhanov
+2 Firefighters | Firemen
+2 Graphite
+2 AZ-5 | Scram button
+2 Iodine tablets | Iodine | Iodine-131
+2 Caesium-137 | Caesium
+2 1986 | 26 April 1986
+2 Kyiv | Kiev
+2 Belarus
+2 Soviet Union | USSR
+2 HBO series | Chernobyl miniseries
+2 Gorbachev
+3 Pravik | Volodymyr Pravik
+3 Kibenok | Viktor Kibenok
+3 Ignatenko | Vasily Ignatenko
+3 Shcherbina | Boris Shcherbina
+3 Fomin | Nikolai Fomin
+3 Positive void coefficient | Void coefficient
+3 Safety test | The test
+3 Helicopters | Helicopter pilots
+3 Bio-robots | Biorobots
+3 Stalker | S.T.A.L.K.E.R.
+3 Gomel
+3 Slavutych
+3 Wolves | Przewalski's horses
+3 Voices from Chernobyl
+*3 Bubbler pool | Divers     # three men waded into the flooded basement to open the drain valves
+
+## Name a word or name associated with the Fukushima accident
+topic: Fukushima
+1 Tsunami
+1 Earthquake
+1 Japan
+1 Meltdown | Meltdowns
+2 TEPCO | Tokyo Electric
+2 Daiichi
+2 2011 | 11 March 2011
+2 Tohoku
+2 Hydrogen explosion | Explosions
+2 Evacuation | Evacuation zone
+2 Treated water | Wastewater release | Water release
+2 ALPS
+2 Tritium
+2 Sea wall | Seawall
+2 Backup generators | Diesel generators
+2 Station blackout | Blackout | Loss of power
+2 Fukushima 50
+2 Ice wall | Frozen wall
+2 Storage tanks | Tanks
+2 Robots
+2 Fuel debris
+2 Decommissioning
+2 Caesium | Caesium-137
+3 Okuma
+3 Futaba
+3 Naraha
+3 Namie
+3 Daini
+3 Onagawa
+3 Masao Yoshida | Yoshida
+3 Naoto Kan | Kan
+3 INES 7 | Level 7
+3 Seawater injection | Seawater
+3 Isolation condenser
+3 Mark I containment | Mark I
+*3 J-Village     # a football training centre that became the base for the clean-up
+
+## Name a kind of nuclear reaction or nuclear process
+topic: Nuclear physics
+1 Fission
+1 Fusion
+1 Radioactive decay | Decay
+2 Alpha decay
+2 Beta decay
+2 Gamma decay | Gamma emission
+2 Chain reaction
+2 Neutron capture
+2 Electron capture
+2 Spontaneous fission
+2 Pair production
+2 Annihilation
+2 Transmutation
+2 Activation | Neutron activation
+2 Spallation
+2 Breeding
+2 Proton-proton chain | pp chain
+2 CNO cycle
+2 Triple-alpha process | Triple alpha
+2 r-process | Rapid neutron capture
+2 s-process | Slow neutron capture
+3 Internal conversion
+3 Isomeric transition
+3 Cluster decay
+3 Proton emission
+3 Neutron emission
+3 Double beta decay
+3 Fragmentation
+3 Photodisintegration
+3 Coulomb excitation
+3 Transfer reaction
+3 Knockout reaction
+3 Elastic scattering | Scattering
+3 Inelastic scattering
+3 rp-process
+3 p-process | Gamma process
+*3 Neutrinoless double beta decay     # not yet seen; finding it would show neutrinos are their own antiparticles
+
+## Name something in the life of a star, or in nuclear astrophysics
+topic: Stars
+1 Supernova
+1 Black hole
+1 Neutron star
+1 Fusion
+2 White dwarf
+2 Red giant
+2 Red dwarf
+2 Pulsar
+2 Nebula
+2 Protostar
+2 Main sequence
+2 Supergiant | Red supergiant
+2 Nova
+2 Big Bang
+2 Nucleosynthesis
+2 Neutrinos
+2 Solar flare | Flares
+2 Sunspots
+2 Magnetar
+2 Brown dwarf
+2 Kilonova | Neutron star merger
+2 Gamma-ray burst
+3 Helium flash
+3 Core collapse
+3 Planetary nebula
+3 Triple-alpha process | Triple alpha
+3 CNO cycle
+3 r-process
+3 s-process
+3 X-ray burst
+3 Big Bang nucleosynthesis
+3 Chandrasekhar limit
+3 Hertzsprung-Russell diagram | HR diagram
+3 Gravitational waves
+3 Stellar wind | Solar wind
+*3 Thorne-Zytkow object     # a neutron star hidden inside a red giant; none confirmed yet
+
+## Name a safety system or safety idea in a nuclear power station
+topic: Safety
+1 Control rods
+1 Containment | Containment building
+1 Scram | Reactor trip | Trip
+2 Emergency core cooling | ECCS
+2 Backup generators | Diesel generators
+2 Defence in depth | Defense in depth
+2 Redundancy
+2 Pressure relief valves | Relief valves
+2 Boron injection | Boron
+2 Passive safety | Passive cooling
+2 Core catcher
+2 Hydrogen recombiners | Recombiners
+2 Containment sprays | Sprays
+2 Fire protection | Fire detection
+2 Earthquake design | Seismic design
+2 Batteries | Backup batteries
+2 Alarms
+2 Radiation monitors
+2 Safety culture
+2 Operator training | Simulator
+2 Reactor protection system
+2 Fail-safe
+2 Diversity
+2 Negative feedback | Negative temperature coefficient
+2 Emergency plan | Emergency planning
+3 Accumulators
+3 Secondary shutdown | Nitrogen injection
+3 Filtered venting | Vents
+3 Sea wall | Flood defences
+3 Segregation | Separation
+3 ALARP
+3 Periodic safety review
+3 Stress tests
+3 Interlocks
+*3 Single failure criterion     # a safety system must still work if any one part of it fails
+
+## Name a video game that involves radiation or nuclear power
+topic: Games
+1 Fallout | Fallout 3 | Fallout 4 | Fallout: New Vegas | Fallout 76 | Fallout Shelter
+1 Metro 2033 | Metro | Metro Exodus | Metro Last Light
+1 S.T.A.L.K.E.R. | Stalker
+1 Half-Life | Black Mesa
+2 Chernobylite
+2 Metal Gear Solid | Metal Gear
+2 Call of Duty | Modern Warfare
+2 Civilization | Civ
+2 Command & Conquer | Red Alert
+2 SimCity
+2 Factorio
+2 Satisfactory
+2 Nuclear Throne
+2 Atomic Heart
+2 Duke Nukem
+2 Oxygen Not Included
+2 Subnautica
+2 Wasteland
+2 ATOM RPG
+2 Kerbal Space Program
+2 Plague Inc.
+2 Frostpunk
+2 Cities: Skylines
+2 Nuclear Power Plant Simulator
+3 Destroy All Humans!
+3 Rage
+3 Borderlands
+3 DEFCON
+3 Tom Clancy's The Division | The Division
+3 Surviving the Aftermath
+3 Resident Evil
+3 Grand Theft Auto | GTA
+3 Crysis
+3 Shelter
+*3 Missile Command     # 1980 arcade game about defending cities from nuclear missiles
+
+## Name something a nuclear reactor makes, apart from electricity
+topic: Reactors
+1 Heat
+1 Steam
+1 Radioactive waste | Waste
+1 Plutonium
+2 Medical isotopes | Isotopes
+2 Molybdenum-99 | Mo-99
+2 Cobalt-60 | Co-60
+2 Tritium
+2 Spent fuel
+2 Neutrons | Neutron beams
+2 Fission products
+2 Hydrogen
+2 Drinking water | Desalination | Fresh water
+2 District heating | Heating for homes
+2 Process heat | Heat for industry
+2 Lutetium-177 | Lu-177
+2 Iodine-131 | I-131
+2 Plutonium-238 | Pu-238
+2 Cherenkov light | Blue glow
+2 Gamma rays
+2 Antineutrinos | Neutrinos
+2 Xenon
+2 Krypton-85 | Krypton
+2 Carbon-14
+2 Iridium-192 | Ir-192
+2 Americium
+3 Doped silicon | Neutron transmutation doped silicon
+3 Activated steel
+3 Argon-41
+3 Nitrogen-16
+3 Strontium-89
+3 Research | Science
+3 Jobs
+3 Propulsion | Ship propulsion
+*3 Gemstones     # neutrons can turn clear topaz blue
+
+## Name something you'd find in a radiation lab
+topic: Lab
+1 Geiger counter
+1 Lead | Lead bricks
+1 Radiation signs | Trefoil
+1 Lab coat
+1 Gloves
+2 Dosimeter | Dosimeters
+2 Sources | Radioactive sources | Sealed sources
+2 Source safe | Source store
+2 Contamination monitor | Monitor
+2 Fume cupboard | Fume hood
+2 Glovebox
+2 Tongs | Tweezers
+2 Detector | Detectors
+2 Scintillation counter | Scintillator
+2 Germanium detector | HPGe
+2 Sodium iodide detector | NaI
+2 Shielding
+2 Perspex | Acrylic shield
+2 Trays | Drip trays
+2 Absorbent paper | Bench paper
+2 Radioactive waste bins | Waste bins
+2 Logbook | Source log
+2 Oscilloscope
+2 Computer
+2 Overshoes
+2 Safety glasses | Goggles
+3 Hot cell
+3 Manipulators
+3 Interlocks
+3 Liquid nitrogen
+3 Calibration sources
+3 Pipettes | Pipette
+3 Local rules
+3 Radiation protection supervisor | RPS
+3 Cloud chamber
+*3 Spill kit     # for cleaning up radioactive spills
+
+## Name a word containing "atom"
+topic: Words
+1 Atomic
+1 Atom bomb | Atomic bomb
+1 Subatomic
+2 Atomic number
+2 Atomic mass
+2 Atomic clock
+2 Atomic energy
+2 Atomise | Atomize
+2 Atomiser | Atomizer
+2 Anatomy
+2 Anatomical
+2 Anatomist
+2 Diatomic
+2 Monatomic | Monoatomic
+2 Polyatomic
+2 Triatomic
+2 Atomium
+2 Atomic Kitten
+2 Atomic Blonde
+2 Atomic weight
+2 Atomic radius
+2 Atomic structure
+3 Diatom | Diatoms
+3 Diatomaceous earth | Diatomaceous
+3 Interatomic
+3 Atomism | Atomist
+3 Atomistic
+3 Atomically
+3 Atomic Energy Authority | UKAEA
+3 Atoms for Peace
+3 Atom Ant
+3 Atom Heart Mother
+3 Atomic Heart
+3 Atomic orbital
+*3 Astro Boy     # he is called Atom in the original Japanese (Tetsuwan Atomu)
+
+## Name a phrase beginning with "neutron"
+topic: Words
+1 Neutron star
+1 Neutron bomb
+2 Neutron capture
+2 Neutron number
+2 Neutron radiation
+2 Neutron source
+2 Neutron detector
+2 Neutron flux
+2 Neutron emission
+2 Neutron decay
+2 Neutron scattering
+2 Neutron diffraction
+2 Neutron activation
+2 Neutron moderator
+2 Neutron reflector
+2 Neutron radiography
+2 Neutron generator
+2 Neutron lifetime
+2 Neutron poison | Neutron absorber
+2 Neutron-rich
+2 Neutron economy
+2 Neutron shielding
+2 Neutron star merger
+3 Neutron drip line | Drip line
+3 Neutron halo
+3 Neutron skin
+3 Neutron spectroscopy
+3 Neutron imaging
+3 Neutron multiplication
+3 Neutron temperature
+3 Neutron cross section | Cross section
+3 Neutron transport
+3 Neutron interferometry
+3 Neutron electric dipole moment | EDM
+*3 Neutronium     # a name for matter made only of neutrons
+
+## Name a subject or skill taught on a nuclear engineering course
+topic: Education
+1 Radiation protection
+1 Nuclear physics | Reactor physics
+1 Maths | Mathematics
+2 Thermodynamics
+2 Heat transfer
+2 Fluid mechanics | Fluid dynamics
+2 Thermal hydraulics
+2 Materials | Materials science
+2 Radiochemistry | Nuclear chemistry
+2 Nuclear safety | Safety
+2 Fuel cycle | Nuclear fuel
+2 Decommissioning
+2 Waste management
+2 Criticality | Criticality safety
+2 Shielding
+2 Monte Carlo | Monte Carlo methods
+2 Programming | Coding | Python
+2 Detectors | Radiation detection
+2 Health physics
+2 Fusion | Plasma physics
+2 Quantum mechanics
+2 Electrical engineering
+2 Control and instrumentation | C&I | Control
+2 Structural integrity | Structures
+2 Project management
+2 Regulation | Nuclear law
+3 Policy | Energy policy
+3 Probabilistic safety assessment | PSA | Risk assessment
+3 Reactor kinetics | Kinetics
+3 Corrosion
+3 Neutronics
+3 Computational fluid dynamics | CFD
+3 Finite element analysis | FEA
+3 Economics
+3 Non-destructive testing | NDT
+*3 Safeguards     # checking that nuclear material isn't diverted to weapons
+
+## Name a word or term to do with the periodic table
+topic: Elements
+1 Element | Elements
+1 Group | Groups
+1 Period | Periods
+1 Metals | Metal
+1 Noble gases
+2 Halogens
+2 Alkali metals
+2 Transition metals
+2 Lanthanides
+2 Actinides
+2 Atomic number
+2 Atomic mass
+2 Symbol | Chemical symbol
+2 Mendeleev | Dmitri Mendeleev
+2 Non-metals | Non-metal
+2 Metalloids
+2 Alkaline earth metals
+2 Rare earths | Rare earth elements
+2 Isotopes | Isotope
+2 Electron shell | Shells
+2 Valence | Valency
+2 Block | s-block | p-block | d-block | f-block
+2 Electron configuration
+2 IUPAC
+2 Superheavy elements | Superheavy
+2 Island of stability
+2 Reactivity
+3 Chalcogens
+3 Pnictogens
+3 Post-transition metals
+3 Electronegativity
+3 Ionisation energy | Ionization energy
+3 Atomic radius
+3 Octet rule
+3 Synthetic elements | Synthetic
+3 Periodic law
+3 Lothar Meyer
+3 Newlands | Law of octaves
+*3 Eka     # Mendeleev's prefix for elements he predicted, like eka-silicon (germanium)
+
+## Name a radioactive isotope found in nature
+topic: Radiation
+kind: nuclide
+1 U-238
+1 U-235
+1 C-14
+1 K-40
+1 Rn-222
+1 Th-232
+2 H-3     # made by cosmic rays in the air
+2 Ra-226
+2 Po-210
+2 Pb-210
+2 U-234
+2 Ra-228
+2 Th-230
+2 Rn-220
+2 Be-7
+2 Be-10
+2 Rb-87
+2 Th-228
+2 Th-234
+3 Ra-224
+3 Po-218
+3 Pb-214
+3 Bi-214
+3 Pb-212
+3 Tl-208
+3 Sm-147
+3 Lu-176
+3 Re-187
+3 La-138
+3 In-115
+3 Al-26
+3 Cl-36
+3 Kr-81
+3 I-129
+3 Pa-231
+3 Ac-227
+3 Ar-39
+3 Si-32
+3 Te-128     # half-life about 2 × 10²⁴ years, the longest ever measured
+*3 Bi-209     # long thought stable; found in 2003 to decay, with a half-life about a billion times the age of the Universe
+
+## Name a nuclear power station or reactor in France (past or present)
+topic: Power stations
+1 Flamanville
+1 Gravelines
+2 Cattenom
+2 Paluel
+2 Penly
+2 Chinon
+2 Saint-Laurent | Saint-Laurent-des-Eaux
+2 Dampierre
+2 Belleville
+2 Blayais | Le Blayais
+2 Golfech
+2 Civaux
+2 Chooz
+2 Nogent | Nogent-sur-Seine
+2 Bugey
+2 Saint-Alban
+2 Cruas
+2 Tricastin
+2 Fessenheim
+2 Superphénix | Superphenix | Creys-Malville
+3 Phénix | Phenix
+3 Marcoule
+3 Rapsodie     # France's first fast reactor, at Cadarache
+3 Osiris
+3 Orphée | Orphee
+3 Institut Laue-Langevin | ILL     # the research reactor in Grenoble
+3 Jules Horowitz | Jules Horowitz Reactor
+2 ITER     # a fusion reactor, being built at Cadarache
+*3 Brennilis | Monts d'Arrée | EL4     # a heavy-water reactor in Brittany, 1967-85, still being taken apart
+
+## Name a word, place or person associated with the Manhattan Project
+topic: Manhattan
+1 Oppenheimer | J. Robert Oppenheimer
+1 Los Alamos
+1 Trinity
+1 Atomic bomb | Atom bomb
+2 Oak Ridge
+2 Hanford
+2 Leslie Groves | Groves
+2 Fat Man
+2 Little Boy
+2 Enola Gay
+2 Hiroshima
+2 Nagasaki
+2 Enrico Fermi | Fermi
+2 Chicago Pile-1 | Chicago Pile
+2 Plutonium
+2 Uranium-235 | U-235
+2 Implosion
+2 Einstein letter | Einstein-Szilard letter | Einstein
+2 Leo Szilard | Szilard
+2 Edward Teller | Teller
+2 Richard Feynman | Feynman
+2 Hans Bethe | Bethe
+2 Klaus Fuchs | Fuchs
+2 Tube Alloys
+2 Alamogordo
+3 Y-12
+3 K-25
+3 X-10
+3 B Reactor
+3 Met Lab | Metallurgical Laboratory
+3 Tinian
+3 Bockscar
+3 Jornada del Muerto
+3 MAUD Committee | MAUD
+3 Gun-type
+3 Project Alberta
+3 Calutron
+3 Rosenbergs | Julius Rosenberg | Ethel Rosenberg
+3 Demon core
+*3 Oppenheimer's pork pie hat | Pork pie hat     # his trademark
