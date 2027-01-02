@@ -1485,6 +1485,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   </ul>
   <div class="actions join-jump"><a class="btn btn-gold" href="#signup">Join the mailing list</a></div>
 </div></section>
+{ACCOUNT_ROUTE if accounts_on() else ""}
 <section class="form-band" id="signup"><div class="wrap">
   <div class="form-intro"><h2>{TRAIL}Join the mailing list</h2><p>It takes under a minute. We use your details only to tell you about the
     network's events and opportunities; they stay with the committee and are never shared with partners. You can leave
@@ -1493,7 +1494,6 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
              "The button opens your email app with this message ready. Press send there to join.",
              api_send="Sign up", thanks="You're on the list. Our next email will tell you what's coming up.")}
 </div></section>
-{ACCOUNT_ROUTE if accounts_on() else ""}
 <section class="section"><div class="wrap"><div class="ask"><p><strong>Questions first?</strong> Ask us anything.</p>{email_block()}</div></div></section>"""
     write("join.html", layout("join.html", "Join the network", jn, "Join the Chadwick Institute Young Nuclear Network: free for nuclear researchers at Liverpool.", "join.html"))
 
