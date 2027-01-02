@@ -532,7 +532,7 @@ def event_form_page(e: dict):
               f"{label}: {e['title']}")
 
 
-def layout(path: str, title: str, body: str, description: str, current: str = "", head_extra="", csp: str = "") -> str:
+def layout(path: str, title: str, body: str, description: str, current: str = "", head_extra="", csp: str = "", image=None) -> str:
     csp = csp or CSP
     if forms_api():                                      # let the forms post to the form server
         u = urllib.parse.urlsplit(forms_api())
@@ -553,6 +553,12 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
         auth_attr = f' data-auth="ciynn-session" data-label="{esc(join_label)}" data-href="{root}{join_href}"'
     full_title = f"{title} | {CFG['name']}" if title != CFG["name"] else title
     canonical = CFG["base_url"] + ("" if path == "index.html" else short(path))
+    og_image = ""
+    if image:                                            # (file in assets/, width, height, alt): the link preview picture
+        f, w, h, alt = image
+        og_image = (f'\n<meta property="og:image" content="{esc(CFG["base_url"] + "assets/" + f)}?v={asset_v(f)}">'
+                    f'\n<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">'
+                    f'\n<meta property="og:image:alt" content="{esc(alt)}">\n<meta name="twitter:card" content="summary_large_image">')
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -566,7 +572,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:url" content="{esc(canonical)}">{og_image}
 <meta name="theme-color" content="#121A4A">
 <link rel="icon" href="{root}assets/favicon.svg?v={asset_v('favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/fonts.css?v={asset_v('fonts.css')}">
@@ -1465,7 +1471,8 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     game_head = (f'<link rel="manifest" href="daily-nucleus.webmanifest">\n'
                  f'<link rel="apple-touch-icon" href="assets/icon-192.png?v={asset_v('icon-192.png')}">\n<meta name="theme-color" content="#121A4A">')
     write("play.html", layout("play.html", "Daily Nucleus", gm, "A daily set of five nuclear questions with one guess each: the rarer your answer, the more it scores.",
-                              "play.html", head_extra=game_head))
+                              "play.html", head_extra=game_head,
+                              image=("og-daily-nucleus.jpg", 1200, 627, "Daily Nucleus: five nuclear questions a day, one guess each. ciynn.com/play")))
     # the reminder's service worker: the server sends an empty push, and this shows the notification
     (OUT / "sw.js").write_text("""// Daily Nucleus reminders. The server sends an empty Web Push message (no content) to members who asked for a
 // reminder and haven't played yet; this shows it, and a tap opens the game.
