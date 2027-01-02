@@ -902,6 +902,8 @@ def own_event_row(e: dict, full: bool) -> str:
 
 
 def ext_row(e: dict, tags: str) -> str:
+    if e["end"] < e["start"]:          # some feeds give an end before the start; treat as one day
+        e = {**e, "end": e["start"]}
     s, f = dt.date.fromisoformat(e["start"]), dt.date.fromisoformat(e["end"])
     month = "ongoing" if s < TODAY else s.strftime("%Y-%m")
     chips = "".join(f'<span class="org">{esc(o)}</span>' for o in e["org"].split(" / "))
@@ -1229,7 +1231,6 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     # ---- events
     present = {c for e in events for c in org_codes(e["org"])}
     rows = [(e, " ".join(org_codes(e["org"]))) for e in events]
-    also = "".join(f'<li><a href="{esc(u)}"{ext(u)}>{esc(n)}</a></li>' for n, u in se.MANUAL)
     past = "".join(past_card(e) for e in own_past)
     ev = page_head("Events", "Our own talks and workshops, and what's on across the UK's nuclear membership groups.", tabs_for="events.html")
     ev += f"""
@@ -1238,14 +1239,13 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   <div class="list" data-gap>{''.join(own_event_row(e, True) for e in own_up) or '<p class="empty">Our next event will be announced soon.</p>'}</div>
 </div></section>
 {f'<section class="section" id="past"><div class="wrap"><div class="sec-head"><h2>{TRAIL}Past events</h2></div><div class="pasts">{past}</div></div></section>' if past else ''}
-<section class="section" id="digest"><div class="wrap" data-filter-list>
+<section class="section" id="digest"><div class="wrap" data-filter-list data-fold="3">
   <div class="sec-head"><h2>{TRAIL}Across the UK</h2></div>
   <div class="tools">{chips([(k, v) for k, v in ORG_FILTERS if k in present], "Organisation", "All organisations")}
     <label class="search"><span class="small muted">Search</span><input type="search" data-search placeholder="Title or place"></label></div>
   <p class="count"><span data-shown>{len(events)}</span> events</p>
   {grouped(rows)}
   <p class="empty hidden" data-none>No events match. Try another organisation or clear the search.</p>
-  <div class="note"><p><strong>Also worth checking.</strong> These groups' events can't be collected automatically:</p><ul>{also}</ul></div>
 </div></section>"""
     write("events.html", layout("events.html", "Events", ev, "Our own events, and upcoming talks, webinars and socials from UK nuclear membership groups.", "events.html"))
 
@@ -1388,10 +1388,11 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         ask, intro = RES_GROUPS.get(g, (g, ""))
         items = [r for r in res if r["group"] == g]
         topic_cards.append(
-            f'<section class="res-topic" id="{gkey[g]}" data-month-head="{gkey[g]}">'
-            f'<header><p class="res-group">{esc(g)} <span>{len(items)}</span></p><h3>{esc(ask)}</h3>'
-            f'{f"<p>{esc(intro)}</p>" if intro else ""}</header>'
-            f'<div class="res-items">{"".join(res_item(r) for r in items)}</div></section>')
+            f'<details class="res-topic" id="{gkey[g]}" data-month-head="{gkey[g]}">'
+            f'<summary><span class="res-head"><span class="res-group">{esc(g)} <span>{len(items)}</span></span>'
+            f'<span class="res-ask">{esc(ask)}</span>'
+            f'{f"<span class=res-intro>{esc(intro)}</span>" if intro else ""}</span></summary>'
+            f'<div class="res-items">{"".join(res_item(r) for r in items)}</div></details>')
     rs = page_head("Resources", "Recordings of our talks, and the laws, standards, strategies and data used across the nuclear industry.")
     recorded = talks()
     for v in recorded:
@@ -1434,7 +1435,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   <script type="application/json" id="nucleus-data">{gjson}</script>
   <div class="nk-more">
     <details class="nk-how"><summary>How to play</summary><div class="prose">
-      <p>Each question has many right answers, and you get one guess. Common answers score 1 point, uncommon
+      <p>Every question has at least 25 right answers, and you get one guess. Common answers score 1 point, uncommon
         ones 2 and rare ones 3. The Isomer, the single rarest answer, scores 5. A wrong answer scores 0, so it's
         a gamble: play safe, or go for something rarer.</p>
       <p>Type elements as a name or a symbol (<i>tin</i> or <i>Sn</i>), isotopes as <i>Sn-118</i>, <i>118Sn</i> or

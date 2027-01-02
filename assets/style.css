@@ -428,14 +428,23 @@ details.more > .prose { margin-top: 12px; }
 .res-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 22px; }
 .res-jump a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); color: var(--fg); text-decoration: none; font-size: .92rem; font-weight: 500; }
 .res-jump a:hover { border-color: var(--gold); background: #fff; }
-.res-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; margin-top: 8px; }
-.res-topic { border: 1px solid var(--line); border-radius: var(--rb); overflow: hidden; scroll-margin-top: 20px; background: #fff; }
+.res-topics { display: grid; gap: 14px; margin-top: 8px; }
+.res-topic { margin: 0; border: 1px solid var(--line); border-radius: var(--rb); overflow: hidden; scroll-margin-top: 20px; background: #fff; }
 .res-topic.hidden { display: none; }
-.res-topic header { padding: 22px 26px 18px; background: var(--paper); border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
-.res-topic header h3 { font-size: 1.45rem; }
-.res-topic header p { color: var(--muted); }
+.res-topic > summary { list-style: none; cursor: pointer; padding: 22px 64px 20px 26px; background: var(--paper); position: relative; }
+.res-topic > summary::-webkit-details-marker { display: none; }
+.res-topic > summary::after { content: ""; position: absolute; right: 28px; top: 50%; width: 11px; height: 11px; margin-top: -8px;
+  border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .2s ease; }
+.res-topic[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.res-topic[open] > summary { border-bottom: 1px solid var(--line); }
+.res-topic > summary:hover .res-ask { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.res-head { display: grid; gap: 6px; }
+.res-ask { font: 600 1.45rem/1.2 var(--cond); color: var(--navy); }
+.res-intro { color: var(--muted); }
 .res-group { font-size: .85rem; font-weight: 600; color: var(--accent-text) !important; display: flex; align-items: center; gap: 8px; }
 .res-group span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--midnight); color: var(--gold-bright); font-size: .75rem; }
+@media (min-width: 860px) { .res-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .res-topic > summary::after { transition: none; } }
 .res-items { display: grid; }
 .res { padding: 16px 26px 18px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
 .res:last-child { border-bottom: 0; }
@@ -449,7 +458,7 @@ details.more > .prose { margin-top: 12px; }
 .res-kind.k-law { color: var(--navy); } .res-kind.k-guidance { color: #4E7A63; } .res-kind.k-standard { color: var(--gold-deep); }
 .res-kind.k-strategy { color: #8A4F7D; } .res-kind.k-data { color: #2F6F8F; }
 .res-start .res-kind::before { background: var(--gold-bright); }
-@media (max-width: 860px) { .res-topics { grid-template-columns: minmax(0, 1fr); } .res, .res-topic header { padding-inline: 20px; } }
+@media (max-width: 860px) { .res-topics { grid-template-columns: minmax(0, 1fr); } .res, .res-topic > summary { padding-inline: 20px 56px; } .res { padding-inline: 20px; } }
 
 /* ---------- small responses to what people do ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -772,7 +781,6 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 /* ---------- Daily Nucleus (play.html) ----------
    A midnight panel like a control-room display: the five questions are five nucleons that light up gold as they
    score, and rarity runs down the logo's trail of shrinking gold dots (the rarer the answer, the further down). */
-.nk-wrap { max-width: 820px; }
 .nk { position: relative; overflow: hidden; background: var(--midnight); color: #fff; border-radius: var(--rb);
   padding: 32px 36px 36px; display: grid; gap: 26px; isolation: isolate;
   background-image: radial-gradient(circle at 100% 0%, rgba(224,182,74,.16), transparent 42%),
@@ -800,7 +808,7 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 .nk-q, .nk-end { display: grid; gap: 20px; }
 .nk-q[hidden], .nk-end[hidden], .nk-nuc[hidden] { display: none; }
 .nk-topic { color: var(--gold-bright); font-size: .92rem; font-weight: 500; }
-.nk-prompt { font-size: clamp(1.75rem, 3.8vw, 2.5rem); color: #fff; margin-top: -10px; max-width: 24ch; }
+.nk-prompt { font-size: clamp(1.75rem, 3.8vw, 2.6rem); color: #fff; margin-top: -10px; max-width: 32ch; }
 /* rarity: the logo's decay trail, one dot per tier */
 .nk-scale { list-style: none; margin: 0; padding: 14px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
   border-block: 1px solid rgba(255,255,255,.12); }
@@ -874,3 +882,16 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
   .nk-sheet { padding: 18px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .nk-nucleus .n circle { transition: none; } }
+
+/* About intro: the lede and the Chadwick card share one height; the photo crops to fill */
+@media (min-width: 761px) {
+  .about-intro { align-items: stretch; }
+  .about-lede { align-self: center; font-size: clamp(1.25rem, 2.1vw, 1.55rem); }
+  .about-aside { display: flex; flex-direction: column; }
+  .about-aside .chadwick { flex: 1 1 0; min-height: 170px; }
+  .about-aside .chadwick img { height: 100%; aspect-ratio: auto; position: absolute; inset: 0; }
+}
+@media (min-width: 900px) {
+  .nk-answers { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 28px; }
+  .nk-answers li.got { margin-inline: -10px; padding-inline: 10px; }
+}

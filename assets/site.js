@@ -75,6 +75,20 @@
     var months = box.querySelectorAll('[data-month-head]'), search = box.querySelector('[data-search]');
     var shown = box.querySelector('[data-shown]'), none = box.querySelector('[data-none]');
     var value = 'all', place = '';
+    // data-fold="3": show the first three matching rows, with a button for the rest
+    var fold = parseInt(box.dataset.fold, 10) || 0, expanded = false, foldBtn = null;
+    if (fold) {
+      foldBtn = document.createElement('button');
+      foldBtn.type = 'button';
+      foldBtn.className = 'btn btn-line see-more';
+      foldBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        apply();
+        if (!expanded) box.scrollIntoView({ block: 'nearest' });
+      });
+      var anchor = box.querySelector('[data-none]');
+      if (anchor) anchor.parentNode.insertBefore(foldBtn, anchor); else box.appendChild(foldBtn);
+    }
     var dots = box.querySelectorAll('[data-place-btn]'), note = box.querySelector('[data-place-note]');
     function apply() {
       var q = search ? search.value.trim().toLowerCase() : '', n = 0, live = {};
@@ -92,8 +106,18 @@
         d.classList.toggle('on', d.dataset.placeBtn === place);
       });
       if (note) note.classList.toggle('hidden', !place);
+      if (fold) {
+        var vis = Array.prototype.filter.call(rows, function (r) { return !r.classList.contains('hidden'); });
+        vis.forEach(function (r, i) { r.classList.toggle('folded', !expanded && i >= fold); });
+        foldBtn.hidden = vis.length <= fold;
+        foldBtn.textContent = expanded ? 'Show fewer' : 'See ' + (vis.length - fold) + ' more';
+        foldBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
+      var narrowed = value !== 'all' || !!q;
       months.forEach(function (m) {
-        m.classList.toggle('hidden', !box.querySelector('[data-month="' + m.dataset.monthHead + '"]:not(.hidden)'));
+        var has = !!box.querySelector('[data-month="' + m.dataset.monthHead + '"]:not(.hidden):not(.folded)');
+        m.classList.toggle('hidden', !has);
+        if (m.tagName === 'DETAILS' && narrowed) m.open = has;     // drop-downs open to show what matched
       });
       if (shown) shown.textContent = n;
       if (none) none.classList.toggle('hidden', n > 0);
@@ -631,4 +655,20 @@
     box.addEventListener('change', function () { cal.classList.toggle('no-' + box.getAttribute('data-cal-kind'), !box.checked); });
   });
   show(0);
+})();
+
+// A link to a closed drop-down (<details id>) opens it
+(function () {
+  function openHash() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  });
 })();

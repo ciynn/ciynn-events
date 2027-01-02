@@ -11,7 +11,7 @@
 # small typos are forgiven, and "Hinkley Point B" also matches "Hinkley Point".
 # Add new questions at the end: the daily order depends on the order here.
 
-## Name a UK nuclear power station site (past or present)
+## Name a UK nuclear site: a power station, lab, or fuel, defence or waste site
 topic: Power stations
 2 Calder Hall | Sellafield | Windscale
 3 Chapelcross
@@ -29,6 +29,25 @@ topic: Power stations
 2 Torness
 3 Dounreay     # its fast reactors supplied the grid
 *3 Winfrith     # its steam-generating heavy water reactor supplied the grid, 1968-90
+1 Harwell
+2 Culham
+2 Aldermaston | AWE Aldermaston
+2 Capenhurst
+2 Springfields
+2 Drigg | LLWR
+3 Burghfield
+3 Risley     # the UKAEA's northern headquarters, near Warrington
+3 Daresbury
+3 Amersham
+3 Faslane
+3 Devonport
+3 Rosyth
+3 Barrow-in-Furness | Barrow
+3 Raynesway | Rolls-Royce Raynesway | Derby
+3 Rutherford Appleton Laboratory | RAL
+3 Coulport
+3 Lillyhall | Workington
+3 Windscale Piles | Windscale piles
 
 ## Name a type of fission reactor (a name or an abbreviation)
 topic: Reactors
@@ -48,6 +67,20 @@ topic: Reactors
 3 Supercritical water reactor | SCWR | supercritical water cooled reactor
 *3 Steam-generating heavy water reactor | SGHWR
 3 Aqueous homogeneous reactor | homogeneous reactor
+2 Light water reactor | LWR
+2 Small modular reactor | SMR
+2 Microreactor | micro reactor
+2 TRIGA
+3 Pool-type reactor | swimming pool reactor | pool reactor
+3 Organic-cooled reactor | organic moderated and cooled reactor | OMCR
+3 Travelling wave reactor | TWR | traveling wave reactor
+3 Accelerator-driven system | ADS | accelerator-driven subcritical reactor
+3 Advanced heavy water reactor | AHWR
+3 Fluoride salt-cooled high-temperature reactor | FHR
+3 Liquid fluoride thorium reactor | LFTR
+3 Sodium-graphite reactor | SGR
+3 Heavy water gas-cooled reactor | HWGCR
+3 Light water breeder reactor | LWBR
 
 ## Name a fusion experiment or device
 topic: Fusion
@@ -73,6 +106,20 @@ topic: Fusion
 3 T-15 | T-15MD
 3 HL-2M | HL-3
 3 START     # Culham's first spherical tokamak
+3 Z machine | Z Pulsed Power Facility
+3 OMEGA | OMEGA laser
+3 Laser Mégajoule | LMJ | Laser Megajoule
+2 ST40
+3 COMPASS
+3 TEXTOR
+3 FTU | Frascati Tokamak Upgrade
+2 DEMO | EU-DEMO
+3 Polaris
+3 SST-1
+3 Aditya
+3 Globus-M
+3 CFETR
+3 HSX | Helically Symmetric Experiment
 
 ## Name a radioisotope used in medicine
 topic: Medicine
@@ -207,6 +254,15 @@ topic: Nuclear physics
 3 Beta-delayed neutron emission | delayed neutron emission
 3 Beta-delayed proton emission | delayed proton emission
 *3 Bound-state beta decay     # the electron stays in an atomic orbit
+3 Beta-delayed alpha emission
+3 Beta-delayed fission
+3 Double electron capture
+3 Neutrinoless double beta decay     # predicted, not yet seen
+3 Two-neutron emission
+3 Internal pair formation | internal pair creation
+3 Beta-delayed deuteron emission
+3 Beta-delayed triton emission
+3 Beta-delayed two-neutron emission
 
 ## Name a type of radiation detector
 topic: Detectors
@@ -233,6 +289,16 @@ topic: Detectors
 3 Calorimeter
 3 Electronic personal dosimeter | EPD
 3 Optically stimulated luminescence dosimeter | OSL
+2 Photomultiplier tube | PMT | photomultiplier
+3 Microchannel plate | MCP
+3 Resistive plate chamber | RPC
+3 Gas electron multiplier | GEM
+3 Drift chamber
+3 Solid-state nuclear track detector | CR-39 | track detector
+3 Fission chamber
+3 Boron trifluoride tube | BF3 tube | BF3 detector
+3 Transition radiation detector | TRD
+3 Silicon photomultiplier | SiPM
 
 ## Name a unit used in nuclear science
 topic: Units
@@ -252,6 +318,18 @@ topic: Units
 3 Coulomb per kilogram
 3 Banana equivalent dose
 3 Kerma
+3 Rep | roentgen equivalent physical
+2 Counts per second | cps
+2 Counts per minute | cpm
+3 Inverse femtobarn | fb-1 | inverse barn
+3 Mache
+3 Eman
+3 Working level | WL
+3 Working level month | WLM
+3 Person-sievert | man-sievert | collective dose
+3 Megawatt-day per tonne | MWd/t | GWd/t | burnup
+3 Dollar | reactivity dollar | cent
+3 Inhour
 
 ## Name the site of a nuclear accident or serious radiological incident
 topic: History
@@ -278,6 +356,14 @@ topic: History
 3 Tomsk | Seversk
 3 Palomares
 3 Thule
+3 K-19
+3 Mihama
+3 Rocky Flats
+3 Tammiku
+3 Mayapuri
+3 Acerinox | Algeciras
+3 Yanango
+3 Zaragoza
 
 ## Name a nuclear physics laboratory or facility
 topic: Labs
@@ -314,7 +400,6 @@ topic: Labs
 3 IFIN-HH
 3 NPL | National Physical Laboratory
 3 Harwell
-3 ATOMKI
 3 Notre Dame | NSL
 3 Texas A&M Cyclotron | Texas A&M
 3 PSI | Paul Scherrer Institute
@@ -388,7 +473,7 @@ kind: element
 *3 Hg
 3 At
 
-## Name a class of Royal Navy nuclear submarine
+## Name a Royal Navy nuclear submarine: a boat or its class
 topic: History
 2 Dreadnought
 2 Valiant
@@ -398,6 +483,31 @@ topic: History
 2 Trafalgar
 1 Vanguard
 1 Astute
+2 HMS Conqueror | Conqueror
+3 HMS Warspite | Warspite
+3 HMS Courageous | Courageous
+3 HMS Sovereign | Sovereign
+3 HMS Superb | Superb
+3 HMS Sceptre | Sceptre
+3 HMS Spartan | Spartan
+3 HMS Splendid | Splendid
+3 HMS Turbulent | Turbulent
+3 HMS Tireless | Tireless
+3 HMS Torbay | Torbay
+3 HMS Trenchant | Trenchant
+3 HMS Talent | Talent
+3 HMS Triumph | Triumph
+3 HMS Repulse | Repulse
+3 HMS Renown | Renown
+3 HMS Revenge | Revenge
+3 HMS Victorious | Victorious
+3 HMS Vigilant | Vigilant
+3 HMS Vengeance | Vengeance
+3 HMS Ambush | Ambush
+3 HMS Artful | Artful
+3 HMS Audacious | Audacious
+3 HMS Anson | Anson
+3 HMS Agamemnon | Agamemnon
 
 ## Name a small modular reactor design
 topic: Reactors
@@ -447,6 +557,20 @@ topic: Reactors
 3 Kerena
 3 EU-APR
 3 APR+
+3 VVER-TOI
+3 CPR-1000
+3 ACPR-1000
+3 ACR-1000
+3 AP600
+3 N4
+3 P4
+3 Konvoi
+3 BN-800
+3 BN-600
+2 RBMK-1000
+3 IPHWR-700
+3 OPR-1000
+3 M310
 
 ## Name a UK category of radioactive waste
 topic: Waste
@@ -511,6 +635,11 @@ kind: nuclide
 3 U-234
 3 Ra-226
 3 Pa-231
+3 Hf-182
+3 Mn-53
+3 Fe-60
+3 Kr-85
+3 Ca-41
 
 ## Name a nuclear magic number
 topic: Nuclear physics
@@ -538,6 +667,17 @@ topic: Nuclear physics
 3 Semi-empirical mass formula | Bethe-Weizsäcker formula | Weizsacker formula
 *3 Relativistic mean field | RMF
 3 Lattice effective field theory | chiral effective field theory | effective field theory
+3 Rotational model | rotor model
+3 Vibrational model
+3 Particle-rotor model
+3 Droplet model | finite-range droplet model | FRDM
+3 Skyrme model | Skyrme energy density functional | Skyrme
+3 Nuclear density functional theory | energy density functional | DFT
+3 Hartree-Fock-Bogoliubov | HFB
+3 Random phase approximation | RPA
+3 Thomas-Fermi model
+3 Compound nucleus model
+3 Cranked shell model
 
 ## Name a woman who pioneered nuclear science
 topic: People
@@ -563,6 +703,15 @@ topic: People
 3 Vera Kistiakowsky
 3 Rosalyn Yalow | Yalow
 3 Gertrude Scharff Goldhaber | Goldhaber
+3 Ellen Gleditsch
+3 Toshiko Yuasa
+3 He Zehui
+3 Bibha Chowdhuri
+3 Sulamith Goldhaber
+3 Elda Anderson
+3 Joan Hinton
+2 Margaret Burbidge
+3 Lilli Hornig
 
 ## Name a Manhattan Project site
 topic: History
@@ -597,6 +746,16 @@ topic: Accelerators
 3 Dielectric laser accelerator
 3 Induction linac
 3 RFQ | radio-frequency quadrupole
+3 Rhodotron
+2 Free-electron laser | FEL
+3 Isochronous cyclotron
+3 Superconducting cyclotron
+3 Drift tube linac | Alvarez linac | DTL
+3 Laser wakefield accelerator
+3 Dynamitron
+3 Recirculating linac
+3 Racetrack microtron
+3 Rapid cycling synchrotron | RCS
 
 ## Name a type of nuclear reaction
 topic: Nuclear physics
@@ -620,6 +779,12 @@ topic: Nuclear physics
 3 Photofission
 3 Proton capture | (p,gamma)
 3 Alpha capture | (alpha,gamma)
+3 Pickup reaction | pickup
+3 Stripping reaction | stripping
+3 Multifragmentation
+3 Incomplete fusion
+3 Breakup reaction | breakup
+3 Resonance scattering | resonant scattering
 
 ## Name a radioactive waste repository or proposed disposal site
 topic: Waste
@@ -645,6 +810,16 @@ topic: Waste
 3 Äspö | Aspo
 3 Theddlethorpe
 3 Lower Mill | Mid Copeland | South Copeland
+3 Bukov
+3 Horonobe
+3 Mizunami
+3 Wolsong | Gyeongju
+3 Rokkasho
+3 Vaalputs
+3 Richard
+3 Bátaapáti | Bataapati
+3 Mochovce
+3 Loviisa
 
 ## Name a spacecraft powered by a radioisotope generator
 topic: Space
@@ -684,27 +859,16 @@ topic: Geology
 3 Betafite
 3 Euxenite
 3 Samarskite
-
-## Name a French nuclear power station (operating)
-topic: Power stations
-1 Flamanville
-2 Gravelines
-2 Tricastin
-2 Cattenom
-2 Chinon
-3 Belleville
-3 Blayais | Le Blayais
-3 Bugey
-3 Chooz
-3 Civaux
-3 Cruas | Cruas-Meysse
-3 Dampierre | Dampierre-en-Burly
-3 Golfech
-3 Nogent | Nogent-sur-Seine
-3 Paluel
-3 Penly
-*3 Saint-Alban | Saint-Alban-Saint-Maurice
-3 Saint-Laurent | Saint-Laurent-des-Eaux
+3 Schoepite
+3 Soddyite
+3 Cuprosklodowskite
+3 Metaautunite
+3 Saléeite | Saleeite
+3 Gummite
+3 Uranocircite
+3 Zippeite
+3 Thorogummite
+3 Cheralite
 
 ## Name a Canadian nuclear power station (past or present)
 topic: Power stations
@@ -715,28 +879,6 @@ topic: Power stations
 3 Gentilly
 3 Douglas Point
 *3 NPD | Nuclear Power Demonstration | Rolphton
-
-## Name a Japanese nuclear power station (past or present)
-topic: Power stations
-1 Fukushima Daiichi | Fukushima | Fukushima I
-2 Fukushima Daini | Fukushima II
-2 Kashiwazaki-Kariwa | Kashiwazaki
-2 Tokai
-3 Hamaoka
-3 Ikata
-3 Genkai
-3 Sendai
-3 Takahama
-3 Ohi | Oi
-3 Mihama
-3 Tsuruga
-3 Onagawa
-3 Tomari
-3 Shika
-3 Shimane
-3 Higashidori | Higashidōri
-*3 Monju
-3 Fugen
 
 ## Name a US nuclear power station (past or present)
 topic: Power stations
@@ -819,7 +961,7 @@ topic: Power stations
 3 Saxton
 3 Pathfinder
 
-## Name a nuclear power station in Europe, outside the UK and France (past or present)
+## Name a nuclear power station in Europe, outside the UK (past or present)
 topic: Power stations
 1 Chernobyl | Chornobyl
 1 Zaporizhzhia | Zaporizhia | Zaporozhye
@@ -897,8 +1039,30 @@ topic: Power stations
 3 Dodewaard
 3 Halden
 3 Ågesta | Agesta
+1 Flamanville
+2 Gravelines
+2 Tricastin
+2 Cattenom
+2 Chinon
+3 Belleville
+3 Blayais | Le Blayais
+3 Bugey
+3 Chooz
+3 Civaux
+3 Cruas | Cruas-Meysse
+3 Dampierre | Dampierre-en-Burly
+3 Golfech
+3 Nogent | Nogent-sur-Seine
+3 Paluel
+3 Penly
+3 Saint-Alban | Saint-Alban-Saint-Maurice
+3 Saint-Laurent | Saint-Laurent-des-Eaux
+3 Fessenheim
+3 Brennilis | Monts d'Arrée
+3 Creys-Malville | Superphénix | Superphenix
+3 Marcoule | Phénix | Phenix
 
-## Name a nuclear power station in Asia or the Middle East, outside Japan (past or present)
+## Name a nuclear power station in Asia or the Middle East (past or present)
 topic: Power stations
 1 Bushehr
 2 Kori
@@ -946,6 +1110,25 @@ topic: Power stations
 3 Shin Wolsong
 3 Bilibino
 3 Aktau | BN-350 | Shevchenko
+1 Fukushima Daiichi | Fukushima | Fukushima I
+2 Fukushima Daini | Fukushima II
+2 Kashiwazaki-Kariwa | Kashiwazaki
+2 Tokai
+3 Hamaoka
+3 Ikata
+3 Genkai
+3 Sendai
+3 Takahama
+3 Ohi | Oi
+3 Mihama
+3 Tsuruga
+3 Onagawa
+3 Tomari
+3 Shika
+3 Shimane
+3 Higashidori | Higashidōri
+3 Monju
+3 Fugen
 
 ## Name a fundamental force of nature
 topic: Particles
@@ -1005,6 +1188,14 @@ topic: Radiation
 3 Oil well logging | well logging
 3 Brachytherapy
 3 Gamma knife
+2 Bone scans | bone scan
+3 Radioiodine therapy | radioactive iodine therapy
+3 Density gauges | moisture-density gauge
+3 Polymer cross-linking | cross-linking
+3 Plant mutation breeding | mutation breeding
+3 Art authentication
+3 Pacemakers | nuclear pacemaker
+3 Neutron activation analysis | NAA
 
 ## Name a baryon
 topic: Particles
@@ -1075,6 +1266,15 @@ topic: Reactors
 3 Emergency diesel generators | diesel generators | backup generators
 3 Transformer
 3 Charge machine | refuelling machine | fuelling machine
+3 Primary circuit | primary loop
+3 Secondary circuit | secondary loop
+3 Steam dryer
+2 Fuel cladding | cladding
+3 Neutron source | start-up source
+3 Emergency core cooling system | ECCS | safety injection
+3 Feedwater pump
+3 Accumulator
+3 Switchyard
 
 ## Name a fission product
 topic: Fuel cycle
@@ -1198,6 +1398,15 @@ topic: Culture
 3 The Atom | Atom Smasher
 3 Rad | Rad Roach
 3 Them! ants | giant ants
+3 Doctor Octopus | Doc Ock | Otto Octavius
+3 Scott Carey | The Incredible Shrinking Man
+3 Rodan
+3 Gamera
+3 Nuclear Man
+3 Atomic Robo
+3 The Amazing Colossal Man | Colossal Man
+2 Vault Boy
+3 Metallo
 
 ## Name a country that generated nuclear power in 2025
 topic: Power stations
@@ -1500,27 +1709,2080 @@ topic: Particles
 3 Delta | δ
 3 Kappa | κ     # the kaon's K
 
-## Name a UK nuclear site that isn't a power station
+# ---- January 2027: every question from here has at least 25 answers ----
+
+## Name a winner of the Nobel Prize in Physics since 2000
+topic: People
+3 Zhores Alferov | Alferov
+3 Herbert Kroemer | Kroemer
+3 Jack Kilby | Kilby
+3 Eric Cornell | Cornell
+3 Wolfgang Ketterle | Ketterle
+3 Carl Wieman | Wieman
+2 Raymond Davis | Ray Davis
+2 Masatoshi Koshiba | Koshiba
+3 Riccardo Giacconi | Giacconi
+3 Alexei Abrikosov | Abrikosov
+3 Vitaly Ginzburg | Ginzburg
+3 Anthony Leggett | Tony Leggett | Leggett
+2 David Gross | Gross
+3 David Politzer | Politzer
+2 Frank Wilczek | Wilczek
+3 Roy Glauber | Glauber
+3 John Hall
+3 Theodor Hänsch | Hansch | Hänsch
+3 John Mather | Mather
+3 George Smoot | Smoot
+3 Albert Fert | Fert
+3 Peter Grünberg | Grunberg | Grünberg
+3 Yoichiro Nambu | Nambu
+3 Makoto Kobayashi | Kobayashi
+3 Toshihide Maskawa | Maskawa
+3 Charles Kao | Kao
+3 Willard Boyle | Boyle
+3 George E. Smith | George Smith
+1 Andre Geim | Geim
+1 Konstantin Novoselov | Novoselov
+2 Saul Perlmutter | Perlmutter
+2 Brian Schmidt | Schmidt
+2 Adam Riess | Riess
+3 Serge Haroche | Haroche
+3 David Wineland | Wineland
+3 François Englert | Francois Englert | Englert
+1 Peter Higgs | Higgs
+3 Isamu Akasaki | Akasaki
+3 Hiroshi Amano | Amano
+3 Shuji Nakamura | Nakamura
+2 Takaaki Kajita | Kajita
+2 Arthur McDonald | Art McDonald | McDonald
+3 David Thouless | Thouless
+3 Duncan Haldane | Haldane
+3 Michael Kosterlitz | Kosterlitz
+2 Rainer Weiss | Weiss
+2 Barry Barish | Barish
+1 Kip Thorne | Thorne
+3 Arthur Ashkin | Ashkin
+3 Gérard Mourou | Gerard Mourou | Mourou
+2 Donna Strickland | Strickland
+2 Jim Peebles | James Peebles | Peebles
+3 Michel Mayor | Mayor
+3 Didier Queloz | Queloz
+1 Roger Penrose | Penrose
+2 Reinhard Genzel | Genzel
+2 Andrea Ghez | Ghez
+3 Syukuro Manabe | Manabe
+3 Klaus Hasselmann | Hasselmann
+3 Giorgio Parisi | Parisi
+2 Alain Aspect | Aspect
+3 John Clauser | Clauser
+2 Anton Zeilinger | Zeilinger
+3 Pierre Agostini | Agostini
+3 Ferenc Krausz | Krausz
+3 Anne L'Huillier | L'Huillier | Lhuillier
+2 John Hopfield | Hopfield
+1 Geoffrey Hinton | Hinton
+3 John Clarke     # 2025, for macroscopic quantum tunnelling
+3 Michel Devoret | Devoret
+3 John Martinis | Martinis
+
+## Name a scientist with a unit named after them
+topic: People
+1 Isaac Newton | Newton
+1 James Joule | Joule
+1 James Watt | Watt
+2 Blaise Pascal | Pascal
+1 André-Marie Ampère | Ampere | Ampère
+1 Alessandro Volta | Volta
+1 Georg Ohm | Ohm
+2 Charles-Augustin de Coulomb | Coulomb
+2 Michael Faraday | Faraday
+3 Joseph Henry | Henry
+3 Wilhelm Weber | Weber
+2 Nikola Tesla | Tesla
+2 Heinrich Hertz | Hertz
+3 Werner von Siemens | Siemens
+1 Lord Kelvin | Kelvin | William Thomson
+2 Anders Celsius | Celsius
+1 Henri Becquerel | Becquerel
+3 Louis Harold Gray | Gray | Hal Gray
+2 Rolf Sievert | Sievert
+1 Marie Curie | Pierre Curie | Curie
+2 Wilhelm Röntgen | Rontgen | Roentgen | Röntgen
+2 Ernest Rutherford | Rutherford
+2 Enrico Fermi | Fermi
+3 Anders Ångström | Angstrom | Ångström
+3 Peter Debye | Debye
+3 John Dalton | Dalton
+3 Carl Friedrich Gauss | Gauss
+3 James Clerk Maxwell | Maxwell
+3 Hans Christian Ørsted | Oersted | Orsted | Ørsted
+3 Evangelista Torricelli | Torricelli
+3 Jean Léonard Marie Poiseuille | Poiseuille
+3 George Gabriel Stokes | Stokes
+3 Karl Jansky | Jansky
+3 Alexander Graham Bell | Bell
+*3 Loránd Eötvös | Eotvos | Eötvös
+3 Gabriel Fahrenheit | Fahrenheit
+3 William Gilbert | Gilbert
+
+## Name a law, equation or principle named after a scientist (give the name)
+topic: Physics
+1 Newton | Newton's laws
+1 Ohm | Ohm's law
+2 Coulomb | Coulomb's law
+2 Hooke | Hooke's law
+2 Boyle | Boyle's law
+2 Charles | Charles's law
+2 Faraday | Faraday's law
+2 Lenz | Lenz's law
+2 Kepler | Kepler's laws
+2 Snell | Snell's law
+2 Bragg | Bragg's law
+2 Hubble | Hubble's law
+1 Schrödinger | Schrodinger | Schrödinger equation
+1 Heisenberg | uncertainty principle
+1 Pauli | exclusion principle
+2 Maxwell | Maxwell's equations
+1 Einstein | mass-energy equivalence
+1 Archimedes | Archimedes' principle
+2 Bernoulli | Bernoulli's principle
+2 Planck | Planck's law
+3 Wien | Wien's law
+3 Stefan | Stefan-Boltzmann law | Boltzmann
+2 Dirac | Dirac equation
+3 Klein | Klein-Gordon equation | Gordon
+3 Geiger | Geiger-Nuttall law | Nuttall
+3 Bethe | Bethe-Bloch formula | Bloch | Bethe-Weizsäcker formula
+3 Weizsäcker | Weizsacker
+3 Breit | Breit-Wigner formula | Wigner
+3 Bateman | Bateman equations
+3 Moseley | Moseley's law
+3 Kirchhoff | Kirchhoff's laws
+3 Gauss | Gauss's law
+3 Ampère | Ampere | Ampère's law
+3 Avogadro | Avogadro's law
+3 Dalton | Dalton's law
+3 Hund | Hund's rules
+3 Fermi | Fermi's golden rule
+3 Mott | Mott scattering
+*3 Sargent | Sargent's rule
+3 Fick | Fick's laws
+3 Pascal | Pascal's law
+3 Lorentz | Lorentz force
+
+## Name a British physicist (past or present)
+topic: People
+1 Isaac Newton | Newton
+1 Stephen Hawking | Hawking
+1 James Chadwick | Chadwick
+1 Michael Faraday | Faraday
+1 James Clerk Maxwell | Maxwell
+1 Paul Dirac | Dirac
+1 Peter Higgs | Higgs
+2 J. J. Thomson | JJ Thomson | Joseph John Thomson
+2 Lord Kelvin | Kelvin | William Thomson
+2 John Cockcroft | Cockcroft
+2 William Henry Bragg | Lawrence Bragg | Bragg
+2 Jocelyn Bell Burnell | Bell Burnell
+2 Brian Cox
+2 Roger Penrose | Penrose
+2 Lord Rayleigh | Rayleigh | John William Strutt
+2 Henry Moseley | Moseley
+3 Joseph Rotblat | Rotblat
+3 Charles Barkla | Barkla
+3 C. T. R. Wilson | Charles Wilson | CTR Wilson
+3 Patrick Blackett | Blackett
+3 Cecil Powell | Powell
+3 Francis Aston | Aston
+3 Nevill Mott | Mott
+3 Brian Josephson | Josephson
+3 Tom Kibble | Kibble
+3 Denys Wilkinson | Wilkinson
+3 Oliver Lodge | Lodge
+3 Thomas Young | Young
+3 Henry Cavendish | Cavendish
+3 Edward Appleton | Appleton
+3 Martin Ryle | Ryle
+3 Antony Hewish | Hewish
+3 Joan Freeman
+3 Otto Frisch | Frisch
+3 Rudolf Peierls | Peierls
+3 Dennis Gabor | Gabor
+3 Andre Geim | Geim
+3 Konstantin Novoselov | Novoselov
+3 David Thouless | Thouless
+3 Michael Kosterlitz | Kosterlitz
+3 Duncan Haldane | Haldane
+*3 John Bell | John Stewart Bell
+
+## Name a subatomic particle
+topic: Particles
+1 Proton
+1 Neutron
+1 Electron
+2 Photon
+2 Positron | antielectron
+2 Neutrino | electron neutrino | muon neutrino | tau neutrino
+2 Muon
+2 Quark | up quark | down quark
+3 Strange quark
+3 Charm quark
+3 Bottom quark | beauty quark
+3 Top quark | truth quark
+2 Gluon
+2 Higgs boson | Higgs
+2 W boson
+2 Z boson
+2 Tau | tau lepton | tauon
+2 Pion | pi meson
+2 Kaon | K meson
+3 Eta meson | eta
+3 Rho meson | rho
+3 Omega baryon | omega minus
+3 Lambda baryon | lambda
+3 Sigma baryon | sigma
+3 Xi baryon | xi | cascade
+3 Delta baryon | delta
+3 J/psi | J/psi meson
+3 Upsilon meson | upsilon
+3 D meson
+3 B meson
+2 Antiproton
+2 Antineutron
+3 Graviton     # predicted, not yet seen
+3 Deuteron
+3 Alpha particle | alpha
+3 Triton
+3 Helion
+*3 Pentaquark
+3 Tetraquark
+3 Phi meson | phi
+
+## Name a particle physics or neutrino experiment outside CERN
+topic: Particles
+1 Super-Kamiokande | Super-K
+1 IceCube
+2 SNO | Sudbury Neutrino Observatory | SNO+
+2 KamLAND
+2 Daya Bay
+1 DUNE | Deep Underground Neutrino Experiment
+2 T2K
+2 NOvA
+3 MINOS
+2 Belle | Belle II
+2 BaBar
+2 CDF
+3 D0 | DZero
+3 BESIII
+2 STAR
+3 PHENIX
+2 KATRIN
+3 GERDA
+3 LEGEND
+3 Borexino
+2 XENONnT | XENON
+2 LUX-ZEPLIN | LZ | LUX
+3 PandaX
+3 CUORE
+3 EXO-200 | nEXO
+3 MicroBooNE
+2 Muon g-2 | g-2
+3 Mu2e
+3 MEG
+3 Hyper-Kamiokande | Hyper-K
+3 JUNO
+3 Homestake
+3 KARMEN
+*3 LSND
+3 Kamiokande
+3 SuperCDMS | CDMS
+3 DarkSide
+3 MAJORANA Demonstrator | MAJORANA
+3 SNOLAB
+
+## Name a research reactor (past or present)
+topic: Reactors
+1 Chicago Pile-1 | CP-1 | Chicago Pile
+2 X-10 Graphite Reactor | X-10
+2 B Reactor | Hanford B
+2 EBR-I | Experimental Breeder Reactor I
+3 EBR-II
+2 GLEEP
+3 BEPO
+3 DIDO
+3 PLUTO
+2 Dounreay Fast Reactor | DFR
+3 Prototype Fast Reactor | PFR
+2 HFIR | High Flux Isotope Reactor
+2 HFR Petten | High Flux Reactor
+1 ILL reactor | Institut Laue-Langevin | ILL
+2 FRM II | Heinz Maier-Leibnitz
+2 OPAL
+3 MURR
+3 NBSR
+2 Advanced Test Reactor | ATR
+2 Jules Horowitz Reactor | JHR
+2 BR2
+3 SAFARI-1
+2 NRU
+3 NRX
+3 ZEEP
+3 Osiris
+3 Orphée | Orphee
+3 CONSORT
+3 JASON
+3 HANARO
+3 JRR-3
+3 KUR | Kyoto University Reactor
+3 CARR
+3 Dhruva
+3 CIRUS
+3 Apsara
+3 Molten-Salt Reactor Experiment | MSRE
+*3 Clementine
+3 Obninsk AM-1 | AM-1 | Obninsk
+3 Windscale Piles | Windscale Pile
+3 Zephyr
+3 Jezebel
+3 Godiva
+
+## Name a country that is a member or associate member of CERN (2025)
+topic: Labs
+1 Switzerland
+1 France
+1 United Kingdom | UK | Britain | Great Britain
+1 Germany
+1 Italy
+2 Spain
+2 Netherlands | Holland
+2 Belgium
+2 Austria
+2 Denmark
+2 Norway
+2 Sweden
+2 Finland
+2 Greece
+2 Portugal
+2 Poland
+2 Czech Republic | Czechia
+2 Hungary
+3 Slovakia
+3 Bulgaria
+2 Israel
+3 Romania
+3 Serbia
+3 Estonia
+3 Slovenia
+3 Cyprus
+3 Croatia
+2 India
+3 Latvia
+3 Lithuania
+3 Pakistan
+3 Turkey | Türkiye | Turkiye
+2 Ukraine
+*3 Brazil
+
+## Name a nuclear weapons test site
+topic: History
+1 Nevada Test Site | Nevada | Nevada National Security Site
+1 Bikini Atoll | Bikini
+2 Enewetak | Eniwetok
+1 Trinity | Alamogordo | White Sands
+2 Semipalatinsk | Polygon
+2 Novaya Zemlya
+2 Maralinga
+3 Emu Field
+3 Monte Bello Islands | Montebello
+2 Christmas Island | Kiritimati
+3 Malden Island
+3 Johnston Atoll | Johnston Island
+2 Moruroa | Mururoa
+3 Fangataufa
+3 Reggane
+3 In Ekker
+2 Lop Nur
+2 Pokhran
+3 Chagai
+2 Punggye-ri
+3 Amchitka
+3 Totskoye
+3 Kapustin Yar
+*3 Salmon site | Tatum Salt Dome
+3 Project Gnome | Carlsbad
+3 Project Gasbuggy | Gasbuggy
+3 Rulison
+3 Rio Blanco
+
+## Name a medical imaging or radiotherapy technique
+topic: Medicine
+1 X-ray | radiography
+1 CT scan | CT | computed tomography
+1 PET scan | PET | positron emission tomography
+2 SPECT
+2 Fluoroscopy
+2 Mammography
+2 DEXA | DXA | bone densitometry
+2 Angiography
+1 Radiotherapy | external beam radiotherapy
+2 Brachytherapy
+2 IMRT | intensity-modulated radiotherapy
+3 VMAT
+2 Proton therapy | proton beam therapy
+3 Carbon ion therapy | heavy ion therapy
+2 Gamma Knife
+3 CyberKnife
+3 Tomotherapy
+3 SABR | SBRT | stereotactic radiotherapy
+3 Total body irradiation | TBI
+2 Radioiodine therapy | radioactive iodine
+3 Lutetium-177 PSMA | Lu-177 PSMA | Pluvicto
+3 Radium-223 therapy | Xofigo
+3 SIRT | TARE | selective internal radiation therapy
+*3 BNCT | boron neutron capture therapy
+3 FLASH radiotherapy | FLASH
+2 Bone scan | bone scintigraphy
+3 MUGA scan | MUGA
+3 DaTscan
+3 Cone beam CT | CBCT
+3 PET-CT
+3 PET-MRI
+
+## Name a nuclear-powered ship or submarine outside the Royal Navy
+topic: Vessels
+1 USS Nautilus | Nautilus
+2 NS Savannah | Savannah
+2 Lenin
+2 Otto Hahn
+2 Mutsu
+2 Arktika
+3 Sibir
+3 Rossiya
+3 Sovetskiy Soyuz
+3 Yamal
+2 50 Let Pobedy | 50 Years of Victory
+3 Taymyr
+3 Vaygach
+3 Sevmorput
+3 Ural
+2 Akademik Lomonosov
+2 USS Enterprise | Enterprise
+2 USS Nimitz | Nimitz
+2 USS Gerald R. Ford | Gerald R. Ford | Gerald Ford
+3 USS Long Beach | Long Beach
+2 Charles de Gaulle
+3 Le Redoutable
+3 Le Triomphant
+2 K-19
+2 Kursk
+3 INS Arihant | Arihant
+3 USS Seawolf | Seawolf
+3 USS Triton | Triton
+2 USS Thresher | Thresher
+3 USS Scorpion | Scorpion
+3 USS Ohio | Ohio
+*3 K-278 Komsomolets | Komsomolets
+3 Typhoon | Akula
+3 USS Virginia | Virginia
+
+## Name a famous experiment in the history of physics
+topic: History
+1 Geiger-Marsden experiment | gold foil experiment | Rutherford scattering
+1 Michelson-Morley experiment | Michelson-Morley
+1 Double-slit experiment | Young's double slit
+1 Millikan oil drop experiment | oil drop
+2 Stern-Gerlach experiment | Stern-Gerlach
+2 Cavendish experiment
+2 Davisson-Germer experiment | Davisson-Germer
+2 Compton scattering | Compton experiment
+2 Photoelectric effect experiment | photoelectric effect
+2 Franck-Hertz experiment | Franck-Hertz
+2 Wu experiment | parity violation
+1 Chicago Pile-1 | first chain reaction
+2 Cockcroft-Walton experiment | splitting the atom
+2 Discovery of the neutron | Chadwick's experiment
+3 Rutherford's transmutation of nitrogen
+2 Eddington eclipse experiment | 1919 eclipse
+3 Pound-Rebka experiment | Pound-Rebka
+3 Hafele-Keating experiment | Hafele-Keating
+2 Cowan-Reines neutrino experiment | Cowan-Reines
+3 Aspect experiment | Bell test
+3 Fizeau experiment
+2 Foucault pendulum
+2 Thomson's cathode ray experiment | cathode ray tube
+3 Hess's balloon flights | cosmic ray discovery
+3 Lamb shift experiment | Lamb-Retherford
+3 Mössbauer experiment | Mossbauer
+3 Homestake experiment | Homestake
+2 Discovery of gravitational waves | LIGO detection
+2 Discovery of the Higgs boson | Higgs discovery
+*3 Discovery of fission | Hahn-Strassmann experiment
+3 Becquerel's discovery of radioactivity
+3 Röntgen's discovery of X-rays | Rontgen
+
+## Name a quantum number or conserved quantity
+topic: Physics
+1 Energy
+1 Momentum | linear momentum
+1 Electric charge | charge
+1 Angular momentum
+1 Spin
+2 Parity
+2 Baryon number
+2 Lepton number
+2 Isospin | isotopic spin
+2 Strangeness
+3 Charm | charm number
+3 Bottomness | beauty
+3 Topness | truth
+2 Colour charge | color charge | colour
+3 Hypercharge
+3 Weak isospin
+2 Principal quantum number | n
+2 Orbital angular momentum quantum number | azimuthal quantum number | l
+2 Magnetic quantum number | m
+3 Spin projection | spin quantum number | ms
+3 Total angular momentum | j
+3 C-parity | charge conjugation
+*3 G-parity
+3 CPT
+3 Electron lepton number
+3 Muon lepton number
+3 Tau lepton number
+3 Mass-energy | mass
+3 K quantum number | projection on the symmetry axis
+
+## Name a word beginning with "radio"
+topic: Words
+1 Radioactive
+1 Radiotherapy
+1 Radiology
+2 Radiograph | radiography
+2 Radionuclide
+2 Radioisotope
+2 Radiocarbon
+3 Radiolysis
+2 Radiometric
+2 Radiochemistry
+2 Radiobiology
+2 Radiopharmaceutical
+3 Radiosensitive
+3 Radioresistant
+3 Radiolabel | radiolabelled
+3 Radiotracer
+3 Radiogenic
+3 Radiosurgery
+3 Radioluminescence
+3 Radiometer
+3 Radiotoxic | radiotoxicity
+3 Radiophobia
+2 Radiologist
+2 Radiographer
+3 Radioligand
+3 Radiomics
+*3 Radioembolisation | radioembolization
+3 Radioprotection
+3 Radiosonde
+3 Radiotelescope | radio telescope
+3 Radiolucent
+3 Radiopaque
+3 Radioactivity
+3 Radiodermatitis
+3 Radioimmunoassay
+
+## Name an everyday thing or product that is (or was) radioactive
+topic: Everyday
+1 Bananas | banana
+1 Smoke detector | smoke alarm
+2 Brazil nuts
+2 Granite | granite worktops
+2 Radium watch dials | luminous watch | radium paint
+2 Tritium exit signs | exit sign
+2 Tritium watches | tritium keyring
+2 Uranium glass | vaseline glass
+2 Fiestaware | uranium glaze | orange tableware
+3 Thorium gas mantles | gas mantle | camping lantern mantle
+3 Thoriated welding rods | thoriated tungsten
+3 Thoriated camera lenses | camera lens
+2 Potassium salt substitute | LoSalt | potassium chloride
+3 Potash fertiliser | fertiliser | fertilizer
+2 Cigarettes | tobacco
+2 The human body | people | you
+3 Coal ash | fly ash
+3 Kitty litter | cat litter
+2 Radon in houses | radon
+3 Bricks | concrete
+3 Radithor
+3 Revigator
+*3 Spinthariscope
+3 Gilbert U-238 Atomic Energy Lab
+3 Anti-static brush | static eliminator
+3 Dental porcelain
+3 Old compasses | compass dial
+2 Potatoes
+3 Lima beans
+3 Beer
+3 Radium toothpaste | Doramad
+
+## Name a piece of equipment you'd find in a nuclear physics lab
+topic: Lab
+1 Oscilloscope
+1 Geiger counter
+2 Multichannel analyser | MCA | multichannel analyzer
+2 Preamplifier | preamp
+2 Shaping amplifier | spectroscopy amplifier | amplifier
+2 Discriminator | constant fraction discriminator | CFD
+3 Coincidence unit
+2 TDC | time-to-digital converter
+2 ADC | analogue-to-digital converter
+3 QDC
+2 Digitiser | digitizer
+2 NIM crate | NIM bin | NIM
+2 VME crate | VME
+1 High-voltage supply | HV supply | power supply
+2 Dewar | liquid nitrogen dewar
+2 Glovebox | glove box
+2 Fume cupboard | fume hood
+3 Hot cell
+2 Lead castle | lead shielding | lead bricks
+2 Calibration source | check source | source
+2 Vacuum pump | roughing pump
+3 Turbomolecular pump | turbo pump
+3 Pulse generator | pulser
+3 Logic fan-in/fan-out | fan-in fan-out
+3 Scaler
+3 Gate generator
+3 Delay unit | delay box
+2 Contamination monitor
+2 Dose rate meter | survey meter
+2 Photomultiplier tube | PMT
+*3 Timing filter amplifier | TFA
+3 Faraday cup
+3 Cryostat
+2 Scintillation detector | scintillator
+2 Germanium detector | HPGe
+
+## Name a piece of software used in nuclear physics or engineering
+topic: Lab
+1 ROOT
+1 Geant4 | GEANT
+1 MCNP
+2 FLUKA
+2 PHITS
+2 SRIM | TRIM
+2 TALYS
+3 NuShellX
+3 KSHELL
+3 RadWare | gf3 | escl8r
+2 LISE++ | LISE
+3 PACE4 | PACE
+2 OpenMC
+2 Serpent
+2 SCALE
+3 WIMS
+2 FISPACT
+2 ORIGEN
+3 NJOY
+3 EMPIRE
+3 Fresco
+3 DWUCK
+3 Ptolemy
+3 MAD-X
+3 G4beamline
+1 Python
+2 Fortran
+2 MATLAB
+3 NPTool
+3 GRSISort
+3 MIDAS
+3 EPICS
+2 Jupyter
+2 C++
+3 GEF
+3 CASCADE
+3 SPECTER
+*3 TRACE
+3 OpenFOAM
+3 RELAP
+
+## Name a nuclear data library, database or evaluation
+topic: Data
+1 ENDF/B | ENDF
+2 JEFF
+2 JENDL
+2 TENDL
+3 CENDL
+3 ROSFOND
+1 ENSDF
+3 XUNDL
+2 EXFOR
+2 NUBASE
+2 Atomic Mass Evaluation | AME
+2 NuDat
+1 LiveChart | Live Chart of Nuclides
+3 RIPL
+3 IRDFF
+3 EAF | European Activation File
+3 FENDL
+3 BROND
+3 JANIS
+2 Nuclear Wallet Cards
+3 ICRP 107
+3 DDEP
+*3 EGAF | Evaluated Gamma-ray Activation File
+3 IAEA Photonuclear Data Library | photonuclear data library
+3 ESTAR | PSTAR | ASTAR
+2 Nuclear Science References | NSR
+2 KAERI table of nuclides | KAERI
+3 Karlsruhe Nuclide Chart | Karlsruher Nuklidkarte
+3 ATOMKI
+
+## Name a job in the nuclear sector
+topic: Careers
+1 Nuclear engineer
+1 Reactor operator
+1 Nuclear physicist
+2 Health physicist
+2 Radiation Protection Adviser | RPA
+2 Radiation Protection Supervisor | RPS
+2 Safety case engineer | safety case author
+2 Decommissioning engineer
+3 Criticality safety assessor | criticality safety engineer
+2 Radiochemist
+1 Medical physicist
+2 Radiographer | therapeutic radiographer | diagnostic radiographer
+2 Radiologist
+3 Nuclear medicine physician
+3 Dosimetrist
+2 Reactor physicist
+3 Fuel engineer
+2 Materials scientist
+3 NDT technician | non-destructive testing
+2 Nuclear inspector | regulator
+3 Emergency planner
+2 Waste management engineer
+2 Project manager
+3 Control room engineer
+3 Shift manager
+3 Instrumentation technician | C&I engineer
+3 Mechanical engineer
+3 Electrical engineer
+3 Environmental scientist
+3 Security officer | civil nuclear constabulary
+2 Policy analyst
+*3 Thermal hydraulics engineer | thermal hydraulicist
+3 Nuclear chemist
+3 Data scientist
+3 Software engineer
+3 Site inspector
+3 Health and safety adviser
+
+## Name a branch of physics
+topic: Physics
+1 Nuclear physics
+1 Particle physics
+1 Astrophysics
+2 Atomic physics
+2 Condensed matter physics
+2 Cosmology
+2 Optics
+2 Acoustics
+2 Thermodynamics
+2 Electromagnetism
+1 Quantum mechanics | quantum physics
+2 Plasma physics
+2 Biophysics
+2 Geophysics
+1 Medical physics
+3 Mathematical physics
+3 Solid-state physics
+3 Fluid dynamics
+3 Statistical mechanics
+2 High-energy physics
+3 Computational physics
+3 Accelerator physics
+3 Health physics
+3 Reactor physics
+3 Chemical physics
+3 Atmospheric physics
+3 Space physics
+3 Photonics
+2 Relativity
+2 Mechanics | classical mechanics
+*3 Hadron physics
+3 Molecular physics
+3 Materials physics
+3 Quantum field theory
+3 Laser physics
+
+## Name a process or place in the Universe that makes elements
+topic: Astrophysics
+1 Big Bang nucleosynthesis | Big Bang
+1 Supernova | core-collapse supernova
+2 Neutron star merger | kilonova
+1 Nuclear fusion in stars | stars | stellar fusion
+2 r-process | rapid neutron capture
+2 s-process | slow neutron capture
+3 i-process
+3 p-process | gamma process
+3 rp-process | rapid proton capture
+3 νp-process | nu-p process | neutrino-p process
+3 Cosmic-ray spallation | spallation
+2 Proton-proton chain | pp chain
+2 CNO cycle
+2 Triple-alpha process | helium burning
+3 Carbon burning
+3 Neon burning
+3 Oxygen burning
+3 Silicon burning
+2 Type Ia supernova | thermonuclear supernova
+3 AGB stars | asymptotic giant branch
+3 Classical nova | nova
+3 X-ray burst
+3 Alpha process | alpha ladder
+*3 Collapsar
+3 Magnetorotational supernova
+3 Hydrogen burning
+3 Red giant
+3 Wolf-Rayet star
+3 Electron-capture supernova
+
+## Name a chemical element found in the human body
+topic: Elements
+kind: element
+1 O
+1 C
+1 H
+1 N
+1 Ca
+1 P
+1 K
+2 S
+1 Na
+2 Cl
+2 Mg
+1 Fe
+2 Zn
+2 Cu
+2 I
+2 F
+3 Mn
+3 Se
+3 Mo
+3 Co
+3 Cr
+3 B
+3 Si
+3 Ni
+3 V
+3 Li
+3 As
+3 Br
+3 Sr
+3 Rb
+3 Al
+3 Pb
+3 Cd
+*3 Po     # traces, from food and tobacco smoke
+3 Sn
+
+## Name a chemical element found in a smartphone
+topic: Elements
+kind: element
+1 Si
+1 Li
+1 Cu
+1 Au
+2 Ag
+2 Al
+2 Co
+2 Sn
+2 Ni
+2 C
+2 O
+2 Fe
+2 Ga
+2 As
+2 In
+2 Ta
+2 Nd
+3 Dy
+3 Pr
+3 Tb
+3 Gd
+3 Eu
+3 Y
+3 La
+3 Ce
+3 Mn
+3 Pd
+3 Pt
+3 Ge
+3 Sb
+3 Bi
+3 Zn
+3 Hf
+3 W
+3 Ti
+3 Mg
+3 K
+3 Br
+*3 Ru
+3 Pb
+
+## Name an element first discovered or made in the 20th century
+topic: Elements
+kind: element
+3 Eu     # 1901
+3 Lu     # 1907
+3 Pa     # 1913 (Pa-234), 1917 (Pa-231)
+3 Hf     # 1923
+3 Re     # 1925
+1 Tc     # 1937, the first element made artificially
+2 Fr     # 1939, by Marguerite Perey
+2 At     # 1940
+1 Np     # 1940
+1 Pu     # 1940
+2 Am     # 1944
+2 Cm     # 1944
+2 Pm     # 1945
+2 Bk     # 1949
+2 Cf     # 1950
+2 Es     # 1952, in debris from the first hydrogen bomb test
+2 Fm     # 1952
+3 Md     # 1955
+3 No     # 1958 to 1966
+3 Lr     # 1961
+3 Rf     # 1964 to 1969
+3 Db     # 1967 to 1970
+3 Sg     # 1974
+3 Bh     # 1981
+3 Mt     # 1982
+3 Hs     # 1984
+3 Ds     # 1994
+3 Rg     # 1994
+*3 Cn     # 1996
+
+## Name a nuclear acronym (say what it stands for if you like)
+topic: Words
+1 ALARP     # as low as reasonably practicable
+2 ALARA     # as low as reasonably achievable
+1 IAEA     # International Atomic Energy Agency
+1 NPT     # Treaty on the Non-Proliferation of Nuclear Weapons
+2 LOCA     # loss-of-coolant accident
+1 SCRAM     # emergency shutdown of a reactor
+2 ECCS     # emergency core cooling system
+2 INES     # International Nuclear and Radiological Event Scale
+2 HEU     # highly enriched uranium
+2 LEU     # low-enriched uranium
+2 HALEU     # high-assay low-enriched uranium
+1 MOX     # mixed oxide fuel
+1 SMR     # small modular reactor
+2 AMR     # advanced modular reactor
+1 ONR     # Office for Nuclear Regulation
+1 NDA     # Nuclear Decommissioning Authority
+1 UKAEA     # UK Atomic Energy Authority
+2 RPA     # Radiation Protection Adviser
+3 RPS     # Radiation Protection Supervisor
+2 IRR17     # Ionising Radiations Regulations 2017
+3 REPPIR     # Radiation (Emergency Preparedness and Public Information) Regulations
+3 BNFL     # British Nuclear Fuels Limited
+3 CEGB     # Central Electricity Generating Board
+2 ILW     # intermediate level waste
+2 LLW     # low level waste
+2 HLW     # high level waste
+3 VLLW     # very low level waste
+2 GDF     # geological disposal facility
+3 DBA     # design basis accident
+3 PSA     # probabilistic safety assessment
+3 SAPs     # Safety Assessment Principles
+3 NNL     # National Nuclear Laboratory
+2 PWR     # pressurised water reactor
+2 AGR     # advanced gas-cooled reactor
+3 CTBT     # Comprehensive Nuclear-Test-Ban Treaty
+2 EPR     # European (or Evolutionary) Power Reactor
+*3 DNB     # departure from nucleate boiling
+3 SNF     # spent nuclear fuel
+3 TRISO     # tristructural isotropic fuel
+
+## Name a country that has mined uranium (past or present)
+topic: Fuel
+1 Kazakhstan
+1 Canada
+1 Australia
+2 Namibia
+2 Uzbekistan
+2 Russia
+2 Niger
+2 China
+3 India
+3 Ukraine
+2 South Africa
+2 United States | USA | US | America
+3 Iran
+3 Pakistan
+3 Brazil
+3 Czech Republic | Czechia
+3 Romania
+3 Malawi
+3 Gabon     # also home of the Oklo natural reactors
+3 Germany     # Wismut, in the former East Germany
+2 France
+2 Democratic Republic of the Congo | DR Congo | DRC | Congo     # Shinkolobwe supplied the Manhattan Project
+3 Bulgaria
+3 Hungary
+3 Portugal
+3 Spain
+3 Argentina
+3 Tajikistan
+3 Kyrgyzstan
+3 Mongolia
+*3 Sweden     # Ranstad, in the 1960s
+3 Estonia     # Sillamäe, in Soviet times
+
+## Name a radioactive isotope used in industry
+topic: Industry
+kind: nuclide
+1 Co-60     # sterilisation, food irradiation, radiography
+1 Ir-192     # industrial radiography
+1 Cs-137     # level, density and thickness gauges
+1 Am-241     # smoke detectors, moisture gauges (with beryllium)
+2 Se-75     # radiography
+2 Kr-85     # thickness gauges
+2 Sr-90     # thickness gauges, RTGs
+2 Pm-147     # thickness gauges, luminous paint
+2 Ni-63     # electron capture detectors in gas chromatographs
+1 H-3     # exit signs, luminous dials
+2 Cf-252     # neutron sources, coal and cement analysers
+3 Tm-170     # portable radiography
+3 Yb-169     # radiography of thin sections
+3 Fe-55     # X-ray fluorescence
+3 Cd-109     # X-ray fluorescence
+3 Ba-133     # calibration, level gauges
+3 Na-22     # positron sources
+3 Co-57     # Mössbauer sources, calibration
+2 Po-210     # anti-static devices
+3 Ra-226     # old luminous paint and gauges
+2 C-14     # tracers
+3 Tl-204     # thickness gauges
+3 Sc-46     # tracer in oil refining
+3 Br-82     # leak and flow tracer
+3 Na-24     # leak and flow tracer
+3 Au-198     # sediment tracer
+*3 Ar-41     # gas flow tracer
+3 Pu-238     # radioisotope power sources
+3 Gd-153     # bone densitometers and calibration
+
+## Name a radionuclide in one of the natural decay chains (from U-238, U-235 or Th-232)
+topic: Decay
+kind: nuclide
+1 U-238
+1 U-235
+2 Th-234
+3 Pa-234m | Pa-234
+2 U-234
+2 Th-230
+1 Ra-226
+1 Rn-222
+2 Po-218
+2 Pb-214
+2 Bi-214
+2 Po-214
+2 Pb-210
+3 Bi-210
+1 Po-210
+1 Th-232
+2 Ra-228
+3 Ac-228
+2 Th-228
+2 Ra-224
+2 Rn-220     # thoron
+3 Po-216
+2 Pb-212
+3 Bi-212
+3 Po-212
+3 Tl-208
+3 Th-231
+2 Pa-231
+2 Ac-227
+3 Th-227
+3 Fr-223
+2 Ra-223
+3 Rn-219
+3 Po-215
+3 Pb-211
+3 Bi-211
+3 Tl-207
+3 At-218
+*3 Tl-210
+3 Hg-206
+3 At-219
+
+## Name an analysis technique that uses radiation or particle beams
+topic: Techniques
+1 Gamma-ray spectroscopy | gamma spectroscopy
+2 Alpha spectroscopy
+2 X-ray fluorescence | XRF
+1 X-ray diffraction | XRD
+2 Neutron activation analysis | NAA
+2 PIXE | particle-induced X-ray emission
+3 Rutherford backscattering | RBS
+3 ERDA | elastic recoil detection
+3 Nuclear reaction analysis | NRA
+2 Accelerator mass spectrometry | AMS
+3 Secondary ion mass spectrometry | SIMS
+2 Mössbauer spectroscopy | Mossbauer
+3 Electron spin resonance | ESR | EPR
+2 Neutron diffraction
+2 Small-angle neutron scattering | SANS
+3 Small-angle X-ray scattering | SAXS
+3 X-ray photoelectron spectroscopy | XPS
+3 Auger electron spectroscopy | AES
+3 EXAFS
+3 XANES
+3 Muon spin rotation | muSR | μSR
+3 Positron annihilation spectroscopy | PAS
+3 Neutron radiography | neutron imaging
+2 X-ray tomography | micro-CT
+*3 Prompt gamma activation analysis | PGAA
+2 Electron microscopy | TEM | SEM
+3 EDX | energy-dispersive X-ray spectroscopy
+3 Neutron reflectometry
+3 Inelastic neutron scattering
+3 Muon tomography | muography
+
+## Name a physics prize or medal
+topic: People
+1 Nobel Prize
+2 Wolf Prize
+2 Breakthrough Prize
+2 Dirac Medal
+2 Rutherford Medal and Prize | Rutherford Medal
+2 James Chadwick Medal and Prize | Chadwick Medal
+3 Lise Meitner Prize
+2 Enrico Fermi Award | Fermi Award
+3 Ernest Orlando Lawrence Award | Lawrence Award
+3 Tom W. Bonner Prize | Bonner Prize
+3 Sakurai Prize
+2 Max Planck Medal
+2 Copley Medal
+3 Royal Medal
+3 Hughes Medal
+3 Rumford Medal
+2 Kavli Prize
+3 Shaw Prize
+3 Crafoord Prize
+3 Oskar Klein Medal
+3 Boltzmann Medal
+2 Isaac Newton Medal and Prize | Isaac Newton Medal
+3 Faraday Medal
+3 Bragg Medal
+3 Dannie Heineman Prize
+2 Albert Einstein Medal | Einstein Medal
+3 Matteucci Medal
+3 Lorentz Medal
+3 Hans Bethe Prize
+*3 Bruno Pontecorvo Prize | Pontecorvo Prize
+3 Glenn T. Seaborg Medal | Seaborg Award
+
+## Name a health effect of radiation exposure
+topic: Protection
+1 Cancer
+1 Leukaemia | leukemia
+1 Acute radiation syndrome | radiation sickness | ARS
+2 Cataracts
+2 Thyroid cancer
+2 Skin burns | radiation burns | erythema
+2 Hair loss | epilation
+2 Sterility | infertility
+2 Birth defects | teratogenic effects
+3 Heritable effects | genetic effects
+3 Radiation pneumonitis
+3 Fibrosis
+3 Radiation dermatitis | radiodermatitis
+2 Bone marrow failure | bone marrow syndrome
+3 Gastrointestinal syndrome | GI syndrome
+3 Central nervous system syndrome | CNS syndrome
+2 Lung cancer
+3 Bone cancer | osteosarcoma
+3 Radium jaw | osteonecrosis
+3 Cardiovascular disease | heart disease
+1 Nausea | vomiting
+2 Fatigue
+3 Desquamation | skin peeling
+3 Lymphopenia
+3 Mucositis
+*3 Xerostomia | dry mouth
+3 Microcephaly
+3 Radiation proctitis
+3 Radiation cystitis
+3 Shortened life expectancy
+
+## Name a property of a nucleus or nuclear state that you can measure
+topic: Nuclei
+1 Half-life
+1 Mass
+1 Binding energy
+2 Cross section
+2 Q-value
+1 Spin
+2 Parity
+2 Magnetic dipole moment | magnetic moment
+2 Electric quadrupole moment | quadrupole moment
+2 Charge radius | radius
+3 Mass excess
+3 Decay constant
+2 Branching ratio
+2 Lifetime
+2 Excitation energy
+3 Level density
+3 Spectroscopic factor
+3 B(E2) | reduced transition probability
+3 Deformation | deformation parameter | beta2
+2 Separation energy | neutron separation energy | proton separation energy
+3 Neutron skin | neutron skin thickness
+3 Isotope shift
+3 g-factor
+3 Mixing ratio | multipole mixing ratio
+*3 Internal conversion coefficient
+3 Angular distribution
+2 Fission yield
+2 Activity
+3 Specific activity
+2 Abundance | isotopic abundance
+3 Decay energy
+3 Moment of inertia
+
+## Name a particle or quasiparticle whose name ends in "-on"
+topic: Particles
+1 Electron
+1 Proton
+1 Neutron
+1 Photon
+2 Gluon
+2 Muon
+2 Pion
+2 Kaon
+2 Baryon
+2 Meson
+2 Lepton
+2 Hadron
+2 Fermion
+2 Boson
+2 Nucleon
+2 Positron
+3 Hyperon
+2 Graviton
+3 Tachyon
+3 Phonon
+3 Magnon
+3 Plasmon
+3 Polaron
+3 Exciton
+3 Roton
+3 Axion
+3 Preon
+3 Anyon
+3 Skyrmion
+3 Soliton
+3 Instanton
+3 Inflaton
+3 Dyon
+3 Polariton
+*3 Majoron
+3 Tauon
+3 Dilaton
+3 Fluxon
+
+## Name a company developing fusion energy
+topic: Fusion
+1 Commonwealth Fusion Systems | CFS
+1 Tokamak Energy
+2 TAE Technologies | TAE
+2 Helion | Helion Energy
+2 General Fusion
+2 First Light Fusion
+3 Zap Energy
+3 Type One Energy
+3 Thea Energy
+3 Proxima Fusion
+3 Marvel Fusion
+3 Focused Energy
+3 Xcimer Energy | Xcimer
+3 Pacific Fusion
+3 Realta Fusion | Realta
+3 Novatron Fusion | Novatron
+3 Renaissance Fusion
+3 Gauss Fusion
+3 Energy Singularity
+3 Kyoto Fusioneering
+3 Helical Fusion
+3 Avalanche Energy
+3 HB11 Energy | HB11
+3 Astral Systems
+3 OpenStar Technologies | OpenStar
+*3 Startorus Fusion
+3 LPPFusion
+3 Fuse Energy | Fuse
+3 NearStar Fusion
+3 SHINE Technologies | SHINE
+
+## Name a company in the nuclear fission industry
+topic: Industry
+1 EDF | EDF Energy | Électricité de France
+1 Westinghouse
+1 Rolls-Royce SMR | Rolls-Royce
+2 Framatome | Areva
+2 Orano
+2 Cameco
+2 Kazatomprom
+1 Rosatom
+2 Urenco
+2 GE Vernova Hitachi | GE Hitachi | GE
+2 Mitsubishi Heavy Industries | MHI
+3 Toshiba
+3 KEPCO | KHNP | Korea Hydro & Nuclear Power
+2 CGN | China General Nuclear
+3 CNNC | China National Nuclear Corporation
+2 NuScale
+2 TerraPower
+2 X-energy
+2 Holtec
+3 Bruce Power
+3 Ontario Power Generation | OPG
+3 Vattenfall
+3 Fortum
+3 Constellation | Exelon
+3 Duke Energy
+3 Southern Company
+2 Babcock | Babcock International
+3 BWXT | BWX Technologies
+3 Jacobs
+3 AtkinsRéalis | SNC-Lavalin | Atkins
+3 Amentum
+3 Cavendish Nuclear
+3 Kairos Power
+3 Oklo
+3 newcleo
+*3 Moltex Energy | Moltex
+3 Centrus Energy | Centrus
+3 Silex Systems | Silex
+3 Last Energy
+3 Nuclear Restoration Services | Magnox Ltd
+
+## Name a US state that has had a commercial nuclear power station
 topic: Power stations
-1 Sellafield | Windscale
-1 Harwell
-2 Culham
-2 Aldermaston | AWE Aldermaston
-2 Capenhurst
-2 Springfields
-2 Dounreay
-2 Drigg | LLWR
-3 Winfrith
-3 Burghfield
-*3 Risley     # the UKAEA's northern headquarters, near Warrington
-3 Daresbury
-3 Amersham
-3 Faslane
-3 Devonport
-3 Rosyth
-3 Barrow-in-Furness | Barrow
-3 Raynesway | Rolls-Royce Raynesway | Derby
-3 Rutherford Appleton Laboratory | RAL
-3 Coulport
-3 Lillyhall | Workington
-3 Windscale Piles | Windscale piles
+1 Illinois
+1 Pennsylvania
+2 Alabama
+2 Arizona
+3 Arkansas
+1 California
+2 Connecticut
+2 Florida
+2 Georgia
+3 Kansas
+3 Louisiana
+2 Maryland
+2 Michigan
+3 Minnesota
+3 Mississippi
+3 Missouri
+3 Nebraska
+2 New Hampshire
+2 New Jersey
+1 New York
+2 North Carolina
+2 Ohio
+2 South Carolina
+1 Tennessee
+1 Texas
+2 Virginia
+2 Washington
+3 Wisconsin
+3 Massachusetts
+3 Vermont
+3 Maine
+3 Oregon
+3 Colorado
+*3 Iowa
+
+## Name a US national laboratory or Department of Energy nuclear site
+topic: Labs
+1 Los Alamos | Los Alamos National Laboratory | LANL
+1 Oak Ridge | Oak Ridge National Laboratory | ORNL
+2 Lawrence Livermore | LLNL | Livermore
+2 Sandia
+2 Argonne
+2 Brookhaven
+1 Fermilab
+2 SLAC
+2 Lawrence Berkeley | Berkeley Lab | LBNL
+2 Idaho National Laboratory | INL
+2 Pacific Northwest | PNNL
+2 Savannah River
+3 NREL
+2 Jefferson Lab | JLab
+2 Princeton Plasma Physics Laboratory | PPPL
+3 Ames
+3 NETL
+1 Hanford
+2 Nevada National Security Site | Nevada Test Site
+3 Pantex
+2 Y-12
+3 Kansas City National Security Campus | Kansas City Plant
+2 WIPP | Waste Isolation Pilot Plant
+3 Rocky Flats
+3 Fernald
+3 Paducah
+3 Portsmouth | Piketon
+*3 Mound
+3 Bettis
+3 Knolls
+3 West Valley
+3 Moab
+
+## Name a physical constant
+topic: Physics
+1 Speed of light | c
+1 Planck constant | Planck's constant | h
+1 Gravitational constant | G | Newton's constant
+1 Avogadro constant | Avogadro's number
+1 Boltzmann constant | k
+1 Elementary charge | charge of the electron | e
+2 Electron mass
+2 Proton mass
+2 Neutron mass
+2 Fine-structure constant | alpha
+2 Rydberg constant
+2 Bohr radius
+3 Bohr magneton
+3 Nuclear magneton
+2 Vacuum permittivity | permittivity of free space | epsilon zero
+2 Vacuum permeability | permeability of free space | mu zero
+3 Faraday constant
+2 Gas constant | molar gas constant | R
+2 Stefan-Boltzmann constant
+3 Wien's displacement constant | Wien constant
+3 Compton wavelength
+3 Classical electron radius
+2 Atomic mass unit | unified atomic mass unit | dalton
+3 Fermi coupling constant | Fermi constant
+3 Josephson constant
+3 von Klitzing constant
+3 Magnetic flux quantum
+3 Hartree energy
+*3 Loschmidt constant
+3 Weinberg angle | weak mixing angle
+3 Strong coupling constant | alpha s
+2 Hubble constant
+2 Reduced Planck constant | h-bar | hbar
+
+## Name an SI unit (base or derived)
+topic: Physics
+1 Metre | meter | m
+1 Kilogram | kg
+1 Second | s
+1 Ampere | amp
+1 Kelvin
+2 Mole
+3 Candela
+2 Newton
+1 Joule
+1 Watt
+2 Pascal
+2 Hertz
+2 Coulomb
+1 Volt
+2 Ohm
+3 Farad
+3 Siemens
+3 Weber
+2 Tesla
+3 Henry
+2 Degree Celsius | Celsius
+3 Lumen
+3 Lux
+2 Becquerel
+2 Gray
+2 Sievert
+*3 Katal
+3 Radian
+3 Steradian
+
+## Name a specific particle accelerator (past, present or planned)
+topic: Accelerators
+1 Large Hadron Collider | LHC
+2 LEP | Large Electron-Positron Collider
+2 SPS | Super Proton Synchrotron
+3 PS | Proton Synchrotron
+2 Tevatron
+2 RHIC | Relativistic Heavy Ion Collider
+3 HERA
+3 SLC | SLAC Linear Collider
+3 PEP-II
+3 KEKB | SuperKEKB
+3 BEPC | BEPCII
+3 CESR
+3 DAFNE | DAΦNE
+2 ISIS
+1 Diamond Light Source | Diamond
+2 ESRF
+3 APS | Advanced Photon Source
+3 SPring-8
+3 PETRA
+3 FLASH
+2 European XFEL
+2 LCLS
+3 CEBAF
+2 FRIB
+2 GANIL
+2 ISOLDE
+2 RIBF | RIKEN RI Beam Factory
+2 FAIR | SIS100
+3 UNILAC
+3 ATLAS at Argonne
+3 J-PARC
+2 Spallation Neutron Source | SNS
+2 European Spallation Source | ESS
+2 TRIUMF
+3 HIPA | PSI proton accelerator
+3 Cosmotron
+3 Bevatron
+3 AGS | Alternating Gradient Synchrotron
+3 MAMI
+2 Electron-Ion Collider | EIC
+2 Future Circular Collider | FCC
+2 International Linear Collider | ILC
+3 CLIC
+3 NICA
+3 Nuclotron
+3 Linac4
+*3 ELENA
+3 Antiproton Decelerator | AD
+3 Jyväskylä K130 | JYFL cyclotron
+3 ALICE (Daresbury)
+
+## Name a material used for radiation shielding
+topic: Protection
+1 Lead
+1 Concrete
+1 Water
+2 Steel
+2 Polyethylene
+3 Borated polyethylene
+2 Tungsten
+3 Depleted uranium
+2 Lead glass
+3 Boron carbide
+2 Cadmium
+3 Paraffin wax | paraffin
+2 Soil | earth
+3 Barite concrete | baryte concrete
+3 Gadolinium
+3 Lithium hydride
+3 Bismuth
+2 Iron
+2 Aluminium | aluminum
+2 Perspex | acrylic | PMMA
+3 Heavy concrete | high-density concrete
+3 Magnetite concrete
+3 Tantalum
+3 Lead rubber | lead apron
+3 Borated water
+*3 Serpentine concrete
+3 Copper
+3 Plastic
+3 Boron
+
+## Name a physicist who worked at the Cavendish Laboratory, Cambridge
+topic: People
+1 Ernest Rutherford | Rutherford
+1 J. J. Thomson | JJ Thomson
+1 James Chadwick | Chadwick
+1 James Clerk Maxwell | Maxwell
+2 Lord Rayleigh | Rayleigh
+2 John Cockcroft | Cockcroft
+2 Ernest Walton | Walton
+2 Lawrence Bragg | Bragg
+2 Francis Aston | Aston
+2 C. T. R. Wilson | CTR Wilson | Charles Wilson
+2 Pyotr Kapitsa | Kapitza | Kapitsa
+2 Patrick Blackett | Blackett
+3 Mark Oliphant | Oliphant
+3 Nevill Mott | Mott
+2 Francis Crick | Crick
+2 James Watson | Watson
+3 Max Perutz | Perutz
+3 John Kendrew | Kendrew
+3 Martin Ryle | Ryle
+3 Antony Hewish | Hewish
+2 Jocelyn Bell Burnell | Bell Burnell
+3 Brian Josephson | Josephson
+3 Charles Barkla | Barkla
+2 Niels Bohr | Bohr
+2 Robert Oppenheimer | Oppenheimer
+3 Edward Appleton | Appleton
+3 Brian Pippard | Pippard
+3 Otto Frisch | Frisch
+*3 Norman Feather | Feather
+3 George Gamow | Gamow
+3 Philip Dee | Dee
+3 Harrie Massey | Massey
+
+## Name a German physicist (past or present)
+topic: People
+1 Albert Einstein | Einstein
+1 Max Planck | Planck
+1 Werner Heisenberg | Heisenberg
+2 Max Born | Born
+1 Wilhelm Röntgen | Rontgen | Roentgen | Röntgen
+2 Heinrich Hertz | Hertz
+2 Arnold Sommerfeld | Sommerfeld
+2 Hans Geiger | Geiger
+3 Walther Bothe | Bothe
+3 James Franck | Franck
+3 Gustav Hertz
+3 Otto Stern | Stern
+3 Hans Jensen | J. Hans D. Jensen | Jensen
+3 Rudolf Mössbauer | Mossbauer | Mössbauer
+3 Max von Laue | von Laue | Laue
+3 Wilhelm Wien | Wien
+3 Ferdinand Braun | Braun
+3 Philipp Lenard | Lenard
+3 Johannes Stark | Stark
+3 Carl Friedrich von Weizsäcker | Weizsacker | Weizsäcker
+2 Gustav Kirchhoff | Kirchhoff
+2 Hermann von Helmholtz | Helmholtz
+2 Georg Ohm | Ohm
+3 Joseph von Fraunhofer | Fraunhofer
+2 Carl Friedrich Gauss | Gauss
+3 Pascual Jordan | Jordan
+3 Klaus von Klitzing | von Klitzing | Klitzing
+3 Wolfgang Ketterle | Ketterle
+3 Theodor Hänsch | Hansch | Hänsch
+3 Herbert Kroemer | Kroemer
+3 Peter Grünberg | Grunberg | Grünberg
+3 Reinhard Genzel | Genzel
+3 Klaus Hasselmann | Hasselmann
+3 Gerd Binnig | Binnig
+3 Horst Störmer | Stormer | Störmer
+2 Hans Bethe | Bethe
+*3 Maria Goeppert Mayer | Goeppert Mayer     # born in Kattowitz, Germany
+3 Emmy Noether | Noether
+2 Otto Hahn | Hahn     # a chemist, but he discovered fission
+3 Fritz Strassmann | Strassmann
+
+## Name a French physicist (past or present)
+topic: People
+1 Marie Curie | Marie Skłodowska-Curie     # Polish-born, worked in France
+1 Pierre Curie
+1 Henri Becquerel | Becquerel
+2 Irène Joliot-Curie | Irene Joliot-Curie
+2 Frédéric Joliot-Curie | Frederic Joliot-Curie | Joliot
+1 André-Marie Ampère | Ampere | Ampère
+2 Charles-Augustin de Coulomb | Coulomb
+2 Augustin-Jean Fresnel | Fresnel
+3 Joseph Fourier | Fourier
+3 Pierre-Simon Laplace | Laplace
+2 Sadi Carnot | Carnot
+2 Léon Foucault | Foucault
+3 Hippolyte Fizeau | Fizeau
+2 Louis de Broglie | de Broglie
+3 Paul Langevin | Langevin
+3 Jean Perrin | Perrin
+3 Gabriel Lippmann | Lippmann
+3 Louis Néel | Neel | Néel
+3 Alfred Kastler | Kastler
+3 Pierre-Gilles de Gennes | de Gennes
+3 Georges Charpak | Charpak
+3 Claude Cohen-Tannoudji | Cohen-Tannoudji
+3 Albert Fert | Fert
+3 Serge Haroche | Haroche
+2 Alain Aspect | Aspect
+3 Gérard Mourou | Gerard Mourou | Mourou
+3 Pierre Agostini | Agostini
+3 Anne L'Huillier | L'Huillier | Lhuillier
+2 Blaise Pascal | Pascal
+3 Joseph Louis Gay-Lussac | Gay-Lussac
+3 Jean-Baptiste Biot | Biot
+3 Félix Savart | Savart
+3 François Arago | Arago
+3 Siméon Denis Poisson | Poisson
+*3 Paul Villard | Villard     # discovered gamma rays in 1900
+3 Marguerite Perey | Perey
+3 Pierre Auger | Auger
+3 Lew Kowarski | Kowarski
+3 Bertrand Goldschmidt | Goldschmidt
+
+## Name an Italian physicist (past or present)
+topic: People
+1 Enrico Fermi | Fermi
+1 Galileo Galilei | Galileo
+1 Alessandro Volta | Volta
+2 Amedeo Avogadro | Avogadro
+2 Guglielmo Marconi | Marconi
+2 Emilio Segrè | Segre | Segrè
+2 Ettore Majorana | Majorana
+2 Bruno Pontecorvo | Pontecorvo
+3 Edoardo Amaldi | Amaldi
+3 Franco Rasetti | Rasetti
+3 Giuseppe Occhialini | Occhialini
+2 Carlo Rubbia | Rubbia
+3 Riccardo Giacconi | Giacconi
+2 Giorgio Parisi | Parisi
+3 Nicola Cabibbo | Cabibbo
+2 Evangelista Torricelli | Torricelli
+2 Luigi Galvani | Galvani
+2 Fabiola Gianotti | Gianotti
+3 Bruno Rossi | Rossi
+3 Gian-Carlo Wick | Wick
+3 Giulio Racah | Racah
+3 Tullio Regge | Regge
+3 Marcello Conversi | Conversi
+3 Ettore Pancini | Pancini
+3 Oreste Piccioni | Piccioni
+3 Gilberto Bernardini | Bernardini
+3 Antonino Zichichi | Zichichi
+3 Luciano Maiani | Maiani
+*3 Orso Mario Corbino | Corbino
+3 Augusto Righi | Righi
+3 Oscar D'Agostino | D'Agostino
+3 Carlo Rovelli | Rovelli
+
+## Name an American physicist (past or present)
+topic: People
+1 Richard Feynman | Feynman
+1 Robert Oppenheimer | J. Robert Oppenheimer | Oppenheimer
+1 Ernest Lawrence | Lawrence
+2 Arthur Compton | Compton
+2 Robert Millikan | Millikan
+2 Albert Michelson | Michelson
+2 Murray Gell-Mann | Gell-Mann
+2 Steven Weinberg | Weinberg
+3 Sheldon Glashow | Glashow
+3 Julian Schwinger | Schwinger
+3 John Bardeen | Bardeen
+3 William Shockley | Shockley
+3 Charles Townes | Townes
+2 Luis Alvarez | Alvarez
+2 Edward Teller | Teller
+2 John Wheeler | Wheeler
+1 Kip Thorne | Thorne
+1 Neil deGrasse Tyson | Tyson
+1 Carl Sagan | Sagan
+2 Maria Goeppert Mayer | Goeppert Mayer
+2 Chien-Shiung Wu | Wu
+2 Isidor Rabi | Rabi
+3 Josiah Willard Gibbs | Gibbs
+3 Joseph Henry | Henry
+2 Benjamin Franklin | Franklin
+3 Carl Anderson | Anderson
+3 Leon Lederman | Lederman
+3 Frederick Reines | Reines
+3 Clyde Cowan | Cowan
+3 Raymond Davis | Ray Davis
+3 Martin Perl | Perl
+3 Burton Richter | Richter
+3 Samuel Ting | Ting
+3 James Cronin | Cronin
+3 Val Fitch | Fitch
+3 Jerome Friedman | Friedman
+3 Henry Kendall | Kendall
+3 David Politzer | Politzer
+2 Frank Wilczek | Wilczek
+2 David Gross | Gross
+3 Barry Barish | Barish
+3 Rainer Weiss | Weiss
+3 Jim Peebles | Peebles
+2 Andrea Ghez | Ghez
+3 John Clauser | Clauser
+*3 Leona Woods | Leona Woods Marshall
+3 Glenn Seaborg | Seaborg     # a chemist who made ten elements
+3 Edwin McMillan | McMillan
+3 Emilio Segrè
+
+## Name a physicist from Russia or the Soviet Union
+topic: People
+1 Lev Landau | Landau
+1 Andrei Sakharov | Sakharov
+2 Pyotr Kapitsa | Kapitza | Kapitsa
+2 Pavel Cherenkov | Cherenkov | Cerenkov
+3 Igor Tamm | Tamm
+3 Ilya Frank | Frank
+1 Igor Kurchatov | Kurchatov
+3 Pyotr Lebedev | Lebedev
+3 Alexander Popov | Popov
+2 George Gamow | Gamow
+2 Georgy Flerov | Flerov
+2 Yuri Oganessian | Oganessian
+3 Nikolay Basov | Basov
+3 Alexander Prokhorov | Prokhorov
+3 Zhores Alferov | Alferov
+3 Vitaly Ginzburg | Ginzburg
+3 Alexei Abrikosov | Abrikosov
+2 Yakov Zeldovich | Zeldovich
+3 Vladimir Veksler | Veksler
+3 Gersh Budker | Budker
+2 Bruno Pontecorvo | Pontecorvo     # Italian-born, moved to the USSR in 1950
+3 Nikolay Bogolyubov | Bogoliubov | Bogolyubov
+3 Vladimir Fock | Fock
+2 Mikhail Lomonosov | Lomonosov
+3 Emil Lenz | Lenz
+3 Yulii Khariton | Khariton
+3 Abram Ioffe | Ioffe
+3 Alexander Friedmann | Friedmann
+3 Arkady Migdal | Migdal
+2 Konstantin Novoselov | Novoselov
+2 Andre Geim | Geim
+3 Rashid Sunyaev | Sunyaev
+3 Lev Artsimovich | Artsimovich
+*3 Konstantin Petrzhak | Petrzhak     # co-discovered spontaneous fission with Flerov
+3 Dmitri Ivanenko | Ivanenko
+3 Isaak Pomeranchuk | Pomeranchuk
+
+## Name a UK body that funds research
+topic: Funding
+1 UKRI | UK Research and Innovation
+1 STFC | Science and Technology Facilities Council
+1 EPSRC | Engineering and Physical Sciences Research Council
+2 MRC | Medical Research Council
+2 NERC | Natural Environment Research Council
+2 BBSRC | Biotechnology and Biological Sciences Research Council
+3 AHRC | Arts and Humanities Research Council
+3 ESRC | Economic and Social Research Council
+2 Innovate UK
+3 Research England
+1 Royal Society
+2 Royal Academy of Engineering
+2 Leverhulme Trust | Leverhulme
+1 Wellcome Trust | Wellcome
+3 Nuffield Foundation
+2 NDA | Nuclear Decommissioning Authority
+3 DESNZ | Department for Energy Security and Net Zero
+3 BEIS
+*3 Royal Commission for the Exhibition of 1851 | 1851 Commission
+3 Carnegie Trust
+2 Cancer Research UK | CRUK
+3 Newton Fund
+3 Dstl | Defence Science and Technology Laboratory
+3 NIHR | National Institute for Health and Care Research
+3 Royal Society of Edinburgh | RSE
+3 ARIA | Advanced Research and Invention Agency
+3 Institute of Physics | IOP
+3 British Academy
+
+## Name a scientific society or professional body
+topic: Careers
+1 Institute of Physics | IOP
+1 Royal Society
+1 Nuclear Institute | NI
+2 Society for Radiological Protection | SRP
+2 IPEM | Institute of Physics and Engineering in Medicine
+3 IChemE | Institution of Chemical Engineers
+2 IMechE | Institution of Mechanical Engineers
+2 IET | Institution of Engineering and Technology
+3 ICE | Institution of Civil Engineers
+2 Royal Society of Chemistry | RSC
+3 Royal Astronomical Society | RAS
+2 American Physical Society | APS
+2 European Physical Society | EPS
+2 American Nuclear Society | ANS
+2 IEEE
+2 Women in Nuclear | WiN
+2 Young Generation Network | YGN
+2 Nuclear Industry Association | NIA
+3 World Nuclear Association | WNA
+3 European Nuclear Society | ENS
+3 IUPAP
+3 IUPAC
+3 Royal Society of Edinburgh | RSE
+3 British Institute of Radiology | BIR
+3 Society of Radiographers | SoR
+3 Royal College of Radiologists | RCR
+3 British Nuclear Medicine Society | BNMS
+*3 AURPO | Association of University Radiation Protection Officers
+3 AAPM
+3 IRPA | International Radiation Protection Association
+3 Health Physics Society | HPS
+3 Royal Academy of Engineering
+
+## Name a nuclear treaty or international agreement
+topic: Policy
+1 Non-Proliferation Treaty | NPT
+1 Comprehensive Nuclear-Test-Ban Treaty | CTBT | Test Ban Treaty
+2 Partial Test Ban Treaty | PTBT | Limited Test Ban Treaty
+2 Treaty on the Prohibition of Nuclear Weapons | TPNW
+2 SALT I
+3 SALT II
+2 START | START I
+2 New START
+2 INF Treaty | Intermediate-Range Nuclear Forces
+3 ABM Treaty | Anti-Ballistic Missile
+3 Outer Space Treaty
+3 Seabed Treaty
+3 Treaty of Tlatelolco | Tlatelolco
+3 Treaty of Rarotonga | Rarotonga
+3 Treaty of Pelindaba | Pelindaba
+3 Treaty of Bangkok | Bangkok Treaty
+3 Treaty of Semipalatinsk | Central Asian Nuclear-Weapon-Free Zone
+2 Euratom Treaty | Euratom
+3 Paris Convention
+3 Vienna Convention
+3 Convention on Nuclear Safety
+3 Joint Convention
+3 Convention on the Physical Protection of Nuclear Material | CPPNM
+3 Early Notification Convention
+3 Assistance Convention
+2 JCPOA | Iran nuclear deal
+3 Antarctic Treaty
+3 Threshold Test Ban Treaty
+3 Peaceful Nuclear Explosions Treaty
+3 Moscow Treaty | SORT
+2 AUKUS
+*3 Mutual Defence Agreement | 1958 US-UK Mutual Defence Agreement
+3 Atoms for Peace
+
+## Name an author of a nuclear, particle or detector physics textbook
+topic: People
+1 Kenneth Krane | Krane
+2 Glenn Knoll | Knoll
+2 Samuel Wong | Wong
+2 John Lilley | Lilley
+2 Brian Martin | Martin
+3 Carlos Bertulani | Bertulani
+3 Kris Heyde | Heyde
+3 Richard Casten | Casten
+2 Aage Bohr | Bohr
+2 Ben Mottelson | Mottelson
+3 Peter Ring | Ring
+3 Peter Schuck | Schuck
+3 John Blatt | Blatt
+3 Victor Weisskopf | Weisskopf
+2 Emilio Segrè | Segre
+3 Robley Evans | Evans
+3 William Burcham | Burcham
+3 Noel Cottingham | Cottingham
+3 Derek Greenwood | Greenwood
+2 Bogdan Povh | Povh
+3 William Leo | Leo
+2 Gordon Gilmore | Gilmore
+3 Nicholas Tsoulfanidis | Tsoulfanidis
+2 John Lamarsh | Lamarsh
+3 Samuel Glasstone | Glasstone
+3 James Duderstadt | Duderstadt
+2 David Griffiths | Griffiths
+2 Donald Perkins | Perkins
+3 Francis Halzen | Halzen
+3 Alan Martin
+3 Ashok Das | Das
+3 Thomas Ferbel | Ferbel
+*3 Igal Talmi | Talmi
+3 Walter Meyerhof | Meyerhof
+3 Harald Enge | Enge
+3 Mark Thomson | Thomson
+3 Herman Cember | Cember
+3 Paul Reuss | Reuss
+
+## Name a radioactive source used to calibrate a gamma-ray detector
+topic: Detectors
+kind: nuclide
+1 Co-60
+1 Cs-137
+1 Eu-152
+1 Ba-133
+1 Am-241
+2 Na-22
+2 Co-57
+2 Mn-54
+2 Y-88
+2 Bi-207
+2 Th-228
+2 Ra-226
+3 Cd-109
+3 Zn-65
+3 Ce-139
+3 Sr-85
+3 Hg-203
+3 Sn-113
+3 Cr-51
+2 Co-56
+3 Eu-154
+3 Eu-155
+*3 Ho-166m
+3 Sb-125
+3 K-40
+3 U-232
+3 Te-123m
+3 Sc-46
+3 Ag-110m
+
+## Name a winner of the Nobel Prize in Chemistry since 2000
+topic: People
+3 Alan Heeger | Heeger
+3 Alan MacDiarmid | MacDiarmid
+3 Hideki Shirakawa | Shirakawa
+3 William Knowles | Knowles
+3 Ryoji Noyori | Noyori
+2 Barry Sharpless | K. Barry Sharpless | Sharpless
+3 John Fenn | Fenn
+3 Koichi Tanaka | Tanaka
+3 Kurt Wüthrich | Wuthrich | Wüthrich
+3 Peter Agre | Agre
+3 Roderick MacKinnon | MacKinnon
+3 Aaron Ciechanover | Ciechanover
+3 Avram Hershko | Hershko
+3 Irwin Rose
+3 Yves Chauvin | Chauvin
+3 Robert Grubbs | Grubbs
+3 Richard Schrock | Schrock
+3 Roger Kornberg | Kornberg
+3 Gerhard Ertl | Ertl
+3 Osamu Shimomura | Shimomura
+3 Martin Chalfie | Chalfie
+3 Roger Tsien | Tsien
+2 Venki Ramakrishnan | Venkatraman Ramakrishnan | Ramakrishnan
+3 Thomas Steitz | Steitz
+2 Ada Yonath | Yonath
+3 Richard Heck | Heck
+3 Ei-ichi Negishi | Negishi
+3 Akira Suzuki | Suzuki
+3 Dan Shechtman | Shechtman
+3 Robert Lefkowitz | Lefkowitz
+3 Brian Kobilka | Kobilka
+3 Martin Karplus | Karplus
+3 Michael Levitt | Levitt
+3 Arieh Warshel | Warshel
+3 Eric Betzig | Betzig
+3 Stefan Hell | Hell
+3 William Moerner | Moerner
+3 Tomas Lindahl | Lindahl
+3 Paul Modrich | Modrich
+3 Aziz Sancar | Sancar
+3 Jean-Pierre Sauvage | Sauvage
+2 Fraser Stoddart | Stoddart
+3 Ben Feringa | Feringa
+3 Jacques Dubochet | Dubochet
+3 Joachim Frank
+2 Richard Henderson | Henderson
+2 Frances Arnold | Arnold
+3 George Smith
+2 Gregory Winter | Greg Winter | Winter
+1 John Goodenough | Goodenough
+2 Stanley Whittingham | Whittingham
+2 Akira Yoshino | Yoshino
+1 Emmanuelle Charpentier | Charpentier
+1 Jennifer Doudna | Doudna
+3 Benjamin List | List
+2 David MacMillan | MacMillan
+2 Carolyn Bertozzi | Bertozzi
+3 Morten Meldal | Meldal
+3 Moungi Bawendi | Bawendi
+3 Louis Brus | Brus
+3 Alexei Ekimov | Ekimov
+2 David Baker | Baker
+1 Demis Hassabis | Hassabis
+2 John Jumper | Jumper
+3 Susumu Kitagawa | Kitagawa     # 2025, for metal-organic frameworks
+*3 Richard Robson | Robson
+2 Omar Yaghi | Yaghi

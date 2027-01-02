@@ -283,7 +283,7 @@
   }
 
   function finish(first) {
-    if (first && !G.done) {
+    if (first && !G.done && S.last !== today) {          // once a day, even if the day's set was changed
       S.played++;
       S.streak = S.last === today - 1 ? S.streak + 1 : 1;
       S.best = Math.max(S.best, total());

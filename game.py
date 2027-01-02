@@ -1,14 +1,15 @@
 """
 Daily Nucleus: the questions for the daily game on play.html.
 
-Five questions a day. Each has many right answers, scored by how rare they are (1 to 3 points), and one hidden
-rarest answer, the Isomer, worth 5. A player gets three guesses per question and scores their rarest answer.
+Five questions a day, one guess each. Every question has at least 25 right answers (MIN_ANSWERS), scored by how
+rare they are (1 to 3 points), and one hidden rarest answer, the Isomer, worth 5. Questions with fewer answers are
+left out of the game.
 
     content/game/questions.txt        questions written by hand (power stations, reactors, fusion, people, ...)
     content/game/ground_states.csv    IAEA Live Chart of Nuclides data, for the isotope questions made here
 
-    puzzles()    every question
-    days()       for each day from START, the five questions (indexes into puzzles())
+    puzzles()    every question, grouped
+    build()      the questions and the 50 sets of five
 
 The page picks the day in the visitor's browser from the date in London, so it changes at midnight without a
 rebuild. Add questions at the end of questions.txt; inserting them earlier reshuffles the days to come.
@@ -22,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "content" / "game" / "ground_states.csv"
 QUESTIONS = HERE / "content" / "game" / "questions.txt"
 SETS = 50
+MIN_ANSWERS = 25
 START = "2027-01-02"   # day 1
 
 NAMES = """hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon
@@ -82,8 +84,10 @@ def _nuclides():
         if not 1 <= z <= 118:
             continue
         sec = float(r["half_life_sec"]) if r["half_life_sec"] else None
-        out.append({"sym": r["symbol"], "z": z, "a": z + n, "stable": r["half_life"] == "STABLE",
-                    "abund": float(r["abundance"]) if r["abundance"] else None, "sec": sec})
+        disc = r.get("discovery") or ""
+        out.append({"sym": r["symbol"], "z": z, "n": n, "a": z + n, "stable": r["half_life"] == "STABLE",
+                    "abund": float(r["abundance"]) if r["abundance"] else None, "sec": sec,
+                    "disc": int(disc) if disc.isdigit() else None})
     return out
 
 
@@ -131,72 +135,152 @@ def _iso_note(x: dict, name: str) -> str:
     return f"half-life {_fmt_half_life(x['sec'])}" if x["sec"] else "half-life not measured"
 
 
+YEAR = 365.25 * 86400
+MAGIC = {2, 8, 20, 28, 50, 82, 126}
+
+
+def _pts(x: dict) -> int:
+    """How well known a nuclide is: 1 famous or abundant, 2 stable, natural or long-lived, 3 the rest."""
+    if (x["abund"] and x["abund"] >= 10) or f"{x['sym']}{x['a']}" in FAMOUS:
+        return 1
+    return 2 if x["abund"] or x["stable"] or (x["sec"] and x["sec"] >= 86400) else 3
+
+
+def _nuclide_puzzle(pid: str, prompt: str, xs: list, gem, topic="Nuclides", pts=_pts, extra=None) -> dict:
+    """A question answered by naming a nuclide (Tc-99, U-235, ...)."""
+    xs = sorted(xs, key=lambda x: (x["z"], x["a"]))
+    g = gem(xs)
+    return {"id": pid, "kind": "nuclide", "topic": topic, "prompt": prompt,
+            "answers": [{"k": f"{x['sym']}-{x['a']}", "label": _label(x["sym"], x["a"]),
+                         "note": (extra(x) if extra else _iso_note(x, NAMES[x["z"] - 1])), "pts": pts(x)} for x in xs],
+            "gem": f"{g['sym']}-{g['a']}"}
+
+
+def _exotic(xs):                                       # the shortest-lived of the measured ones
+    timed = [x for x in xs if x["sec"] and not x["stable"]]
+    return min(timed, key=lambda x: x["sec"]) if timed else xs[-1]
+
+
+def _rarest(xs):                                       # the least abundant, else the last
+    nat = [x for x in xs if x["abund"]]
+    return min(nat, key=lambda x: x["abund"]) if nat else xs[-1]
+
+
 def puzzles() -> dict:
     nuc = _nuclides()
     by_el: dict[str, list] = {}
     for x in nuc:
         by_el.setdefault(x["sym"], []).append(x)
 
-    anyiso, natural, halflife = [], [], []
-    for sym in FAMILIAR:
+    # "Name an isotope of X", for every element with at least 25 known isotopes; the Isomer is the heaviest known
+    anyiso = []
+    for sym in SYMBOLS:
         iso = sorted(by_el.get(sym, []), key=lambda x: x["a"])
+        if len(iso) < MIN_ANSWERS:
+            continue
         name = NAMES[Z[sym] - 1]
-        base = {"kind": "isotope", "topic": "Isotopes", "el": sym, "name": name}
-        # any isotope at all: almost any sensible guess is right; the Isomer is the heaviest one known
         heaviest = iso[-1]
-        anyiso.append({**base, "id": f"any-{sym}", "prompt": f"Name an isotope of {name}",
+        anyiso.append({"kind": "isotope", "topic": "Isotopes", "el": sym, "name": name, "id": f"any-{sym}",
+                       "prompt": f"Name an isotope of {name}",
                        "answers": [{"k": str(x["a"]), "label": _label(sym, x["a"]),
                                     "note": _iso_note(x, name) + ("; the heaviest known" if x is heaviest else ""),
-                                    "pts": 1 if (x["abund"] and x["abund"] >= 10) or f"{sym}{x['a']}" in FAMOUS
-                                    else 2 if x["abund"] or x["stable"] or (x["sec"] and x["sec"] >= 86400) else 3}
-                                   for x in iso],
+                                    "pts": _pts(x)} for x in iso],
                        "gem": str(heaviest["a"])})
-        nat = [x for x in iso if x["abund"]]
-        if 2 <= len(nat) <= 10:
-            gem = min(nat, key=lambda x: x["abund"])
-            natural.append({**base, "id": f"nat-{sym}", "prompt": f"Name an isotope of {name} found in nature",
-                            "answers": [{"k": str(x["a"]), "label": _label(sym, x["a"]), "note": _iso_note(x, name),
-                                         "pts": 1 if x["abund"] > 10 else 2 if x["abund"] > 1 else 3} for x in nat],
-                            "gem": str(gem["a"])})
-        hot = [x for x in iso if not x["stable"] and x["sec"] and x["sec"] > 86400 and not x["abund"]]
-        if 2 <= len(hot) <= 12:
-            gem = min(hot, key=lambda x: x["sec"])       # the one that only just makes the cut
-            halflife.append({**base, "id": f"hl-{sym}",
-                             "prompt": f"Name a radioactive isotope of {name} with a half-life longer than a day",
-                             "answers": [{"k": str(x["a"]), "label": _label(sym, x["a"]), "note": _iso_note(x, name),
-                                          "pts": 1 if f"{sym}{x['a']}" in FAMOUS else 2 if x["sec"] > 365.25 * 86400 else 3}
-                                         for x in hot],
-                             "gem": str(gem["a"])})
 
+    # "Name a nuclide with exactly N neutrons"; the Isomer is the heaviest element on the list
+    isotones = []
+    by_n: dict[int, list] = {}
+    for x in nuc:
+        by_n.setdefault(x["n"], []).append(x)
+    for n in sorted(by_n):
+        xs = by_n[n]
+        if len(xs) >= MIN_ANSWERS:
+            isotones.append(_nuclide_puzzle(f"iso-n{n}", f"Name a nuclide with exactly {n} neutrons", xs,
+                                            lambda v: max(v, key=lambda x: x["z"]), topic="Neutrons"))
+
+    # nuclide questions across the whole chart
+    def within(lo, hi):
+        return [x for x in nuc if not x["stable"] and x["sec"] and lo < x["sec"] <= hi]
+    family = {"noble gas": "He Ne Ar Kr Xe Rn", "alkali metal": "Li Na K Rb Cs Fr", "halogen": "F Cl Br I At",
+              "alkaline earth metal": "Be Mg Ca Sr Ba Ra", "lanthanide": "La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu",
+              "actinide": "Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr"}
+    cats = [
+        ("nuc-natural", "Name a nuclide found in nature", [x for x in nuc if x["abund"]], _rarest),
+        ("nuc-stable", "Name a stable nuclide", [x for x in nuc if x["stable"]], _rarest),
+        ("nuc-natradio", "Name a radioactive nuclide that is found in nature with a measurable abundance",
+         [x for x in nuc if x["abund"] and not x["stable"]], _rarest),
+        ("nuc-stable-light", "Name a stable nuclide with a mass number under 100",
+         [x for x in nuc if x["stable"] and x["a"] < 100], _rarest),
+        ("nuc-stable-heavy", "Name a stable nuclide with a mass number of 100 or more",
+         [x for x in nuc if x["stable"] and x["a"] >= 100], _rarest),
+        ("nuc-myr", "Name a radioactive nuclide with a half-life over a million years", within(1e6 * YEAR, 1e40),
+         lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-1-100y", "Name a radioactive nuclide with a half-life between 1 and 100 years", within(YEAR, 100 * YEAR),
+         lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-day-year", "Name a radioactive nuclide with a half-life between a day and a year", within(86400, YEAR),
+         lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-hour-day", "Name a radioactive nuclide with a half-life between an hour and a day", within(3600, 86400),
+         lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-min-hour", "Name a radioactive nuclide with a half-life between a minute and an hour", within(60, 3600),
+         lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-under-second", "Name a nuclide with a half-life under a second", within(0, 1),
+         lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-light-radio", "Name a radioactive isotope of an element lighter than zinc with a half-life over a minute",
+         [x for x in nuc if x["z"] < 30 and not x["stable"] and x["sec"] and x["sec"] > 60], lambda v: min(v, key=lambda x: x["sec"])),
+        ("nuc-nz", "Name a nuclide with equal numbers of protons and neutrons", [x for x in nuc if x["n"] == x["z"]],
+         lambda v: max(v, key=lambda x: x["z"])),
+        ("nuc-pn", "Name a nuclide with more protons than neutrons", [x for x in nuc if x["z"] > x["n"]], _exotic),
+        ("nuc-magic-z", "Name a nuclide with a magic number of protons (2, 8, 20, 28, 50, 82)",
+         [x for x in nuc if x["z"] in MAGIC], _exotic),
+        ("nuc-magic-n", "Name a nuclide with a magic number of neutrons (2, 8, 20, 28, 50, 82, 126)",
+         [x for x in nuc if x["n"] in MAGIC], _exotic),
+        ("nuc-transu", "Name a nuclide heavier than uranium with a half-life over a day",
+         [x for x in nuc if x["z"] > 92 and x["sec"] and x["sec"] > 86400], lambda v: max(v, key=lambda x: x["z"])),
+        ("nuc-light", "Name an isotope of an element from hydrogen to neon", [x for x in nuc if x["z"] <= 10], _exotic),
+        ("nuc-before1940", "Name a nuclide discovered before 1940",
+         [x for x in nuc if x["disc"] and x["disc"] < 1940], lambda v: max(v, key=lambda x: x["disc"])),
+        ("nuc-since2000", "Name a nuclide discovered since 2000",
+         [x for x in nuc if x["disc"] and x["disc"] >= 2000], lambda v: max(v, key=lambda x: x["disc"])),
+    ]
+    for fam, syms in family.items():
+        members = syms.split()
+        cats.append((f"nuc-fam-{fam.split()[0]}", f"Name an isotope of {'an' if fam[0] in 'aeiou' else 'a'} {fam}",
+                     [x for x in nuc if x["sym"] in members], _exotic))
+    stable_ln = [x for x in nuc if x["stable"] and x["sym"] in family["lanthanide"].split()]
+    cats.append(("nuc-stable-ln", "Name a stable isotope of a lanthanide", stable_ln, _rarest))
+    nuclides = []
+    for pid, prompt, xs, gem in cats:
+        if len(xs) >= MIN_ANSWERS:
+            extra = (lambda x: _iso_note(x, NAMES[x["z"] - 1]) + f"; discovered {x['disc']}") if "19" in pid or "2000" in pid else None
+            nuclides.append(_nuclide_puzzle(pid, prompt, xs, gem, extra=extra))
+
+    # element questions
     elements = [_element_puzzle(f"el-{i}", p, s.split()) for i, (p, s) in enumerate(ELEMENT_LISTS)]
-    none_stable = [s for s in SYMBOLS[:100] if not any(x["stable"] for x in by_el.get(s, []))]
+    none_stable = [s for s in SYMBOLS if not any(x["stable"] for x in by_el.get(s, []))]
     one_stable = [s for s in SYMBOLS if sum(x["stable"] for x in by_el.get(s, [])) == 1]
-    longest = {s: max((x for x in by_el[s] if x["sec"]), key=lambda x: x["sec"]) for s in none_stable}
+    longest = {s: max((x for x in by_el[s] if x["sec"]), key=lambda x: x["sec"]) for s in none_stable if by_el.get(s)}
     only = {s: next(x for x in by_el[s] if x["stable"]) for s in one_stable}
-    elements.append(_element_puzzle("el-nostable", "Name an element, up to fermium, with no stable isotope", none_stable,
+    elements.append(_element_puzzle("el-nostable", "Name an element with no stable isotopes", none_stable,
                                     {s: f"longest-lived: {s}-{x['a']}, {_fmt_half_life(x['sec'])}" for s, x in longest.items()}))
     elements.append(_element_puzzle("el-onestable", "Name an element with exactly one stable isotope", one_stable,
                                     {s: f"stable isotope: {s}-{x['a']}" for s, x in only.items()}))
     elements.append(_element_puzzle("el-transu", "Name an element heavier than uranium", SYMBOLS[92:]))
-    natural_radio = "Tc Pm Bi Po At Rn Fr Ra Ac Th Pa U Np Pu".split()
-    elements.append(_element_puzzle("el-natradio", "Name an element with no stable isotopes that is found in nature", natural_radio,
-                                    {"Tc": "traces, from uranium fission", "Pm": "traces, from uranium fission",
-                                     "Np": "traces, in uranium ores", "Pu": "traces, in uranium ores",
-                                     "Bi": "Bi-209 decays, with a half-life a billion times the age of the Universe"}))
-    # "an element whose symbol starts with C", for letters with plenty of two-letter symbols
-    for letter in "CSNPBAMTRHGLFED":
-        syms = [x for x in SYMBOLS if len(x) == 2 and x[0] == letter]
-        if len(syms) >= 3:
-            elements.append(_element_puzzle(f"el-letter-{letter}", f"Name an element with a two-letter symbol starting with {letter}", syms))
+    transition = SYMBOLS[20:30] + SYMBOLS[38:48] + SYMBOLS[71:80] + SYMBOLS[103:112]
+    elements.append(_element_puzzle("el-transition", "Name a transition metal", transition))
+    elements.append(_element_puzzle("el-fblock", "Name a lanthanide or an actinide", SYMBOLS[56:71] + SYMBOLS[88:103]))
+    elements.append(_element_puzzle("el-p6", "Name an element in the sixth row (period) of the periodic table", SYMBOLS[54:86]))
+    elements.append(_element_puzzle("el-p7", "Name an element in the seventh row (period) of the periodic table", SYMBOLS[86:118]))
+    elements.append(_element_puzzle("el-p45", "Name an element in the fourth or fifth row of the periodic table", SYMBOLS[18:54]))
+    elements.append(_element_puzzle("el-ium", "Name an element whose English name ends in -ium",
+                                    [s for s in SYMBOLS if NAMES[Z[s] - 1].endswith("ium")]))
+    elements.append(_element_puzzle("el-heavy", "Name an element heavier than iron", SYMBOLS[26:]))
+    elements.append(_element_puzzle("el-light30", "Name an element with an atomic number of 30 or less", SYMBOLS[:30]))
+    elements = [e for e in elements if len(e["answers"]) >= MIN_ANSWERS]
 
-    for key, lst in (("any", anyiso), ("nat", natural), ("hl", halflife)):
+    for key, lst in (("any", anyiso), ("n", isotones), ("nuc", nuclides), ("el", elements)):
         _seeded("daily-nucleus-" + key).shuffle(lst)
-    isotopes = []
-    while anyiso or natural or halflife:               # two easy "any isotope" questions for each of the others
-        for lst in (anyiso, natural, anyiso, halflife):
-            if lst:
-                isotopes.append(lst.pop(0))
-    return {"written": written(), "element": elements, "isotope": isotopes}
+    return {"written": [q for q in written() if len(q["answers"]) >= MIN_ANSWERS],
+            "isotope": anyiso, "isotone": isotones, "nuclide": nuclides, "element": elements}
 
 
 def written() -> list[dict]:
@@ -244,31 +328,60 @@ def written() -> list[dict]:
 
 
 def build() -> dict:
-    """Everything the page needs: the questions, and the 50 sets of five (set n is played on day n)."""
-    groups = puzzles()
-    w = groups["written"]
-    old, new = w[:40], w[40:]                          # mix the easier new questions in with the first ones
-    written_order = [q for pair in zip(new, old) for q in pair] + new[len(old):] + old[len(new):]
-    allq = groups["written"] + groups["element"] + groups["isotope"]
+    """Everything the page needs: the questions, and the 50 sets of five (set n is played on day n).
+
+    Each kind of question (written, isotope, neutron number, nuclide, element) is spread evenly through the
+    50 sets, so every set is a mix. No question is used twice, and the written questions in a set have
+    different topics.
+    """
+    g = puzzles()
+    pools = [g["written"], g["isotope"], g["isotone"], g["nuclide"], g["element"]]
+    _seeded("daily-nucleus-written").shuffle(pools[0])
+    allq = [q for pl in pools for q in pl]
+    need = SETS * 5
+    if len(allq) < need:
+        raise ValueError(f"{len(allq)} questions with {MIN_ANSWERS}+ answers; {SETS} sets need {need}")
+    # use every pool in proportion, trimming the biggest pools if there are spare questions
+    take = [len(pl) for pl in pools]
+    while sum(take) > need:
+        take[take.index(max(take))] -= 1
+    # place item j of a pool of size k at (j + 0.5) / k along the line, then cut the line into fives
+    line = sorted(((j + 0.5) / k, pi, j) for pi, k in enumerate(take) for j in range(k))
+    chunks = [[pools[pi][j] for _, pi, j in line[i:i + 5]] for i in range(0, need, 5)]
+
+    def clash(ch):
+        t = [q["topic"] for q in ch if q["kind"] == "text"]
+        return len(t) != len(set(t))
+    for ch in chunks:                                   # swap written questions until no set repeats a topic
+        if not clash(ch):
+            continue
+        for q in [q for q in ch if q["kind"] == "text"]:
+            for other in chunks:
+                if other is ch:
+                    continue
+                for r in [r for r in other if r["kind"] == "text"]:
+                    ch[ch.index(q)], other[other.index(r)] = r, q
+                    if not clash(ch) and not clash(other):
+                        break
+                    ch[ch.index(r)], other[other.index(q)] = q, r
+                else:
+                    continue
+                break
+            if not clash(ch):
+                break
+
     index = {id(p): i for i, p in enumerate(allq)}
-    iso, els = list(groups["isotope"]), list(groups["element"])
-
-    def take_iso(used_els):
-        for n, q in enumerate(iso):                    # never two questions on the same element in one set
-            if q["el"] not in used_els:
-                used_els.add(q["el"])
-                return iso.pop(n)
-        if not iso:
-            raise ValueError("not enough isotope questions for 50 sets")
-        return iso.pop(0)
-
     sets = []
-    for n in range(SETS):
-        used: set = set()
-        a = written_order[n]
-        b = els[n] if n < len(els) else take_iso(used)
-        extra = written_order[SETS + n] if SETS + n < len(written_order) else take_iso(used)
-        sets.append([index[id(q)] for q in (a, take_iso(used), b, extra, take_iso(used))])
+    for ch in chunks:                                   # written first, then alternate with the rest
+        w = [q for q in ch if q["kind"] == "text"]
+        o = [q for q in ch if q["kind"] != "text"]
+        order = []
+        while w or o:
+            if w:
+                order.append(w.pop(0))
+            if o:
+                order.append(o.pop(0))
+        sets.append([index[id(q)] for q in order])
     return {"puzzles": allq, "sets": sets}
 
 
