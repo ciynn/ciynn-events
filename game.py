@@ -1,15 +1,17 @@
 """
-Daily Nucleus: the puzzles for the daily game on play.html.
+Daily Nucleus: the questions for the daily game on play.html.
 
-Each puzzle is a prompt with a set of accepted answers. Every answer scores 1 to 3 points (rarer answers score
-more) and one hidden answer, the Isomer, scores a bonus. The nuclide puzzles come from the IAEA Live Chart of
-Nuclides (content/game/ground_states.csv); the element puzzles are lists checked by hand.
+Five questions a day. Each has many right answers, scored by how rare they are (1 to 3 points), and one hidden
+rarest answer, the Isomer, worth 5. A player gets three guesses per question and scores their rarest answer.
 
-    puzzles()    every puzzle, in the order the days go through them (the same list on every build)
+    content/game/questions.txt        questions written by hand (power stations, reactors, fusion, people, ...)
+    content/game/ground_states.csv    IAEA Live Chart of Nuclides data, for the isotope questions made here
 
-The page picks today's puzzle in the visitor's browser from the date in London, so the game changes at midnight
-without a rebuild. Keep the order stable: puzzle n is always day n (counted from START), so adding puzzles
-means appending them to the end of their kind's list, never reshuffling.
+    puzzles()    every question
+    days()       for each day from START, the five questions (indexes into puzzles())
+
+The page picks the day in the visitor's browser from the date in London, so it changes at midnight without a
+rebuild. Add questions at the end of questions.txt; inserting them earlier reshuffles the days to come.
 """
 import csv
 import hashlib
@@ -18,6 +20,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "content" / "game" / "ground_states.csv"
+QUESTIONS = HERE / "content" / "game" / "questions.txt"
+PER_DAY = 5
+DAYS = 366
 START = "2027-01-02"   # day 1
 
 NAMES = """hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon
@@ -86,7 +91,7 @@ def _element_puzzle(pid: str, prompt: str, syms: list[str], notes: dict | None =
     pts = {s: 1 if s in COMMON else 3 if s in OBSCURE else 2 for s in syms}
     top = max(pts.values())
     gem = _seeded(pid).choice(sorted(s for s in syms if pts[s] == top))
-    return {"id": pid, "kind": "element", "prompt": prompt,
+    return {"id": pid, "kind": "element", "topic": "Elements", "prompt": prompt,
             "answers": [{"k": s, "label": f"{NAMES[Z[s] - 1].capitalize()} ({s})", "pts": pts[s],
                          **({"note": notes[s]} if notes and s in notes else {})} for s in syms],
             "gem": gem}
@@ -117,7 +122,7 @@ def puzzles() -> list[dict]:
         nat = sorted((x for x in iso if x["abund"]), key=lambda x: x["a"])
         if 3 <= len(nat) <= 10:
             gem = min(nat, key=lambda x: x["abund"])
-            natural.append({"id": f"nat-{sym}", "kind": "isotope", "el": sym, "name": name,
+            natural.append({"id": f"nat-{sym}", "kind": "isotope", "topic": "Isotopes", "el": sym, "name": name,
                             "prompt": f"Name an isotope of {name} found in nature",
                             "answers": [{"k": str(x["a"]), "label": f"{sym}-{x['a']}",
                                          "note": f"{x['abund']:.3g}% of natural {name}",
@@ -127,7 +132,7 @@ def puzzles() -> list[dict]:
                      key=lambda x: x["a"])
         if 3 <= len(hot) <= 12 and Z[sym] <= 100:
             gem = min(hot, key=lambda x: x["sec"])       # the one that only just makes the cut
-            halflife.append({"id": f"hl-{sym}", "kind": "isotope", "el": sym, "name": name,
+            halflife.append({"id": f"hl-{sym}", "kind": "isotope", "topic": "Isotopes", "el": sym, "name": name,
                              "prompt": f"Name a radioactive isotope of {name} with a half-life longer than a day",
                              "answers": [{"k": str(x["a"]), "label": f"{sym}-{x['a']}",
                                           "note": f"half-life {_fmt_half_life(x['sec'])}",
@@ -145,22 +150,79 @@ def puzzles() -> list[dict]:
     elements.insert(8, _element_puzzle("el-onestable", "Name an element with exactly one stable isotope", one_stable,
                                        {s: f"stable isotope: {s}-{x['a']}" for s, x in only.items()}))
 
-    # a fixed shuffle of each kind, then take turns: element, natural isotopes, half-lives, ...
     for key, lst in (("nat", natural), ("hl", halflife)):
         _seeded("daily-nucleus-" + key).shuffle(lst)
-    order, queues = [], [elements, natural, halflife]
-    while any(queues):
-        for q in queues:
-            if q:
-                order.append(q.pop(0))
-    return order
+    isotopes = [x for pair in zip(natural, halflife) for x in pair] + natural[len(halflife):] + halflife[len(natural):]
+    return {"written": written(), "element": elements, "isotope": isotopes}
+
+
+def written() -> list[dict]:
+    """The questions in questions.txt."""
+    out, q = [], None
+    for n, line in enumerate(QUESTIONS.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.rstrip()
+        if not line or line.startswith("# ") or line == "#":
+            continue
+        if line.startswith("## "):
+            q = {"id": f"q-{len(out) + 1}", "kind": "text", "topic": "", "prompt": line[3:].strip(), "answers": [], "gem": None}
+            out.append(q)
+            continue
+        if q is None:
+            raise ValueError(f"questions.txt line {n}: an answer before the first question")
+        if line.startswith(("topic:", "kind:")):
+            key, val = line.split(":", 1)
+            q[key] = val.strip()
+            continue
+        text, _, note = line.partition("#")
+        head, _, rest = text.strip().partition(" ")
+        star = head.startswith("*")
+        if not head.lstrip("*").isdigit() or int(head.lstrip("*")) not in (1, 2, 3):
+            raise ValueError(f"questions.txt line {n}: start with 1, 2 or 3 (points): {line!r}")
+        names = [x.strip() for x in rest.split("|") if x.strip()]
+        a = {"k": names[0], "label": names[0], "pts": int(head.lstrip("*"))}
+        if q["kind"] == "element":
+            if names[0] not in Z:
+                raise ValueError(f"questions.txt line {n}: {names[0]!r} isn't an element symbol")
+            a["label"] = f"{NAMES[Z[names[0]] - 1].capitalize()} ({names[0]})"
+        elif q["kind"] == "text" and len(names) > 1:
+            a["aka"] = names[1:]
+        if note.strip():
+            a["note"] = note.strip()
+        q["answers"].append(a)
+        if star:
+            q["gem"] = a["k"]
+    for q in out:
+        if len(q["answers"]) < 3:
+            raise ValueError(f"questions.txt: {q['prompt']!r} needs at least three answers")
+        if not q["gem"]:
+            top = max(a["pts"] for a in q["answers"])
+            q["gem"] = _seeded(q["id"]).choice([a["k"] for a in q["answers"] if a["pts"] == top])
+    return out
+
+
+def build() -> dict:
+    """Everything the page needs: the questions, and which five are on each day."""
+    groups = puzzles()
+    allq = groups["written"] + groups["element"] + groups["isotope"]
+    index = {id(p): i for i, p in enumerate(allq)}
+    slots = ["written", "isotope", "element", "written", "isotope"]     # the shape of every day
+    turn = {k: 0 for k in groups}
+    days = []
+    for _ in range(DAYS):
+        day = []
+        for slot in slots:
+            lst = groups[slot]
+            day.append(index[id(lst[turn[slot] % len(lst)])])
+            turn[slot] += 1
+        days.append(day)
+    return {"puzzles": allq, "days": days}
 
 
 if __name__ == "__main__":
-    ps = puzzles()
-    kinds = {}
-    for p in ps:
-        kinds[p["id"].split("-")[0]] = kinds.get(p["id"].split("-")[0], 0) + 1
-    print(len(ps), "puzzles", kinds)
-    for p in ps[:8]:
-        print(f'{p["prompt"]}: {len(p["answers"])} answers, Isomer {p["gem"]}')
+    b = build()
+    print(len(b["puzzles"]), "questions;", len(b["days"]), "days")
+    for d in b["days"][:2]:
+        for i in d:
+            p = b["puzzles"][i]
+            print(f'  [{p["topic"]}] {p["prompt"]}: {len(p["answers"])} answers, Isomer {p["gem"]}')
+        print()

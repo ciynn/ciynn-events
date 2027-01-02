@@ -790,3 +790,28 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 }
 @media (prefers-reduced-motion: reduce) { .nk-lives i { transition: none; } }
 .nk-form[hidden], .nk-found[hidden], .nk-stop[hidden] { display: none; }
+/* five questions a day */
+.nk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.nk-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.nk-steps li { width: 34px; height: 34px; border-radius: var(--r); border: 1px solid var(--line); display: grid; place-items: center; font: 600 .95rem var(--cond); color: var(--muted); }
+.nk-steps li.now { border-color: var(--midnight); color: var(--midnight); box-shadow: inset 0 -3px 0 var(--gold-bright); }
+/* a finished question is shaded by its score: none, common, uncommon, rare, the Isomer */
+.nk-steps li.done { color: var(--midnight); }
+.nk-steps li.s0 { background: var(--chip); color: var(--muted); text-decoration: line-through; }
+.nk-steps li.s1 { background: #EEF0F8; } .nk-steps li.s2 { background: #D5DAF0; } .nk-steps li.s3 { background: var(--navy); border-color: var(--navy); color: #fff; }
+.nk-steps li.s5 { background: var(--gold-bright); border-color: var(--gold-bright); }
+.nk-q[hidden] { display: none; }
+.nk-msg:empty { display: none; }
+.nk-q, .nk-head { display: grid; gap: 18px; }
+.nk-head { gap: 0; }
+.nk-topic { font-size: .9rem; color: var(--accent-text); font-weight: 500; }
+.nk-verdict { font-weight: 500; }
+.nk-all summary { cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.nk-all[open] summary { margin-bottom: 6px; }
+.nk-next { justify-self: start; }
+.nk-summary { margin: 0; padding-left: 1.4em; display: grid; gap: 14px; }
+.nk-summary li { padding-left: 4px; }
+.nk-summary .q { display: block; font-weight: 600; }
+.nk-summary .a { display: block; color: var(--muted); margin-bottom: 2px; }
+.nk-summary .nk-all { font-size: .95rem; }
+.nk-found li .tag { margin-left: 2px; }

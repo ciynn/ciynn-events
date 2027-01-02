@@ -1,0 +1,948 @@
+# Daily Nucleus questions written by hand. The isotope and element questions are made from data in game.py.
+#
+# Each question starts with "## " and the question itself. Then, one per line, the accepted answers:
+#     <points> <answer> | <other way to write it> | ...     # optional note shown when the answers are revealed
+# Points: 1 = most people would say it, 2 = less common, 3 = rare. Put * before the points of the Isomer, the one
+# rarest answer worth 5 (if no answer has *, one of the 3-point answers is picked).
+# Optional lines straight after the question:
+#     topic: <a short label shown above the question>
+#     kind: nuclide     answers are nuclides written like Tc-99m (players can type 99mTc, technetium-99m, ...)
+# Matching ignores capitals, accents, punctuation and the words "nuclear", "power", "station", "plant", "the";
+# small typos are forgiven, and "Hinkley Point B" also matches "Hinkley Point".
+# Add new questions at the end: the daily order depends on the order here.
+
+## Name a UK nuclear power station site (past or present)
+topic: Power stations
+2 Calder Hall | Sellafield | Windscale
+3 Chapelcross
+3 Berkeley
+3 Bradwell
+2 Hunterston
+1 Hinkley Point | Hinkley
+3 Trawsfynydd
+2 Dungeness
+1 Sizewell
+3 Oldbury
+2 Wylfa
+2 Heysham
+2 Hartlepool
+2 Torness
+3 Dounreay     # its fast reactors supplied the grid
+*3 Winfrith     # its steam-generating heavy water reactor supplied the grid, 1968-90
+
+## Name a type of fission reactor (a name or an abbreviation)
+topic: Reactors
+1 Pressurised water reactor | PWR | pressurized water reactor
+1 Boiling water reactor | BWR
+2 Advanced gas-cooled reactor | AGR
+2 Magnox
+2 CANDU | pressurised heavy water reactor | PHWR | heavy water reactor
+2 RBMK | light water graphite reactor | LWGR
+2 VVER | WWER
+2 Sodium-cooled fast reactor | SFR | fast breeder reactor | fast breeder | fast reactor | liquid metal fast breeder reactor | LMFBR
+2 Molten salt reactor | MSR
+3 High-temperature gas-cooled reactor | HTGR | HTR | very high temperature reactor | VHTR
+3 Pebble bed reactor | pebble bed
+3 Lead-cooled fast reactor | LFR | lead cooled reactor
+3 Gas-cooled fast reactor | GFR
+3 Supercritical water reactor | SCWR | supercritical water cooled reactor
+*3 Steam-generating heavy water reactor | SGHWR
+3 Aqueous homogeneous reactor | homogeneous reactor
+
+## Name a fusion experiment or device
+topic: Fusion
+1 JET | Joint European Torus
+1 ITER
+2 MAST | MAST Upgrade | MAST-U
+2 STEP | Spherical Tokamak for Energy Production
+2 National Ignition Facility | NIF
+2 Wendelstein 7-X | W7-X | Wendelstein
+2 JT-60SA | JT-60
+2 KSTAR
+2 EAST
+3 TFTR | Tokamak Fusion Test Reactor
+3 DIII-D
+3 ASDEX Upgrade | ASDEX
+3 WEST | Tore Supra
+3 SPARC
+*3 ZETA     # Harwell, 1957
+3 NSTX | NSTX-U
+3 Large Helical Device | LHD
+3 Alcator C-Mod | Alcator
+3 TCV
+3 T-15 | T-15MD
+3 HL-2M | HL-3
+3 START     # Culham's first spherical tokamak
+
+## Name a radioisotope used in medicine
+topic: Medicine
+kind: nuclide
+1 Tc-99m
+1 F-18
+1 I-131
+2 I-123
+2 I-125
+2 Lu-177
+2 Ga-68
+2 Y-90
+2 Ra-223
+2 Tl-201
+2 In-111
+2 Co-60
+2 Ir-192
+3 Sm-153
+3 Sr-89
+3 Ac-225
+3 Rb-82
+3 C-11
+3 N-13
+3 O-15
+3 Cu-64
+3 Zr-89
+3 Pb-212
+*3 At-211
+3 Ho-166
+3 Xe-133
+3 Cr-51
+3 Re-188
+3 Re-186
+3 P-32
+3 Tb-161
+3 Cs-137
+3 Ga-67
+3 Kr-81m
+3 Pd-103
+
+## Name a scientist with an element named after them
+topic: People
+1 Albert Einstein | Einstein
+1 Marie Curie | Curie | Pierre Curie | the Curies
+1 Ernest Rutherford | Rutherford
+1 Niels Bohr | Bohr
+1 Enrico Fermi | Fermi
+1 Dmitri Mendeleev | Mendeleev | Mendeleyev
+2 Alfred Nobel | Nobel
+2 Lise Meitner | Meitner
+2 Ernest Lawrence | Lawrence
+2 Glenn Seaborg | Seaborg
+2 Wilhelm Röntgen | Rontgen | Roentgen
+2 Nicolaus Copernicus | Copernicus
+3 Georgy Flerov | Flerov | Flyorov
+3 Yuri Oganessian | Oganessian
+3 Johan Gadolin | Gadolin
+*3 Vasili Samarsky-Bykhovets | Samarsky-Bykhovets | Samarsky
+
+## Name a Nobel laureate honoured for work on the nucleus, radioactivity or nuclear reactions
+topic: People
+1 Marie Curie | Curie
+1 Ernest Rutherford | Rutherford
+1 James Chadwick | Chadwick
+1 Enrico Fermi | Fermi
+2 Henri Becquerel | Becquerel
+2 Pierre Curie
+2 Otto Hahn | Hahn
+2 Irène Joliot-Curie | Irene Joliot-Curie
+2 Frédéric Joliot-Curie | Frederic Joliot-Curie | Joliot | Joliot-Curie
+2 Ernest Lawrence | Lawrence
+2 John Cockcroft | Cockcroft
+2 Ernest Walton | Walton
+2 Maria Goeppert Mayer | Goeppert Mayer | Maria Mayer
+2 Hans Bethe | Bethe
+2 Aage Bohr
+2 Glenn Seaborg | Seaborg
+3 Edwin McMillan | McMillan
+3 Willard Libby | Libby
+3 Frederick Soddy | Soddy
+3 Francis Aston | Aston
+3 Hans Jensen | Jensen | J. Hans D. Jensen
+3 Eugene Wigner | Wigner
+3 Ben Mottelson | Mottelson
+3 James Rainwater | Rainwater
+3 Hideki Yukawa | Yukawa
+3 Cecil Powell | Powell
+3 Harold Urey | Urey
+3 Frederick Reines | Reines
+3 William Fowler | Fowler
+*3 Charles Wilson | C. T. R. Wilson     # the cloud chamber
+3 Donald Glaser | Glaser
+3 Carl Anderson | Anderson
+
+## Name a type of quark
+topic: Particles
+1 Up
+1 Down
+2 Strange
+2 Charm | charmed
+2 Top | truth
+*3 Bottom | beauty
+
+## Name a lepton
+topic: Particles
+1 Electron
+2 Muon
+2 Tau | tauon
+2 Positron | antielectron
+3 Electron neutrino | neutrino
+3 Muon neutrino
+*3 Tau neutrino
+3 Antineutrino | electron antineutrino
+3 Antimuon
+3 Antitau
+
+## Name a radioactive decay mode
+topic: Nuclear physics
+1 Alpha decay | alpha
+1 Beta-minus decay | beta minus | beta | beta decay | β-
+1 Gamma decay | gamma | gamma emission
+2 Beta-plus decay | beta plus | positron emission | β+
+2 Electron capture | EC | K capture
+2 Spontaneous fission | SF | fission
+2 Internal conversion | IC
+2 Isomeric transition | IT
+3 Proton emission | proton decay
+3 Neutron emission
+3 Double beta decay | double beta | 2νββ
+3 Cluster decay | heavy ion decay
+3 Two-proton emission | two proton decay | 2p decay
+3 Beta-delayed neutron emission | delayed neutron emission
+3 Beta-delayed proton emission | delayed proton emission
+*3 Bound-state beta decay     # the electron stays in an atomic orbit
+
+## Name a type of radiation detector
+topic: Detectors
+1 Geiger counter | Geiger-Müller counter | Geiger-Muller tube | GM tube | Geiger tube
+1 Scintillator | scintillation detector | scintillation counter
+2 High-purity germanium detector | HPGe | germanium detector
+2 Silicon detector | silicon strip detector | silicon detector | semiconductor detector
+2 Ionisation chamber | ion chamber | ionization chamber
+2 Proportional counter
+2 Cloud chamber | Wilson chamber
+2 Bubble chamber
+2 Film badge | photographic film | photographic plate | nuclear emulsion
+3 Thermoluminescent dosimeter | TLD
+3 Spark chamber
+3 Cherenkov detector | Cerenkov detector | RICH | ring-imaging Cherenkov
+3 Multi-wire proportional chamber | MWPC | wire chamber
+3 Time projection chamber | TPC
+3 CdZnTe | CZT | cadmium zinc telluride
+3 Sodium iodide detector | NaI | NaI(Tl)
+3 Lanthanum bromide | LaBr3
+*3 Cerium bromide | CeBr3
+3 Bonner sphere
+3 Helium-3 tube | He-3 detector | helium-3 proportional counter
+3 Calorimeter
+3 Electronic personal dosimeter | EPD
+3 Optically stimulated luminescence dosimeter | OSL
+
+## Name a unit used in nuclear science
+topic: Units
+1 Becquerel | Bq
+1 Sievert | Sv
+1 Gray | Gy
+1 Electronvolt | eV | electron volt | MeV | keV
+2 Curie | Ci
+2 Rad
+2 Rem
+2 Roentgen | Röntgen | R
+2 Barn
+2 Atomic mass unit | amu | dalton | u
+3 Fermi | femtometre | fm
+*3 Rutherford     # a million decays per second
+3 Shake     # ten nanoseconds
+3 Coulomb per kilogram
+3 Banana equivalent dose
+3 Kerma
+
+## Name the site of a nuclear accident or serious radiological incident
+topic: History
+1 Chernobyl | Chornobyl
+1 Fukushima | Fukushima Daiichi
+1 Three Mile Island | TMI
+2 Windscale | Sellafield
+3 Kyshtym | Mayak
+3 SL-1 | Idaho Falls
+3 Tokaimura | Tokai
+3 Goiânia | Goiania
+3 Chalk River | NRX
+3 Saint-Laurent | Saint-Laurent-des-Eaux
+3 Lucens
+3 Church Rock
+3 Bohunice
+3 Vandellòs | Vandellos
+3 Enrico Fermi 1 | Fermi 1
+*3 Kramatorsk
+3 Juárez | Ciudad Juarez
+3 Samut Prakan
+3 Lia | Lia Georgia
+3 Chazhma Bay
+3 Tomsk | Seversk
+3 Palomares
+3 Thule
+
+## Name a nuclear physics laboratory or facility
+topic: Labs
+1 CERN
+2 ISOLDE
+2 GSI | FAIR | GSI Helmholtz Centre
+2 RIKEN | RIBF
+2 Argonne | ANL | Argonne National Laboratory
+2 Oak Ridge | ORNL
+2 Fermilab
+2 Brookhaven | BNL | RHIC
+2 JINR | Dubna
+2 Los Alamos | LANL
+2 Lawrence Berkeley | LBNL | Berkeley Lab
+2 Culham | UKAEA
+2 Rutherford Appleton Laboratory | RAL
+3 ISIS
+3 GANIL
+3 TRIUMF
+3 FRIB | NSCL
+*3 Jyväskylä | JYFL | Jyvaskyla
+3 Legnaro | LNL
+3 iThemba LABS | iThemba
+3 ANU Heavy Ion Accelerator Facility | ANU
+3 Daresbury
+3 Jefferson Lab | JLab | Thomas Jefferson National Accelerator Facility
+3 SLAC
+3 DESY
+3 Institut Laue-Langevin | ILL
+3 ELI-NP
+3 KEK
+3 J-PARC
+3 Lawrence Livermore | LLNL
+3 IFIN-HH
+3 NPL | National Physical Laboratory
+3 Harwell
+3 ATOMKI
+3 Notre Dame | NSL
+3 Texas A&M Cyclotron | Texas A&M
+3 PSI | Paul Scherrer Institute
+
+## Name a step in the nuclear fuel cycle
+topic: Fuel cycle
+1 Mining | uranium mining
+1 Enrichment
+2 Milling | yellowcake
+2 Conversion
+2 Fuel fabrication | fabrication
+2 Reprocessing
+2 Geological disposal | deep geological disposal | disposal
+2 Interim storage | storage | spent fuel storage
+3 Irradiation | burning | reactor operation
+*3 Vitrification
+3 Deconversion
+3 Transport
+3 Decommissioning
+
+## Name a way of enriching uranium
+topic: Fuel cycle
+1 Gas centrifuge | centrifuge
+1 Gaseous diffusion | diffusion
+2 Electromagnetic separation | calutron
+2 Laser enrichment | AVLIS | SILEX | MLIS | laser isotope separation
+3 Thermal diffusion | liquid thermal diffusion
+*3 Aerodynamic separation | nozzle process | Becker nozzle | vortex tube
+3 Chemical exchange
+3 Plasma separation
+
+## Name a material used as a neutron moderator
+topic: Reactors
+1 Light water | water
+1 Heavy water | D2O
+1 Graphite
+2 Beryllium | beryllium oxide
+*3 Zirconium hydride
+3 Organic liquid | terphenyl
+3 Polyethylene
+3 Yttrium hydride
+3 Paraffin wax | paraffin
+
+## Name a reactor coolant
+topic: Reactors
+1 Water | light water
+2 Heavy water
+2 Carbon dioxide | CO2
+2 Helium
+2 Sodium | liquid sodium
+2 Molten salt | FLiBe | fluoride salt
+3 Lead | liquid lead
+3 Lead-bismuth | lead bismuth eutectic | LBE
+*3 NaK | sodium-potassium
+3 Supercritical water
+3 Organic liquid | organic coolant
+3 Mercury     # Clementine, Los Alamos, 1946
+
+## Name an element in the decay chain of uranium-238
+topic: Nuclear physics
+kind: element
+1 U
+1 Th
+1 Ra
+1 Rn
+1 Po
+1 Pb
+2 Pa
+2 Bi
+3 Tl
+*3 Hg
+3 At
+
+## Name a class of Royal Navy nuclear submarine
+topic: History
+2 Dreadnought
+2 Valiant
+*3 Churchill
+2 Resolution
+3 Swiftsure
+2 Trafalgar
+1 Vanguard
+1 Astute
+
+## Name a small modular reactor design
+topic: Reactors
+1 Rolls-Royce SMR | Rolls Royce
+1 NuScale | VOYGR
+2 BWRX-300 | GE Hitachi
+2 Natrium | TerraPower
+2 Xe-100 | X-energy
+2 AP300
+3 ACP100 | Linglong One
+3 KLT-40S | Akademik Lomonosov
+3 NUWARD
+3 SMR-300 | SMR-160 | Holtec
+3 ARC-100
+3 eVinci
+3 IMSR | Terrestrial Energy
+3 Kairos | KP-FHR | Hermes
+3 CAREM
+3 SMART
+3 HTR-PM
+*3 RITM-200
+3 MMR | Micro Modular Reactor
+3 Aalo
+3 Oklo | Aurora
+3 Newcleo | LFR-AS-200
+3 Moltex | SSR-W
+3 U-Battery
+3 Westinghouse LFR
+
+## Name a large power reactor design
+topic: Reactors
+1 EPR | European Pressurised Reactor | Evolutionary Power Reactor
+1 AP1000
+2 VVER-1200 | AES-2006
+2 APR-1400 | APR1400
+2 Hualong One | HPR1000
+2 ABWR | advanced boiling water reactor
+3 ESBWR
+3 EC6 | CANDU 6 | Enhanced CANDU 6
+3 APWR
+3 ATMEA1
+3 CAP1400 | Guohe One
+3 System 80
+*3 SNUPPS     # Sizewell B's design started from it
+3 VVER-440
+3 VVER-1000
+3 Kerena
+3 EU-APR
+3 APR+
+
+## Name a UK category of radioactive waste
+topic: Waste
+1 High-level waste | HLW
+1 Low-level waste | LLW
+2 Intermediate-level waste | ILW
+*3 Very low-level waste | VLLW
+
+## Name a doubly magic nucleus
+topic: Nuclear physics
+kind: nuclide
+1 He-4
+1 Pb-208
+2 O-16
+2 Ca-40
+2 Ca-48
+2 Ni-56
+3 Sn-132
+3 Sn-100
+3 Ni-78
+*3 Ni-48
+3 O-24
+
+## Name a fissile isotope
+topic: Nuclear physics
+kind: nuclide
+1 U-235
+1 Pu-239
+2 U-233
+2 Pu-241
+3 Am-242m
+3 Cm-243
+3 Cm-245
+3 Cm-247
+3 Cf-249
+3 Cf-251
+*3 Np-236
+
+## Name an isotope used for radiometric dating
+topic: Dating
+kind: nuclide
+1 C-14
+2 K-40
+2 U-238
+2 U-235
+2 H-3
+3 Rb-87
+3 Sm-147
+3 Lu-176
+3 Re-187
+3 Th-230
+3 Pb-210
+3 Be-10
+3 Al-26
+3 Cl-36
+3 Ar-39
+3 Cs-137
+3 I-129
+3 Kr-81
+*3 Si-32
+3 Th-232
+3 U-234
+3 Ra-226
+3 Pa-231
+
+## Name a nuclear magic number
+topic: Nuclear physics
+1 2 | two
+1 8 | eight
+2 20 | twenty
+2 28 | twenty-eight
+2 50 | fifty
+2 82 | eighty-two
+*3 126 | one hundred and twenty-six
+
+## Name a model of the atomic nucleus
+topic: Nuclear physics
+1 Liquid drop model | liquid drop
+1 Shell model | nuclear shell model | independent particle model
+2 Collective model | Bohr-Mottelson model | unified model
+2 Fermi gas model | Fermi gas
+3 Interacting boson model | IBM | IBA
+3 Cluster model | alpha cluster model
+3 Hartree-Fock | mean field | self-consistent mean field | energy density functional | Skyrme
+3 Ab initio | no-core shell model
+3 Optical model
+3 Nilsson model | deformed shell model
+3 Plum pudding model | Thomson model | plum pudding
+3 Semi-empirical mass formula | Bethe-Weizsäcker formula | Weizsacker formula
+*3 Relativistic mean field | RMF
+3 Lattice effective field theory | chiral effective field theory | effective field theory
+
+## Name a woman who pioneered nuclear science
+topic: People
+1 Marie Curie | Curie
+1 Lise Meitner | Meitner
+2 Irène Joliot-Curie | Irene Joliot-Curie
+2 Chien-Shiung Wu | Madame Wu | Wu
+2 Maria Goeppert Mayer | Goeppert Mayer
+3 Harriet Brooks
+3 Marguerite Perey | Perey
+3 Ida Noddack | Noddack
+3 Leona Woods | Leona Woods Marshall
+3 Katharine Way
+3 Fay Ajzenberg-Selove | Ajzenberg-Selove
+*3 Joan Freeman
+3 Marietta Blau | Blau
+3 Berta Karlik | Karlik
+3 Stefanie Horovitz
+3 Elizabeth Rona | Rona
+3 Hertha Sponer
+3 Tikvah Alper | Alper
+3 Darleane Hoffman | Hoffman
+3 Vera Kistiakowsky
+3 Rosalyn Yalow | Yalow
+3 Gertrude Scharff Goldhaber | Goldhaber
+
+## Name a Manhattan Project site
+topic: History
+1 Los Alamos
+1 Oak Ridge | Clinton Engineer Works | Y-12 | K-25
+1 Hanford
+2 Chicago | Metallurgical Laboratory | Met Lab | Chicago Pile
+2 Trinity | Alamogordo | White Sands
+3 Berkeley | Radiation Laboratory | Rad Lab
+*3 Dayton     # polonium work for the initiators
+3 Chalk River | Montreal Laboratory | Montreal
+3 Tinian
+3 Wendover
+3 Columbia | Columbia University
+3 Ames | Iowa State
+
+## Name a type of particle accelerator
+topic: Accelerators
+1 Cyclotron
+1 Linear accelerator | linac
+1 Synchrotron
+2 Van de Graaff | Van de Graaff generator | electrostatic accelerator
+2 Cockcroft-Walton | Cockcroft-Walton generator
+2 Tandem | tandem accelerator | Pelletron
+3 Betatron
+3 Synchrocyclotron
+*3 FFAG | fixed-field alternating gradient
+3 Storage ring | collider
+3 Plasma wakefield accelerator | wakefield | laser wakefield
+3 Microtron
+3 Energy recovery linac | ERL
+3 Dielectric laser accelerator
+3 Induction linac
+3 RFQ | radio-frequency quadrupole
+
+## Name a type of nuclear reaction
+topic: Nuclear physics
+1 Fission
+1 Fusion
+1 Neutron capture | radiative capture | capture
+2 Transfer | transfer reaction | (d,p) | stripping | pickup
+2 Spallation
+2 Elastic scattering
+2 Inelastic scattering
+3 Fragmentation | projectile fragmentation
+3 Coulomb excitation | Coulex
+3 Knockout | knockout reaction
+3 Photodisintegration | photonuclear
+3 Fusion-evaporation | fusion evaporation
+3 Charge exchange
+3 Deep inelastic | deep inelastic collision | multinucleon transfer
+*3 Quasi-fission | quasifission
+3 Direct reaction
+3 Compound nucleus reaction | compound nucleus
+3 Photofission
+3 Proton capture | (p,gamma)
+3 Alpha capture | (alpha,gamma)
+
+## Name a radioactive waste repository or proposed disposal site
+topic: Waste
+2 Onkalo | Olkiluoto
+2 WIPP | Waste Isolation Pilot Plant | Carlsbad
+2 Yucca Mountain | Yucca
+2 Drigg | LLWR | Low Level Waste Repository
+3 Forsmark
+3 Bure | Cigéo | Cigeo
+3 Konrad | Schacht Konrad
+3 Asse
+3 Gorleben
+*3 Morsleben
+3 Dounreay
+3 Centre de l'Aube | Aube
+3 El Cabril
+3 Beishan
+3 Bruce DGR | Deep Geologic Repository
+3 Ignace | South Bruce
+3 Mol | HADES
+3 Mont Terri
+3 Grimsel
+3 Äspö | Aspo
+3 Theddlethorpe
+3 Lower Mill | Mid Copeland | South Copeland
+
+## Name a spacecraft powered by a radioisotope generator
+topic: Space
+1 Voyager | Voyager 1 | Voyager 2
+1 Cassini | Cassini-Huygens
+1 Curiosity
+1 Perseverance
+2 New Horizons
+2 Galileo
+2 Pioneer | Pioneer 10 | Pioneer 11
+3 Ulysses
+3 Viking | Viking 1 | Viking 2
+3 Apollo | ALSEP
+*3 Transit | Transit 4A
+3 Nimbus | Nimbus III
+3 LES-8 | LES-9
+
+## Name a uranium or thorium mineral
+topic: Geology
+1 Uraninite | pitchblende
+2 Carnotite
+2 Monazite
+2 Autunite
+2 Torbernite
+3 Thorianite
+3 Thorite
+3 Coffinite
+3 Brannerite
+3 Uranophane
+3 Davidite
+*3 Tyuyamunite
+3 Zeunerite
+3 Becquerelite
+3 Curite
+3 Sklodowskite
+3 Metatorbernite
+3 Betafite
+3 Euxenite
+3 Samarskite
+
+## Name a French nuclear power station (operating)
+topic: Power stations
+1 Flamanville
+2 Gravelines
+2 Tricastin
+2 Cattenom
+2 Chinon
+3 Belleville
+3 Blayais | Le Blayais
+3 Bugey
+3 Chooz
+3 Civaux
+3 Cruas | Cruas-Meysse
+3 Dampierre | Dampierre-en-Burly
+3 Golfech
+3 Nogent | Nogent-sur-Seine
+3 Paluel
+3 Penly
+*3 Saint-Alban | Saint-Alban-Saint-Maurice
+3 Saint-Laurent | Saint-Laurent-des-Eaux
+
+## Name a Canadian nuclear power station (past or present)
+topic: Power stations
+1 Bruce
+2 Pickering
+2 Darlington
+3 Point Lepreau
+3 Gentilly
+3 Douglas Point
+*3 NPD | Nuclear Power Demonstration | Rolphton
+
+## Name a Japanese nuclear power station (past or present)
+topic: Power stations
+1 Fukushima Daiichi | Fukushima | Fukushima I
+2 Fukushima Daini | Fukushima II
+2 Kashiwazaki-Kariwa | Kashiwazaki
+2 Tokai
+3 Hamaoka
+3 Ikata
+3 Genkai
+3 Sendai
+3 Takahama
+3 Ohi | Oi
+3 Mihama
+3 Tsuruga
+3 Onagawa
+3 Tomari
+3 Shika
+3 Shimane
+3 Higashidori | Higashidōri
+*3 Monju
+3 Fugen
+
+## Name a US nuclear power station (past or present)
+topic: Power stations
+1 Three Mile Island | TMI
+1 Diablo Canyon
+2 Palo Verde
+2 Vogtle
+2 Indian Point
+2 San Onofre | SONGS
+2 Shippingport
+2 Browns Ferry
+3 Calvert Cliffs
+3 Millstone
+3 Seabrook
+3 Turkey Point
+3 Peach Bottom
+3 Comanche Peak
+3 South Texas Project | South Texas
+3 Watts Bar
+3 Oconee
+3 Salem
+3 Hope Creek
+3 Limerick
+3 Nine Mile Point
+3 Ginna | R. E. Ginna
+3 FitzPatrick | James A. FitzPatrick
+3 Fermi | Enrico Fermi
+3 Davis-Besse
+3 Perry
+3 Byron
+3 Braidwood
+3 LaSalle
+3 Dresden
+3 Quad Cities
+3 Clinton
+3 Prairie Island
+3 Monticello
+3 Callaway
+3 Wolf Creek
+3 Cooper
+3 Columbia | WNP-2
+3 Point Beach
+3 Palisades
+3 Pilgrim
+3 Vermont Yankee
+3 Maine Yankee
+3 Yankee Rowe | Yankee
+3 Connecticut Yankee | Haddam Neck
+3 Kewaunee
+3 Crystal River
+3 Rancho Seco
+3 Trojan
+3 Zion
+3 Fort Calhoun
+3 Surry
+3 North Anna
+3 Brunswick
+3 Shearon Harris | Harris
+3 McGuire
+3 Catawba
+3 H. B. Robinson | Robinson
+3 V. C. Summer | Summer
+3 Hatch | Edwin I. Hatch
+3 Farley | Joseph M. Farley
+3 Grand Gulf
+3 River Bend
+3 Waterford
+3 Arkansas Nuclear One | ANO
+3 St. Lucie | Saint Lucie
+3 Sequoyah
+3 Beaver Valley
+3 Susquehanna
+3 Big Rock Point
+3 Humboldt Bay
+3 Oyster Creek
+3 Duane Arnold
+3 La Crosse
+*3 Fort St. Vrain
+3 Elk River
+3 Saxton
+3 Pathfinder
+
+## Name a nuclear power station in Europe, outside the UK and France (past or present)
+topic: Power stations
+1 Chernobyl | Chornobyl
+1 Zaporizhzhia | Zaporizhia | Zaporozhye
+2 Olkiluoto
+2 Loviisa
+2 Forsmark
+2 Ringhals
+2 Oskarshamn
+2 Barsebäck | Barseback
+2 Doel
+2 Tihange
+2 Borssele
+2 Leibstadt
+2 Beznau
+2 Gösgen | Gosgen
+2 Mühleberg | Muhleberg
+2 Dukovany
+2 Temelín | Temelin
+2 Paks
+2 Kozloduy
+2 Cernavodă | Cernavoda
+2 Krško | Krsko
+2 Mochovce
+2 Bohunice
+2 Almaraz
+2 Ascó | Asco
+2 Isar
+2 Biblis
+3 Cofrentes
+3 Vandellòs | Vandellos
+3 Trillo
+3 Garoña | Garona | Santa María de Garoña
+3 Zorita | José Cabrera
+3 Ignalina
+3 Metsamor | Armenia
+3 Rivne
+3 Khmelnytskyi | Khmelnitsky
+3 South Ukraine | Pivdennoukrainsk
+3 Ostrovets | Belarusian | Astravets
+3 Grohnde
+3 Brokdorf
+3 Emsland
+3 Neckarwestheim
+3 Gundremmingen
+3 Krümmel | Krummel
+3 Brunsbüttel | Brunsbuttel
+3 Philippsburg
+3 Grafenrheinfeld
+3 Unterweser
+3 Obrigheim
+3 Greifswald | Lubmin
+3 Rheinsberg
+3 Stade
+3 Würgassen | Wurgassen
+3 Mülheim-Kärlich | Mulheim-Karlich
+3 Kalkar
+*3 Zwentendorf     # finished in Austria but never switched on after a 1978 referendum
+3 Caorso
+3 Trino
+3 Latina
+3 Garigliano
+3 Leningrad | Sosnovy Bor
+3 Kola
+3 Novovoronezh
+3 Kursk
+3 Smolensk
+3 Kalinin
+3 Balakovo
+3 Rostov | Volgodonsk
+3 Beloyarsk
+3 Obninsk
+3 Lingen
+3 Hamm-Uentrop | THTR-300
+3 Jülich | AVR | Julich
+3 Dodewaard
+3 Halden
+3 Ågesta | Agesta
+
+## Name a nuclear power station in Asia or the Middle East, outside Japan (past or present)
+topic: Power stations
+1 Bushehr
+2 Kori
+2 Barakah
+2 Daya Bay
+2 Kudankulam
+2 Tarapur
+2 Hanul | Uljin
+2 Hanbit | Yeonggwang
+2 Wolsong
+2 Taishan
+2 Qinshan
+2 Tianwan
+3 Shin Kori
+3 Saeul
+3 Shin Hanul
+3 Ling Ao
+3 Yangjiang
+3 Fuqing
+3 Hongyanhe
+3 Ningde
+3 Fangchenggang
+3 Changjiang
+3 Haiyang
+3 Sanmen
+3 Shidaowan
+3 Xudabao
+3 Zhangzhou
+3 San'ao
+3 Kaiga
+3 Rawatbhata | Rajasthan
+3 Kakrapar
+3 Narora
+3 Kalpakkam | Madras
+3 Chashma
+3 Karachi | KANUPP
+3 Kuosheng
+3 Chinshan
+3 Maanshan
+3 Lungmen
+3 Rooppur
+*3 Akkuyu
+3 Lianjiang
+3 Xiapu
+3 Shin Wolsong
+3 Bilibino
+3 Aktau | BN-350 | Shevchenko

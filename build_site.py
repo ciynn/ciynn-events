@@ -1388,31 +1388,36 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     # ---- Daily Nucleus: a daily game (the page picks today's puzzle itself; see game.py)
     import game
     gdata = {"start": game.START, "url": CFG["base_url"].rstrip("/") + "/play", "names": game.NAMES, "symbols": game.SYMBOLS,
-             "aliases": {k: v for k, v in game.ALIASES.items()}, "puzzles": game.puzzles()}
+             "aliases": {k: v for k, v in game.ALIASES.items()}, **game.build()}
     gjson = json.dumps(gdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    gm = page_head("Daily Nucleus", "One question a day with many right answers. Name as many as you can: rarer answers "
-                   "score more, and one hidden answer, the Isomer, is worth a bonus. Three wrong guesses and the round ends.") + f"""
+    gm = page_head("Daily Nucleus", "Five nuclear questions a day, each with many right answers. You get three guesses "
+                   "per question and score your rarest answer, so skip the obvious ones. Each question also hides its "
+                   "rarest answer, the Isomer.") + f"""
 <section class="section"><div class="wrap nk-wrap">
   <div class="nk" id="nucleus"><noscript><p>The game needs JavaScript switched on.</p></noscript></div>
   <script type="application/json" id="nucleus-data">{gjson}</script>
   <div class="nk-more">
     <details class="nk-how"><summary>How to play</summary><div class="prose">
-      <p>Type an answer and press Guess. Elements can be a name or a symbol (<i>tin</i> or <i>Sn</i>); isotopes
-        a mass number (<i>118</i>, <i>Sn-118</i> or <i>tin-118</i>). Small spelling slips are forgiven.</p>
-      <p>Common answers score 1 point, less common ones 2 and rare ones 3. One answer is the Isomer: find it for
-        5 more. A wrong answer uses up one of your three guesses; a typo or an answer you've already given doesn't.
-        Stop whenever you like to see every answer.</p>
-      <p>Everyone gets the same puzzle, and a new one arrives at midnight in London. Your scores stay in this
-        browser only.</p>
+      <p>Each question has many right answers, marked by how rare they are: common answers score 1 point,
+        uncommon 2 and rare 3. The Isomer, the one rarest answer, scores 5 and ends the question straight away.</p>
+      <p>You get three guesses per question, right or wrong, and your score is your rarest answer. So a common
+        answer is a safe start, and then it's worth trying for something rarer. A typo, or an answer
+        you've already given, doesn't use a guess.</p>
+      <p>Type elements as a name or a symbol (<i>tin</i> or <i>Sn</i>), isotopes as <i>Sn-118</i>, <i>118Sn</i> or
+        <i>tin-118</i> (or just the mass number when the question names the element), and everything else in words.
+        Small spelling slips are forgiven.</p>
+      <p>Questions cover power stations, reactors, fusion, medicine, particles, detectors, labs, history, people,
+        waste, space and the chart of nuclides. Everyone gets the same five, and new ones arrive at midnight in
+        London. Your scores stay in this browser only.</p>
       <p class="small muted">Isotope data from the <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"{ext("https://www-nds.iaea.org/")}>IAEA
         Live Chart of Nuclides</a>: "found in nature" means a measured natural abundance, and half-lives are
-        for ground states.</p>
+        for ground states. Think we've missed a right answer? <a href="mailto:{esc(CFG['email'])}?subject=Daily%20Nucleus">Tell us</a>.</p>
     </div></details>
     <details class="nk-how" hidden><summary>Yesterday's answers</summary><div id="nucleus-yesterday"></div></details>
   </div>
 </div></section>
 <script src="assets/game.js?v={asset_v('game.js')}" defer></script>"""
-    write("play.html", layout("play.html", "Daily Nucleus", gm, "A daily nuclear physics puzzle: name as many answers as you can and find the hidden Isomer.", "play.html"))
+    write("play.html", layout("play.html", "Daily Nucleus", gm, "Five nuclear questions a day: name the rarest answers you can and find the hidden Isomers.", "play.html"))
 
     # ---- join
     ACCOUNT_ROUTE = f"""
