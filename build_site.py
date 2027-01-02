@@ -1172,7 +1172,6 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     physics, engineering, chemistry, medicine, policy and beyond. Talks, workshops, site visits and a summer school,
     hosted by the {esc(CFG['host'].split(',')[0])}.</p>
   <div class="actions"><a class="btn btn-gold" href="join.html">Join the network</a><a class="btn btn-line" href="events.html">See what's on</a></div>
-  {social_links()}
 </div>{MARK}</section>
 
 <section class="section"><div class="wrap">
