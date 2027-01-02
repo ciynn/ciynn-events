@@ -6,7 +6,7 @@ it to the internet over HTTPS, so nothing else on the machine is reachable.
 
     POST /api/submit   {"form": "join", "fields": {...}, "website": "", "ms": 5400}  -> {"ok": true}
     GET  /api/health   -> {"ok": true}
-    /api/members/...   member accounts (members.py)
+    /api/members/...   member accounts (members.py), and the game's scores, friends and reminders (play_api.py)
 
 Form answers are encrypted before they are stored (vault.py); read them with export.py.
 
@@ -39,7 +39,8 @@ FORM_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{1,60}$")
 EMAIL = re.compile(r"^[^@\s]{1,80}@[^@\s]{1,120}\.[^@\s]{2,20}$")
 MAX_BODY, MAX_FIELDS, MAX_KEY, MAX_VALUE = 64 * 1024, 40, 200, 6000
 RATE, WINDOW = 12, 3600
-LIMITS = {"form": (12, 3600), "signup": (5, 3600), "login": (20, 900), "name": (60, 900), "forgot": (5, 3600), "reset": (10, 900)}
+LIMITS = {"form": (12, 3600), "signup": (5, 3600), "login": (20, 900), "name": (60, 900), "forgot": (5, 3600), "reset": (10, 900),
+          "score": (60, 3600), "dist": (240, 900), "friend": (40, 3600)}
 
 DATA.mkdir(mode=0o700, exist_ok=True)
 SALT_FILE = DATA / "salt"
@@ -179,6 +180,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     vault.load_keys()                             # stop now, clearly, if the key file is missing
+    members.play_api.start_reminders()            # daily Daily Nucleus reminders (Web Push)
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     srv.daemon_threads = True
     print(f"ciynn-forms listening on 127.0.0.1:{PORT}", flush=True)

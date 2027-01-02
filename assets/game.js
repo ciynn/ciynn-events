@@ -1,7 +1,8 @@
 /* Daily Nucleus (play.html). One set of five questions a day (set n on day n, counted in London). Each question
    has many right answers and the player gets one guess, scored by how rare it is: 1 to 3 points, 5 for the
    hidden Isomer, 0 if wrong. Past sets can be played from the list under the game (?day=n); they don't count
-   towards the stats. Progress and stats stay in this browser (localStorage); nothing is sent anywhere. */
+   towards the stats. Progress and stats stay in this browser (localStorage). Signed-in members also save their
+   daily scores to the network's server, see friends' scores and can turn on a daily reminder (Web Push, sw.js). */
 (function () {
   'use strict';
   var root = document.getElementById('nucleus');
@@ -580,4 +581,209 @@
     pl.closest('details').hidden = false;
     if (past) pl.closest('details').open = true;
   }
+
+  // ---------- members: saved scores, friends, daily reminders (only when the page has the members' server address)
+  var API = root.dataset.api || '';
+  function session() { try { var s = JSON.parse(localStorage.getItem('ciynn-session')); return s && s.expires * 1000 > Date.now() ? s : null; } catch (e) { return null; } }
+  function api(method, route, body) {
+    var s = session(), headers = { 'Content-Type': 'application/json' };
+    if (s) headers.Authorization = 'Bearer ' + s.token;
+    return fetch(API + route, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, credentials: 'omit' })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (r.status === 401) { try { localStorage.removeItem('ciynn-session'); } catch (e) {} }
+          return r.ok ? j : Promise.reject(j);
+        });
+      }, function () { return Promise.reject({ message: 'Couldn’t reach the members’ server. Please try again in a minute.' }); });
+  }
+  function signedIn() { return !!(API && session()); }
+  var SIGNIN = 'members.html?next=play';
+
+  function syncScores() {                                 // send every day played here; the first score saved for a day stands
+    if (!signedIn()) return Promise.resolve();
+    var out = {};
+    Object.keys(store.hist).forEach(function (d) { out[d] = { score: store.hist[d] }; });
+    if (store.hist[today] != null && G.done && !past) out[today] = { score: store.hist[today], isomers: isomers() };
+    if (!Object.keys(out).length) return Promise.resolve();
+    return api('POST', 'game/scores', { scores: out }).catch(function () {});
+  }
+
+  // the real spread of today's scores once enough members have played, blended in as more play
+  function realRank() {
+    if (!API || past) return;
+    api('GET', 'game/dist?day=' + today).then(function (r) {
+      if (!r.n || !Object.keys(r.counts).length) return;
+      var t = total(), below = 0, same = 0;
+      Object.keys(r.counts).forEach(function (s) { if (+s < t) below += r.counts[s]; else if (+s === t) same += r.counts[s]; });
+      var real = 100 * (below + same / 2) / r.n, w = Math.min(1, r.n / 50);
+      var pc = Math.round(w * real + (1 - w) * percentile(t));
+      var rank = end.querySelector('.nk-rank');
+      if (rank) rank.textContent = pc >= 50 ? 'You’re in the top ' + Math.max(1, 100 - pc) + '% of players' : 'Better than ' + pc + '% of players';
+    }, function () {});
+  }
+
+  function button(text, cls, fn) { var b = el('button', cls || 'btn btn-line', text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function msgLine() { var p = el('p', 'nk-msg'); p.setAttribute('role', 'status'); return p; }
+
+  // signed out: a one-off prompt after finishing, and a quiet line in the results
+  function invite(first) {
+    var box = el('section', 'nk-social nk-invite');
+    box.appendChild(el('h3', '', 'Keep your scores and play with friends'));
+    box.appendChild(el('p', '', 'With a free account your scores are saved on every device, you can see how your friends did each day, and you can get a daily reminder.'));
+    var a = el('div', 'nk-acts'), go = el('a', 'btn btn-navy', 'Sign in or create an account'); go.href = SIGNIN;
+    a.appendChild(go); box.appendChild(a);
+    end.appendChild(box);
+    if (first && !store.noInvite && typeof HTMLDialogElement === 'function') {
+      var d = el('dialog', 'nk-dialog');
+      d.setAttribute('aria-labelledby', 'nk-dialog-h');
+      var h = el('h2', '', 'Save your score?'); h.id = 'nk-dialog-h'; d.appendChild(h);
+      d.appendChild(el('p', '', 'Create a free account to keep your scores, add friends and get a daily reminder. It takes a minute.'));
+      var acts = el('div', 'nk-acts'), yes = el('a', 'btn btn-navy', 'Create an account'); yes.href = 'members.html?next=play#create';
+      acts.appendChild(yes);
+      acts.appendChild(button('Not now', 'btn btn-line', function () { store.noInvite = 1; save(); d.close(); }));
+      d.appendChild(acts);
+      document.body.appendChild(d);
+      setTimeout(function () { try { d.showModal(); } catch (e) {} }, 900);
+    }
+  }
+
+  // signed in: friends and reminders
+  function friends(box) {
+    var sec = el('section', 'nk-social nk-friends');
+    sec.appendChild(el('h3', '', 'Friends'));
+    var body = el('div'), msg = msgLine();
+    sec.appendChild(body);
+    var form = el('form', 'nk-addfriend');
+    var lab = el('label'), inp = el('input'); inp.name = 'username'; inp.autocomplete = 'off'; inp.required = true; inp.maxLength = 30;
+    inp.placeholder = 'Their username';
+    lab.appendChild(el('span', '', 'Add a friend by username')); lab.appendChild(inp);
+    form.appendChild(lab);
+    var add = el('button', 'btn btn-navy', 'Send request'); add.type = 'submit'; form.appendChild(add);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      api('POST', 'friends/add', { username: inp.value.trim() }).then(function (r) {
+        msg.textContent = r.state === 'friends' ? 'You’re now friends.' : 'Request sent. They’ll see it next time they play.';
+        inp.value = ''; load();
+      }, function (er) { msg.textContent = (er && er.message) || 'Couldn’t send that request.'; });
+    });
+    sec.appendChild(form); sec.appendChild(msg);
+    box.appendChild(sec);
+
+    function avg(sc) {
+      var v = Object.keys(sc).filter(function (d) { return +d > today - 30; }).map(function (d) { return sc[d]; });
+      return v.length ? (v.reduce(function (a, b) { return a + b; }, 0) / v.length).toFixed(1).replace(/\.0$/, '') : '–';
+    }
+    function load() {
+      api('GET', 'friends').then(function (r) {
+        body.textContent = '';
+        r.incoming.forEach(function (p) {
+          var row = el('p', 'nk-req');
+          row.appendChild(el('span', '', p.name + ' (' + p.username + ') wants to be friends. '));
+          row.appendChild(button('Accept', 'btn btn-navy btn-sm', function () { api('POST', 'friends/answer', { username: p.username, accept: true }).then(load); }));
+          row.appendChild(button('Decline', 'btn btn-line btn-sm', function () { api('POST', 'friends/answer', { username: p.username, accept: false }).then(load); }));
+          body.appendChild(row);
+        });
+        var t = el('table', 'nk-board');
+        var cap = el('caption', '', 'Today’s scores, and the average over the last 30 days'); t.appendChild(cap);
+        var hr = el('tr'); ['', 'Today', '30-day average', ''].forEach(function (h) { var th = el('th', '', h); th.scope = 'col'; hr.appendChild(th); });
+        var thead = el('thead'); thead.appendChild(hr); t.appendChild(thead);
+        var tb = el('tbody');
+        var people = [{ name: 'You', username: r.me.username, scores: r.me.scores, me: true }].concat(r.friends);
+        people.sort(function (a, b) { return (b.scores[r.today] == null ? -1 : b.scores[r.today]) - (a.scores[r.today] == null ? -1 : a.scores[r.today]); });
+        people.forEach(function (p) {
+          var tr = el('tr', p.me ? 'me' : '');
+          var th = el('th', '', p.me ? 'You' : p.name); th.scope = 'row'; tr.appendChild(th);
+          var s = p.scores[r.today];
+          tr.appendChild(el('td', '', s == null ? 'Not played yet' : s + ' / 25'));
+          tr.appendChild(el('td', '', avg(p.scores)));
+          var td = el('td');
+          if (!p.me) td.appendChild(button('Remove', 'nk-link', function () {
+            if (window.confirm('Remove ' + p.name + ' from your friends?')) api('POST', 'friends/remove', { username: p.username }).then(load);
+          }));
+          tr.appendChild(td); tb.appendChild(tr);
+        });
+        t.appendChild(tb);
+        body.appendChild(t);
+        if (!r.friends.length) body.appendChild(el('p', 'nk-small', 'No friends yet. Ask for their username, or share yours: ' + r.me.username + '.'));
+        else body.appendChild(el('p', 'nk-small', 'Your username is ' + r.me.username + '.'));
+        if (r.outgoing.length) body.appendChild(el('p', 'nk-small', 'Waiting for ' + listWords(r.outgoing.map(function (p) { return p.name; })) + ' to accept.'));
+      }, function (er) { body.textContent = (er && er.message) || 'Couldn’t load your friends.'; });
+    }
+    load();
+  }
+
+  function b64ToBytes(s) {
+    var b = atob((s + '==='.slice((s.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')), out = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) out[i] = b.charCodeAt(i);
+    return out;
+  }
+  function reminders(box) {
+    var sec = el('section', 'nk-social nk-remind');
+    sec.appendChild(el('h3', '', 'Daily reminder'));
+    var body = el('div'), msg = msgLine();
+    sec.appendChild(body); sec.appendChild(msg);
+    box.appendChild(sec);
+    var ics = el('a', '', 'add a daily reminder to your calendar'); ics.href = 'daily-nucleus.ics'; ics.download = 'daily-nucleus.ics';
+    function calendarLine(text) { var p = el('p', 'nk-small', text); p.appendChild(ics); p.appendChild(document.createTextNode('.')); return p; }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      var iOS = /iPhone|iPad/.test(navigator.userAgent);
+      body.appendChild(el('p', '', iOS ? 'On iPhone and iPad, reminders work once you add this page to your Home Screen (Share, then Add to Home Screen) and open the game from there.'
+        : 'This browser can’t show reminders from websites.'));
+      body.appendChild(calendarLine('Or '));
+      return;
+    }
+    var hourSel = el('select'); hourSel.name = 'hour';
+    for (var h = 6; h <= 22; h++) { var o = el('option', '', (h < 10 ? '0' : '') + h + ':00'); o.value = h; hourSel.appendChild(o); }
+    hourSel.value = 9;
+    var lab = el('label', 'nk-hour'); lab.appendChild(el('span', '', 'Remind me at')); lab.appendChild(hourSel);
+    var on = button('Turn on reminders', 'btn btn-navy', subscribe), off = button('Turn off', 'btn btn-line', unsubscribe);
+    body.appendChild(el('p', '', 'A notification each day if you haven’t played yet (UK time).'));
+    body.appendChild(lab); body.appendChild(on); body.appendChild(off);
+    body.appendChild(calendarLine('Prefer your calendar? You can '));
+    function state(sub) { on.hidden = !!sub; off.hidden = !sub; hourSel.disabled = !!sub; }
+    var reg = navigator.serviceWorker.register('sw.js');
+    reg.then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
+      state(sub);
+      if (sub && store.remindHour) hourSel.value = store.remindHour;
+    }, function () { state(null); });
+    function subscribe() {
+      msg.textContent = '';
+      Notification.requestPermission().then(function (p) {
+        if (p !== 'granted') { msg.textContent = 'Notifications are blocked for this site. Allow them in your browser’s settings, then try again.'; return; }
+        return Promise.all([reg, api('GET', 'push/key')]).then(function (x) {
+          return x[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(x[1].key) });
+        }).then(function (sub) {
+          return api('POST', 'push/subscribe', { subscription: sub.toJSON(), hour: +hourSel.value }).then(function () {
+            store.remindHour = +hourSel.value; save(); state(sub);
+            msg.textContent = 'Reminders are on, at ' + hourSel.options[hourSel.selectedIndex].text + ' each day you haven’t played.';
+          });
+        });
+      }).catch(function (er) { msg.textContent = (er && er.message) || 'Couldn’t turn on reminders in this browser.'; });
+    }
+    function unsubscribe() {
+      reg.then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
+        if (!sub) { state(null); return; }
+        var endpoint = sub.endpoint;
+        return sub.unsubscribe().then(function () { return api('POST', 'push/unsubscribe', { endpoint: endpoint }); })
+          .then(function () { state(null); msg.textContent = 'Reminders are off.'; });
+      }).catch(function () { msg.textContent = 'Couldn’t turn reminders off. Try again, or block notifications for this site in your browser.'; });
+    }
+  }
+
+  function social(first) {
+    if (!API) return;
+    var old = end.querySelector('.nk-socialwrap'); if (old) old.remove();
+    var inv = end.querySelector('.nk-invite'); if (inv) inv.remove();
+    realRank();
+    if (!signedIn()) { invite(first); return; }
+    var wrap = el('div', 'nk-socialwrap');
+    end.appendChild(wrap);
+    syncScores().then(function () { friends(wrap); reminders(wrap); });
+  }
+
+  var baseFinish = finish, baseDrawEnd = drawEnd, firstTime = false;    // the results screen gets the members' part
+  drawEnd = function () { baseDrawEnd(); social(firstTime); firstTime = false; };
+  finish = function (first) { firstTime = !!first; baseFinish(first); };
+  if (G.done) social(false);
+  else if (signedIn()) syncScores();
 })();

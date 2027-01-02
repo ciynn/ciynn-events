@@ -1439,7 +1439,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     gm = page_head("Daily Nucleus", "Five nuclear questions, one guess each. The rarer your answer, the more it "
                    "scores, and each question hides one rarest answer: the Isomer. A new set every day at midnight.") + f"""
 <section class="section"><div class="wrap nk-wrap">
-  <div class="nk" id="nucleus"><noscript><p>The game needs JavaScript switched on.</p></noscript></div>
+  <div class="nk" id="nucleus"{f' data-api="{members_api()}"' if accounts_on() else ''}><noscript><p>The game needs JavaScript switched on.</p></noscript></div>
   <script type="application/json" id="nucleus-data">{gjson}</script>
   <div class="nk-more">
     <details class="nk-how"><summary>How to play</summary><div class="prose">
@@ -1462,7 +1462,40 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   </div>
 </div></section>
 <script src="assets/game.js?v={asset_v('game.js')}" defer></script>"""
-    write("play.html", layout("play.html", "Daily Nucleus", gm, "A daily set of five nuclear questions with one guess each: the rarer your answer, the more it scores.", "play.html"))
+    game_head = (f'<link rel="manifest" href="daily-nucleus.webmanifest">\n'
+                 f'<link rel="apple-touch-icon" href="assets/icon-192.png?v={asset_v('icon-192.png')}">\n<meta name="theme-color" content="#121A4A">')
+    write("play.html", layout("play.html", "Daily Nucleus", gm, "A daily set of five nuclear questions with one guess each: the rarer your answer, the more it scores.",
+                              "play.html", head_extra=game_head))
+    # the reminder's service worker: the server sends an empty push, and this shows the notification
+    (OUT / "sw.js").write_text("""// Daily Nucleus reminders. The server sends an empty Web Push message (no content) to members who asked for a
+// reminder and haven't played yet; this shows it, and a tap opens the game.
+self.addEventListener('push', function (e) {
+  e.waitUntil(self.registration.showNotification('Daily Nucleus', {
+    body: 'Today\u2019s five questions are ready.', icon: 'assets/icon-192.png', badge: 'assets/icon-192.png', tag: 'daily-nucleus'
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = new URL('play.html', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (ws) {
+    for (var i = 0; i < ws.length; i++) if (ws[i].url.indexOf('/play') >= 0 && 'focus' in ws[i]) return ws[i].focus();
+    return clients.openWindow(url);
+  }));
+});
+""", encoding="utf-8")
+    # so the game can be added to a phone's home screen (iPhones only allow reminders from home-screen apps)
+    (OUT / "daily-nucleus.webmanifest").write_text(json.dumps({
+        "name": "Daily Nucleus", "short_name": "Nucleus", "start_url": "play.html", "scope": "./", "display": "standalone",
+        "background_color": "#FFFFFF", "theme_color": "#121A4A",
+        "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1), encoding="utf-8")
+    # a daily calendar reminder, for browsers that can't show notifications
+    write_calendar_file("daily-nucleus.ics", [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CIYNN//website//EN", "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT", "UID:daily-nucleus@ciynn.github.io", f"DTSTAMP:{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}",
+        f"DTSTART;TZID=Europe/London:{TODAY:%Y%m%d}T090000", f"DTEND;TZID=Europe/London:{TODAY:%Y%m%d}T091000",
+        "RRULE:FREQ=DAILY", "SUMMARY:Daily Nucleus", "DESCRIPTION:Today's five nuclear questions are ready.",
+        f"URL:{CFG['base_url']}play", "END:VEVENT", "END:VCALENDAR"])
 
     # ---- join
     ACCOUNT_ROUTE = f"""
@@ -1796,8 +1829,18 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     browser counts which subjects you open, again only on your device. None of it is sent to us or anyone else, and
     "Forget me" deletes it. If you never use the page, nothing is stored.</p>
   <h2>The daily game</h2>
-  <p>Daily Nucleus keeps your progress and scores in your own browser's storage, on your device. Nothing about your
-    games is sent to us or anyone else, and clearing your browser's site data removes it.</p>
+  <p>Daily Nucleus keeps your progress and scores in your own browser's storage, on your device; clearing your
+    browser's site data removes them. If you play without signing in, nothing about your games is sent to us.</p>
+  <p>If you're signed in to a member account, your score for each day is also saved on the network's server, so you
+    keep it on every device. Friends you have accepted see your username, name and daily scores; someone you send a
+    friend request to sees your username and name. Nobody else sees your scores. Once at least five members have played
+    a day's set, the game uses how many people got each score that day to show where you rank; only those counts are
+    shared, never names.</p>
+  <p>If you turn on reminders, your browser gives us an address to send notifications to, which we keep encrypted, and
+    we keep the hour you chose. Each day you haven't played, we send an empty message to that address through your
+    browser maker's push service (Google, Apple, Mozilla or Microsoft), and your browser shows the reminder. Turn
+    reminders off in the game, or block notifications for this site, and they stop. Deleting your account deletes your
+    scores, friends and reminders.</p>
   <h2 id="members">Member accounts</h2>
   <p>If you create a free account, your account and profile are kept on the network's own server, a computer run by
     the student committee in Liverpool, reached over an encrypted (HTTPS) connection. Everything in your account is
@@ -2055,9 +2098,16 @@ def members_page() -> str:
   <h3>Directory</h3>
   <label class="agree wide"><input type="checkbox" name="in_directory"> <span>List me in the members' directory, so other
     members can see my name, pronouns, status, department, research area, skills, mentoring choice, LinkedIn and ORCID.</span></label>
-  <div class="actions"><button class="btn btn-navy" type="submit">Save my profile</button></div>
+  <div class="actions pf-save"><button class="btn btn-navy" type="submit">Save my profile</button>
+    <span class="pf-dirty" data-dirty hidden>You have unsaved changes</span></div>
   <p class="form-msg hidden" role="status" data-msg></p>
 </form>"""
+    # each part of the profile in its own box, so the long form reads as short steps
+    head_, *parts = profile_form.split("\n  <h3>")
+    tail_ = parts[-1].split('\n  <div class="actions pf-save">', 1)
+    parts[-1] = tail_[0]
+    profile_form = (head_ + "".join(f'\n  <section class="pf-sec"><h3>{x}\n  </section>' for x in parts)
+                    + '\n  <div class="actions pf-save">' + tail_[1])
 
     body = head + f"""
 <section class="section"><div class="wrap members" data-members data-api="{esc(api)}">
@@ -2087,6 +2137,8 @@ def members_page() -> str:
       <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="agree"><input type="checkbox" name="agree" required> <span>I've read the <a href="privacy.html#members">privacy notice</a>
         and I'm happy for the network to keep my account details.</span></label>
+      <label class="agree"><input type="checkbox" name="mailing"> <span>Send me the network's emails about events and
+        opportunities. You can stop them at any time.</span></label>
       <div class="actions"><button class="btn btn-navy" type="submit">Create my account</button></div>
       <p class="form-msg hidden" role="status" data-msg></p>
     </form>
@@ -2106,10 +2158,23 @@ def members_page() -> str:
   </div>
 
   <div data-state="in" class="hidden">
-    <div class="member-top"><h2>Hello, <span data-hello></span></h2><button class="btn btn-line" type="button" data-signout>Sign out</button></div>
+    <header class="member-head">
+      <span class="member-avatar" aria-hidden="true" data-initials></span>
+      <div class="member-who"><h2>Hello, <span data-hello></span></h2>
+        <p><span data-username></span> <span class="member-status" data-status></span></p></div>
+      <button class="btn btn-line" type="button" data-signout>Sign out</button>
+    </header>
     <p class="note hidden" data-pending>Welcome! Your profile is ready to fill in now. The directory and member exclusives open once the
       committee has approved your account, which we do every few days.</p>
-    <div class="tabs" role="tablist" data-tabs>
+    <div class="member-glance">
+      <div class="glance"><p class="glance-k">Your profile</p>
+        <div class="meter" role="progressbar" aria-label="Profile filled in" aria-valuemin="0" aria-valuemax="100" data-meter><i></i></div>
+        <p class="glance-v" data-meter-text></p></div>
+      <a class="glance glance-link" href="play.html"><p class="glance-k">Daily Nucleus</p>
+        <p class="glance-big">Play today's set</p><p class="glance-v">Your scores are saved, and you can add friends and a daily reminder.</p></a>
+    </div>
+    <div class="member-body">
+    <div class="tabs member-nav" role="tablist" aria-orientation="vertical" data-tabs>
       <button type="button" role="tab" data-tab="profile" aria-selected="true">Your profile</button>
       <button type="button" role="tab" data-tab="foryou" aria-selected="false">For you</button>
       <button type="button" role="tab" data-tab="exclusives" aria-selected="false">Member exclusives</button>
@@ -2140,6 +2205,7 @@ def members_page() -> str:
         <p>This deletes your account and profile straight away, and can't be undone. Enter your password to confirm.</p>
         <label class="field"><span>Your password</span><input name="password" type="password" autocomplete="current-password" required></label>
         <div class="actions"><button class="btn btn-line" type="submit">Delete my account</button></div><p class="form-msg hidden" role="status" data-msg></p></form>
+    </div>
     </div>
   </div>
   <noscript><p class="note">The members' area needs JavaScript.</p></noscript>

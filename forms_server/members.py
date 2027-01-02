@@ -198,7 +198,9 @@ def r_signup(con, h, b, limit, path):
     if con.execute("select 1 from users where name_idx = ?", (vault.index("name", name),)).fetchone():
         raise Fail(409, "taken", "That username is taken. Try another.")
     uid = uuid.uuid4().hex
-    rec = {"email": email, "username": name, "profile": clean_profile({"full_name": full, "email_updates": ["events"]}, {})}
+    # the network's emails only if the box was ticked: consent can't be assumed (PECR)
+    mail = ["events"] if b.get("mailing") is True else []
+    rec = {"email": email, "username": name, "profile": clean_profile({"full_name": full, "email_updates": mail}, {})}
     con.execute("insert into users (id, email_idx, name_idx, pw, data, created) values (?, ?, ?, ?, ?, ?)",
                 (uid, vault.index("email", email), vault.index("name", name), pw, vault.seal(rec, f"user:{uid}"), time.time()))
     return 200, {"ok": True, **new_session(con, uid)}, {}
@@ -234,7 +236,7 @@ def r_logout(con, h, b, limit, path):
 def r_me(con, h, b, limit, path):
     uid = who(con, h)
     approved, created = con.execute("select approved, created from users where id = ?", (uid,)).fetchone()
-    return 200, {"ok": True, **public(load(con, uid), approved, created)}, {}
+    return 200, {"ok": True, **public(load(con, uid), approved, created), "game": play_api.mine(con, uid)}, {}
 
 
 def r_profile(con, h, b, limit, path):
@@ -351,6 +353,7 @@ def r_delete(con, h, b, limit, path):
 
 
 def delete_user(con, uid: str):
+    play_api.forget(con, uid)
     for t in ("sessions", "resets", "requests"):
         con.execute(f"delete from {t} where user_id = ?", (uid,))
     con.execute("delete from users where id = ?", (uid,))
@@ -361,3 +364,6 @@ ROUTES = {("POST", "username"): r_username, ("POST", "signup"): r_signup, ("POST
           ("GET", "directory"): r_directory, ("GET", "exclusives"): r_exclusives, ("GET", "file"): r_file,
           ("POST", "email"): r_email, ("POST", "password"): r_password, ("POST", "forgot"): r_forgot,
           ("POST", "reset"): r_reset, ("POST", "delete"): r_delete}
+
+import play_api  # noqa: E402  (scores, friends and reminders for the daily game; it uses the helpers above)
+ROUTES.update(play_api.ROUTES)

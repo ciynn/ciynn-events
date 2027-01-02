@@ -73,7 +73,7 @@
     if (!/^[A-Za-z0-9_.-]{3,30}$/.test(f.username.value.trim())) { say(msg, 'Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.', true); return; }
     if (!f.agree.checked) { say(msg, 'Please agree to the privacy notice to create an account.', true); return; }
     api('POST', 'signup', { email: f.email.value.trim(), password: f.password.value, username: f.username.value.trim(),
-                            full_name: f.full_name.value.trim(), agree: true, website: f.website ? f.website.value : '', ms: Date.now() - opened })
+                            full_name: f.full_name.value.trim(), agree: true, mailing: !!(f.mailing && f.mailing.checked), website: f.website ? f.website.value : '', ms: Date.now() - opened })
       .then(function (r) { if (!r.token) { say(msg, 'Thanks.'); return; } setSession(r); f.reset(); start(); }, sayErr(msg));
   });
   $('[data-forgot]').addEventListener('click', function () {
@@ -105,8 +105,26 @@
       else el.value = v == null ? '' : v;
     });
     $('[data-hello]').textContent = p.full_name ? p.full_name.split(' ')[0] : p.username;
+    var nm = (p.full_name || p.username || '').trim().split(/\s+/);
+    $('[data-initials]').textContent = (((nm[0] || '')[0] || '') + (nm.length > 1 ? nm[nm.length - 1][0] : '')).toUpperCase();
+    $('[data-username]').textContent = p.username ? '@' + p.username : '';
     toggleNeeds();
+    meter(p);
+    dirty(false);
   }
+  // how much of the profile is filled in: the parts that make suggestions, the directory and mentoring work
+  var PARTS = [['status', 'what you do'], ['department', 'department'], ['research_area', 'research area'], ['interests', 'interests'],
+               ['bio', 'a short bio'], ['skills', 'skills'], ['career_goals', 'career goals'], ['email_updates', 'which emails you want']];
+  function meter(p) {
+    var missing = PARTS.filter(function (x) { var v = p[x[0]]; return Array.isArray(v) ? !v.length : !v || v === 'unsaid'; });
+    var pc = Math.round(100 * (PARTS.length - missing.length) / PARTS.length), m = $('[data-meter]');
+    m.setAttribute('aria-valuenow', pc); m.firstElementChild.style.width = pc + '%';
+    $('[data-meter-text]').textContent = pc === 100 ? 'All filled in. Thanks!'
+      : pc + '% filled in. Still to add: ' + missing.slice(0, 3).map(function (x) { return x[1]; }).join(', ') + (missing.length > 3 ? ' and more' : '') + '.';
+  }
+  function dirty(on) { var d = $('[data-dirty]'); if (d) d.hidden = !on; }
+  PF.addEventListener('input', function () { dirty(true); });
+  PF.addEventListener('change', function () { dirty(true); });
   function collect() {
     var out = {}, lists = {};
     $$('input, select, textarea', PF).forEach(function (el) {
@@ -146,7 +164,7 @@
     data.for_you = { learn: $('[name="learn_toggle"]', PF).checked, model: local().model || null };
     delete data.learn_toggle;
     api('POST', 'profile', { profile: data }).then(function (r) {
-      profile = r.profile; syncForYou(profile); setMe(profile); say(msg, 'Saved.');
+      profile = r.profile; syncForYou(profile); setMe(profile); meter(profile); dirty(false); say(msg, 'Saved.');
     }, function (e) { say(msg, 'Couldn’t save: ' + ((e && e.message) || 'please try again.'), true); });
   });
 
@@ -263,7 +281,9 @@
       $('[name="learn_toggle"]', PF).checked = !!merged.learn;
       $('[data-email-now]').textContent = account.email;
       $$('[data-pending]').forEach(function (el) { el.classList.toggle('hidden', !!account.approved); });
+      var st = $('[data-status]'); st.textContent = account.approved ? 'Member' : 'Waiting for approval'; st.classList.toggle('wait', !account.approved);
       dirData = null;
+      if (/[?&]next=play\b/.test(location.search)) { location.href = 'play.html'; return; }   // came from the game
       show('in');
       saveForYou();
     }, function (e) {
