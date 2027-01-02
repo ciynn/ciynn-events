@@ -974,7 +974,7 @@ PHOTO_CREDITS = {   # file: (what it shows, author, licence, licence deed, sourc
                                  "https://commons.wikimedia.org/wiki/File:Frosted_cryostat_of_a_High-Purity_Germanium_(HPGe)_detector.jpg"),
     "news/vogtle_construction.jpg": ("Vogtle 3 and 4 under construction", "Charles C Watson Jr", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/",
                   "https://commons.wikimedia.org/wiki/File:Construction_at_Vogtle_Nuclear_Plant.jpg"),
-    "news/rooppur.jpg": ("Rooppur, Bangladesh", "মোঃ সাকিবুল হাসান", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+    "news/rooppur.jpg": ("Rooppur, Bangladesh", "Md. Sakibul Hasan", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
                   "https://commons.wikimedia.org/wiki/File:Cooling_Tower_of_Rooppur_Nuclear_Power_Plant.jpg"),
     "news/torness.jpg": ("Torness", "Richard West", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/",
                   "https://commons.wikimedia.org/wiki/File:Coastal_East_Lothian_,_Torness_Nuclear_Power_Station_-_geograph.org.uk_-_4065823.jpg"),
@@ -1017,6 +1017,9 @@ PHOTO_CREDITS = {   # file: (what it shows, author, licence, licence deed, sourc
     "about/james_chadwick.jpg": ("Sir James Chadwick, c. 1945", "Los Alamos National Laboratory", "public domain", "",
                                  "https://commons.wikimedia.org/wiki/File:James_Chadwick.jpg"),
 }
+
+
+assert all(all(ord(c) < 0x250 for c in v[1]) for v in PHOTO_CREDITS.values()), "write photo credits in Latin letters"
 
 
 def photo_credit(f: str) -> str:
