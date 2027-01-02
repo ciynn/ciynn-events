@@ -343,7 +343,7 @@
         if (!raw) return;
         var j = judge(q, raw);
         if (j.msg) { msg.textContent = j.msg; input.select(); return; }
-        r.k = j.k || null; r.miss = j.miss || ''; r.done = true;
+        r.k = j.k || null; r.miss = j.miss || ''; r.g = raw.slice(0, 60); r.done = true;
         G.q = Math.max(firstOpen(), 0);
         save(); drawQuestion(i);
       });
@@ -426,18 +426,34 @@
     return 'Nothing scored this time. There’s a new set every day.';
   }
 
+  // one row per question: the prompt, your answer with its rarity and points, the Isomer, and every answer.
+  // Without res (yesterday's answers) a row shows the Isomer instead of an answer.
   function summary(qs, res) {
     var ol = el('ol', 'nk-summary');
     qs.forEach(function (q, i) {
-      var li = el('li');
-      li.appendChild(el('span', 'q', q.prompt));
-      if (res) {
-        var k = res[i].k, p = ptsOf(q, k);
-        li.appendChild(el('span', 'a', k ? answerOf(q, k).label + ': ' + (p === GEM ? 'the Isomer' : WORD[p].toLowerCase()) + ', ' + plural(p) : 'Not an answer: 0 points'));
-      } else li.appendChild(el('span', 'a', 'The Isomer: ' + answerOf(q, q.gem).label));
+      var r = res && res[i], k = r && r.k, p = r ? ptsOf(q, k) : GEM, gem = answerOf(q, q.gem).label;
+      var li = el('li', 'nk-row t' + (r && !k ? 0 : p));
+      var hd = el('p', 'nk-row-q');
+      hd.appendChild(el('span', 'n', 'Question ' + (i + 1)));
+      hd.appendChild(document.createTextNode(q.prompt));
+      li.appendChild(hd);
+      var main = el('p', 'nk-row-a');
+      if (!r) {
+        main.appendChild(el('span', 'ans', gem));
+        main.appendChild(el('span', 'nk-chip', 'The Isomer'));
+      } else if (k) {
+        main.appendChild(el('span', 'ans', answerOf(q, k).label));
+        main.appendChild(el('span', 'nk-chip', p === GEM ? 'The Isomer' : WORD[p]));
+      } else {
+        main.appendChild(el('span', 'ans miss', r.g ? '\u201c' + r.g + '\u201d' : 'No answer'));
+        main.appendChild(el('span', 'nk-chip', 'Not on our list'));
+      }
+      if (r) main.appendChild(el('span', 'pts', plural(p)));
+      li.appendChild(main);
+      if (r) li.appendChild(el('p', 'nk-row-gem', k === q.gem ? 'You found the Isomer, the rarest answer.' : 'The Isomer was ' + gem + '.'));
       var d = el('details', 'nk-all');
-      d.appendChild(el('summary', '', 'All ' + q.answers.length + ' answers' + (res && res[i].k !== q.gem ? ' (the Isomer was ' + answerOf(q, q.gem).label + ')' : '')));
-      d.appendChild(answerList(q, res ? res[i].k : null));
+      d.appendChild(el('summary', '', 'All ' + q.answers.length + ' answers'));
+      d.appendChild(answerList(q, k || null));
       li.appendChild(d);
       ol.appendChild(li);
     });
@@ -497,19 +513,10 @@
     hero.appendChild(sc);
     end.appendChild(hero);
 
-    // the five answers at a glance
-    var tiles = el('ol', 'nk-tiles');
-    Qs.forEach(function (q, i) {
-      var k = G.res[i].k, p = ptsOf(q, k), li = el('li', 't' + (k ? p : 0));
-      var b = el('button', 'nk-tile'); b.type = 'button';
-      b.appendChild(el('span', 'n', 'Question ' + (i + 1)));
-      b.appendChild(el('span', 'ans', k ? answerOf(q, k).label : 'No score'));
-      b.appendChild(el('span', 'w', (k ? WORD[p] : 'Not an answer') + ', ' + plural(p)));
-      b.addEventListener('click', function () { showQuestion(i); root.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-      li.appendChild(b); tiles.appendChild(li);
-    });
-    end.appendChild(tiles);
-
+    var sheet = el('div', 'nk-sheet');
+    sheet.appendChild(el('h3', '', 'Your answers'));
+    sheet.appendChild(summary(Qs, G.res));
+    end.appendChild(sheet);
     var row = el('div', 'nk-statrow');
     var stats = el('dl', 'nk-stats'), hs = Object.keys(store.hist).map(function (d) { return store.hist[d]; });
     var avg = hs.length ? (hs.reduce(function (a, b) { return a + b; }, 0) / hs.length).toFixed(1).replace(/\.0$/, '') : '–';
@@ -522,10 +529,6 @@
     end.appendChild(row);
     if (past) end.appendChild(el('p', 'nk-small', 'Past sets don’t count towards your stats.'));
 
-    var sheet = el('div', 'nk-sheet');
-    sheet.appendChild(el('h3', '', 'Every answer'));
-    sheet.appendChild(summary(Qs, G.res));
-    end.appendChild(sheet);
   }
 
   if (G.done) finish(false); else drawQuestion(Math.max(firstOpen(), 0));
