@@ -27,6 +27,12 @@ MIN_ANSWERS = 25
 START = "2027-01-02"   # day 1
 # the isotope questions: only elements people across the nuclear industry (medicine, energy, protection, regulation) know
 ISOTOPE_ELEMENTS = "U I Cs Co Sr Rn Tc Ra".split()
+# sets people have already played, kept exactly as they were when the question list changes (set 1 first)
+PINNED = [
+    ["Name a country that is a member or associate member of CERN (2025)", 'Name a word beginning with "therm"',
+     "Name an everyday thing or product that is (or was) radioactive", "Name a part of the eye",
+     "Name a health and safety term or practice used at work"],
+]
 
 NAMES = """hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon
 phosphorus sulfur chlorine argon potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper
@@ -243,12 +249,19 @@ def build() -> dict:
     """
     g = puzzles()
     _seeded("daily-nucleus-written").shuffle(g["written"])
-    pools = [[q for q in g["written"] if q.get("theme") != "general"],      # nuclear and work questions
-             [q for q in g["written"] if q.get("theme") == "general"],      # general knowledge
-             g["isotope"], g["element"]]
-    allq = [q for pl in pools for q in pl]
-    need = SETS * 5
-    if len(allq) < need:
+    by_prompt = {q["prompt"]: q for k in ("written", "isotope", "element") for q in g[k]}
+    missing = [t for ps in PINNED for t in ps if t not in by_prompt]
+    if missing:
+        raise ValueError(f"pinned questions not found: {missing}")
+    pinned = [[by_prompt[t] for t in ps] for ps in PINNED]
+    used = {id(q) for ps in pinned for q in ps}
+    free = {k: [q for q in g[k] if id(q) not in used] for k in ("written", "isotope", "element")}
+    pools = [[q for q in free["written"] if q.get("theme") != "general"],   # nuclear and work questions
+             [q for q in free["written"] if q.get("theme") == "general"],   # lighter questions
+             free["isotope"], free["element"]]
+    allq = [q for ps in pinned for q in ps] + [q for pl in pools for q in pl]
+    need = (SETS - len(PINNED)) * 5
+    if len(allq) - len(used) < need:
         raise ValueError(f"{len(allq)} questions with {MIN_ANSWERS}+ answers; {SETS} sets need {need}")
     # use every pool in proportion, trimming the biggest pools if there are spare questions
     take = [len(pl) for pl in pools]
@@ -264,7 +277,7 @@ def build() -> dict:
     def swap_out(ch):                                   # swap one clashing question with one from another set
         for q in [q for q in ch if q["kind"] == "text"]:
             for other in chunks:
-                if other is ch:
+                if other is ch or any(other is f for f in fixed):
                     continue
                 for r in [r for r in other if r["kind"] == "text" and r.get("theme") == q.get("theme")]:
                     ch[ch.index(q)], other[other.index(r)] = r, q
@@ -272,8 +285,10 @@ def build() -> dict:
                         return True
                     ch[ch.index(r)], other[other.index(q)] = q, r
         return False
+    chunks = [list(ps) for ps in pinned] + chunks
+    fixed = [ch for ch in chunks[:len(pinned)]]
     for _ in range(5):                                  # until no set repeats a topic
-        for ch in chunks:
+        for ch in chunks[len(pinned):]:
             if clash(ch):
                 swap_out(ch)
     if any(clash(ch) for ch in chunks):
@@ -281,7 +296,10 @@ def build() -> dict:
 
     index = {id(p): i for i, p in enumerate(allq)}
     sets = []
-    for ch in chunks:                                   # written first, then alternate with the rest
+    for n, ch in enumerate(chunks):                     # written first, then alternate with the rest
+        if n < len(pinned):                             # pinned sets keep their order
+            sets.append([index[id(q)] for q in ch])
+            continue
         w = [q for q in ch if q["kind"] == "text"]
         o = [q for q in ch if q["kind"] != "text"]
         order = []

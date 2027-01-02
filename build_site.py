@@ -1443,7 +1443,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         Small spelling slips are forgiven, and if we can't read an element or isotope you can try again.</p>
       <p>Everyone plays the same set, and a new one opens at midnight in London. There are 50 sets, written for
         anyone in the nuclear world, from medicine and energy to project management, radiation protection and
-        regulation: every set mixes nuclear and work questions with general knowledge. Missed a day? Play it from Past sets below (past sets don't count towards your stats). Your
+        regulation: every set mixes nuclear, science, health and work questions. Missed a day? Play it from Past sets below (past sets don't count towards your stats). Your
         scores stay in this browser only.</p>
       <p class="small muted">Isotope data from the <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"{ext("https://www-nds.iaea.org/")}>IAEA
         Live Chart of Nuclides</a>: "found in nature" means a measured natural abundance, and half-lives are
