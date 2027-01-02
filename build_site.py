@@ -1889,7 +1889,7 @@ self.addEventListener('notificationclick', function (e) {
   <div><h2>Opening soon</h2><p>We're getting this section ready. When it opens it will hold papers, reports and project
     write-ups by our members, starting with the network's own research on the Chadwick Institute and the North West
     nuclear sector. Join the network to hear when it opens.</p>
-  <div class="actions"><a class="btn btn-navy" href="join.html">Join the network</a></div></div>
+  <div class="actions"><a class="btn btn-gold" href="join.html">Join the network</a></div></div>
 </div></div></section>"""
     write("research.html", layout("research.html", "Research", rs, "Papers, reports and projects by members of the Chadwick Institute Young Nuclear Network.", "research.html"))
 
@@ -1979,6 +1979,7 @@ self.addEventListener('notificationclick', function (e) {
     and a link; their descriptions and pictures stay on their sites. The pictures on the News page are our own
     licensed photos, chosen by topic; see <a href="accessibility.html#credits">credits</a>.</p>
 </div></div></section>"""
+    pv = re.sub(r"<h2([^>]*)>", lambda m: f"<h2{m.group(1)}>{TRAIL}", pv.replace('class="prose doc"', 'class="prose doc legal"'))
     write("privacy.html", layout("privacy.html", "Privacy", pv, "How the Chadwick Institute Young Nuclear Network handles personal data."))
     credit_rows = "".join(f"<li>{photo_credit(f)}</li>" for f in PHOTO_CREDITS)
     ac = page_head("Accessibility and credits", "How we try to make this website work for everyone, and who made the pictures, fonts and data it uses.")
@@ -2008,6 +2009,7 @@ self.addEventListener('notificationclick', function (e) {
     link to their pages; check the organiser's page before you book or apply. We aren't responsible for the content of
     other websites.</p>
 </div></div></section>"""
+    ac = re.sub(r"<h2([^>]*)>", lambda m: f"<h2{m.group(1)}>{TRAIL}", ac.replace('class="prose doc"', 'class="prose doc legal"'))
     write("accessibility.html", layout("accessibility.html", "Accessibility and credits", ac,
                                        "Accessibility statement and credits for the Chadwick Institute Young Nuclear Network website."))
     nf = page_head("Page not found", 'That page has moved or never existed. Try the <a href="index.html">home page</a> or our <a href="events.html">events</a>.')
@@ -2111,7 +2113,7 @@ def members_page() -> str:
   <div><h2>Member accounts are coming soon</h2><p>Soon you'll be able to create a free account, keep your profile and choices,
     and see member exclusives. Until then, you can still pick your interests on the <a href="for-you.html">For you</a> page
     (kept in your browser) and join our mailing list.</p>
-  <div class="actions"><a class="btn btn-navy" href="join.html">Join the mailing list</a><a class="btn btn-line" href="for-you.html">For you</a></div></div>
+  <div class="actions"><a class="btn btn-gold" href="join.html">Join the mailing list</a><a class="btn btn-line" href="for-you.html">For you</a></div></div>
 </div></div></section>"""
         return layout("members.html", "Members", body, "The members' area of the Chadwick Institute Young Nuclear Network.", "members.html")
 
@@ -2227,7 +2229,7 @@ def members_page() -> str:
       <div class="actions"><button class="btn btn-navy" type="submit">Create my account</button></div>
       <p class="form-msg hidden" role="status" data-msg></p>
     </form>
-    <aside class="perks"><h2>With a free account you can</h2>
+    <aside class="perks"><h2>{TRAIL}With a free account you can</h2>
       <ul class="checks"><li><strong>Profile.</strong> Your interests and event needs, kept in one place.</li>
         <li><strong>Suggestions.</strong> Picks for you that follow you between devices.</li>
         <li><strong>Exclusives.</strong> Recordings, slides and opportunities for members.</li>

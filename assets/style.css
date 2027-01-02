@@ -38,7 +38,8 @@ p { margin: 0; text-wrap: pretty; }
 .prose { max-width: var(--text); display: grid; gap: 16px; }
 .prose h2 { margin-top: .8em; } .prose h3 { margin-top: .5em; }
 /* documents (privacy, articles): subheadings sit below the page title, without the section trail */
-.doc h2 { font-size: 1.5rem; margin-top: 1.1em; } .doc h2:first-child { margin-top: 0; } .doc h3 { font-size: var(--fs-title); }
+.doc h2 { font-size: 1.5rem; margin-top: 1.1em; } .doc h2:first-child { margin-top: 0; }
+.doc.legal h2 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); margin-top: 1.6em; } .doc.legal h2:first-child { margin-top: 0; }   /* privacy, accessibility: the same section headings as other pages */ .doc h3 { font-size: var(--fs-title); }
 .prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: .35em; }
 .prose blockquote { margin: 0; padding: .2em 0 .2em 1.1em; border-left: 3px solid var(--gold); color: var(--muted); }
 .prose img { border-radius: var(--r); }
@@ -370,7 +371,7 @@ fieldset.invalid legend { text-decoration: underline wavy var(--gold); text-unde
 .signin-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); column-gap: 64px; align-items: start; }
 .signin-grid > * { grid-column: 1; }
 .signin-grid > .perks { grid-column: 2; grid-row: 1 / span 4; display: grid; gap: 14px; padding-top: 8px; }
-.perks h2, .route h2 { font-size: 1.5rem; }
+.route h2 { font-size: 1.5rem; }
 @media (max-width: 860px) { .signin-grid { grid-template-columns: minmax(0, 1fr); } .signin-grid > .perks { grid-column: 1; grid-row: auto; margin-top: 30px; } }
 
 /* phones: a full-width filter and search, smaller map buttons (last, so it wins) */
