@@ -51,6 +51,7 @@
   var G = store.games[day];
   if (!G || G.ids !== ids) G = store.games[day] = { ids: ids, q: 0, done: false, res: Qs.map(function () { return { k: null, done: false }; }) };
   var S = store.stats;
+  if (!Object.keys(store.hist).length && S.played === 1 && S.last) store.hist[S.last] = S.best;   // played before scores were kept by day
   save();
 
   // ---------- matching
@@ -410,6 +411,7 @@
       S.last = today;
       store.hist[today] = total();
     }
+    if (!past && S.last === today && store.hist[today] == null) store.hist[today] = total();   // today's set was changed after playing
     G.done = true;
     save();
     card.hidden = true; end.hidden = false;
@@ -440,7 +442,7 @@
     if (t >= max * 0.8) return 'Outstanding. Hardly anyone finds that many rare answers.';
     if (t >= max * 0.6) return 'A strong set: you took risks and they paid off.';
     if (t >= max * 0.4) return 'A solid set.';
-    if (t > 0) return 'A cautious set. Rarer answers score more, if you dare.';
+    if (t > 0) return '';
     return 'Nothing scored this time. There’s a new set every day.';
   }
 
@@ -519,7 +521,7 @@
     var pc = percentile(total()), rank = el('p', 'nk-rank');
     rank.appendChild(document.createTextNode(pc >= 50 ? 'You’re in the top ' + Math.max(1, 100 - pc) + '% of players' : 'Better than ' + pc + '% of players'));
     sc.appendChild(rank);
-    sc.appendChild(el('p', 'nk-sub', verdict(total()) + ' ' + (n ? 'You found ' + (n === 1 ? 'an Isomer' : n + ' Isomers') + '.' : 'Each question hid one Isomer.')));
+    sc.appendChild(el('p', 'nk-sub', (verdict(total()) + ' ').trimStart() + (n ? 'You found ' + (n === 1 ? 'an Isomer' : n + ' Isomers') + '.' : 'Each question hid one Isomer.')));
     var acts = el('div', 'nk-acts');
     var share = el('button', 'btn btn-navy', 'Share your result'); share.type = 'button';
     share.addEventListener('click', function () {
@@ -650,15 +652,19 @@
   // signed in: friends and reminders
   function friends(box) {
     var sec = el('section', 'nk-social nk-friends');
-    sec.appendChild(el('h3', '', 'Friends'));
-    var body = el('div'), msg = msgLine();
+    var head = el('div', 'nk-sechead'), you = el('p', 'nk-you');
+    head.appendChild(el('h3', '', 'Friends')); head.appendChild(you);
+    sec.appendChild(head);
+    var body = el('div', 'nk-fbody'), msg = msgLine();
     sec.appendChild(body);
-    var form = el('form', 'nk-addfriend');
-    var lab = el('label'), inp = el('input'); inp.name = 'username'; inp.autocomplete = 'off'; inp.required = true; inp.maxLength = 30;
-    inp.placeholder = 'Their username';
-    lab.appendChild(el('span', '', 'Add a friend by username')); lab.appendChild(inp);
-    form.appendChild(lab);
-    var add = el('button', 'btn btn-navy', 'Send request'); add.type = 'submit'; form.appendChild(add);
+    var form = el('form', 'nk-addfriend nk-field');
+    var lab = el('label', '', 'Add a friend by their username'); lab.htmlFor = 'nk-friend';
+    var row = el('div', 'nk-inline');
+    var inp = el('input'); inp.id = 'nk-friend'; inp.name = 'username'; inp.autocomplete = 'off'; inp.required = true; inp.maxLength = 30;
+    inp.placeholder = 'Their username'; inp.spellcheck = false; inp.autocapitalize = 'none';
+    var add = el('button', 'btn btn-navy', 'Send request'); add.type = 'submit';
+    row.appendChild(inp); row.appendChild(add);
+    form.appendChild(lab); form.appendChild(row);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       api('POST', 'friends/add', { username: inp.value.trim() }).then(function (r) {
@@ -673,19 +679,35 @@
       var v = Object.keys(sc).filter(function (d) { return +d > today - 30; }).map(function (d) { return sc[d]; });
       return v.length ? (v.reduce(function (a, b) { return a + b; }, 0) / v.length).toFixed(1).replace(/\.0$/, '') : '–';
     }
+    function showName(name) {                              // your username, with a button to copy it to send to friends
+      you.textContent = '';
+      you.appendChild(document.createTextNode('Your username '));
+      you.appendChild(el('b', '', name));
+      if (navigator.clipboard) you.appendChild(button('Copy', 'nk-textbtn', function () {
+        var b = this;
+        navigator.clipboard.writeText(name).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); });
+      }));
+    }
     function load() {
       api('GET', 'friends').then(function (r) {
         body.textContent = '';
+        showName(r.me.username);
         r.incoming.forEach(function (p) {
-          var row = el('p', 'nk-req');
-          row.appendChild(el('span', '', p.name + ' (' + p.username + ') wants to be friends. '));
-          row.appendChild(button('Accept', 'btn btn-navy btn-sm', function () { api('POST', 'friends/answer', { username: p.username, accept: true }).then(load); }));
-          row.appendChild(button('Decline', 'btn btn-line btn-sm', function () { api('POST', 'friends/answer', { username: p.username, accept: false }).then(load); }));
-          body.appendChild(row);
+          var req = el('div', 'nk-req'), who = el('span');
+          who.appendChild(el('b', '', p.name)); who.appendChild(document.createTextNode(' (' + p.username + ') wants to be friends.'));
+          var acts = el('div');
+          acts.appendChild(button('Accept', 'btn btn-navy btn-sm', function () { api('POST', 'friends/answer', { username: p.username, accept: true }).then(load); }));
+          acts.appendChild(button('Decline', 'btn btn-line btn-sm', function () { api('POST', 'friends/answer', { username: p.username, accept: false }).then(load); }));
+          req.appendChild(who); req.appendChild(acts); body.appendChild(req);
         });
         var t = el('table', 'nk-board');
-        var cap = el('caption', '', 'Today’s scores, and the average over the last 30 days'); t.appendChild(cap);
-        var hr = el('tr'); ['', 'Today', '30-day average', ''].forEach(function (h) { var th = el('th', '', h); th.scope = 'col'; hr.appendChild(th); });
+        t.appendChild(el('caption', 'nk-vh', 'Today’s scores, and the average over the last 30 days'));
+        var hr = el('tr');
+        [['', 'Player'], ['Today'], ['30-day avg'], ['', 'Actions']].forEach(function (h) {
+          var th = el('th', '', h[0]); th.scope = 'col';
+          if (h[1]) th.appendChild(el('span', 'nk-vh', h[1]));
+          hr.appendChild(th);
+        });
         var thead = el('thead'); thead.appendChild(hr); t.appendChild(thead);
         var tb = el('tbody');
         var people = [{ name: 'You', username: r.me.username, scores: r.me.scores, me: true }].concat(r.friends);
@@ -693,19 +715,28 @@
         people.forEach(function (p) {
           var tr = el('tr', p.me ? 'me' : '');
           var th = el('th', '', p.me ? 'You' : p.name); th.scope = 'row'; tr.appendChild(th);
-          var s = p.scores[r.today];
-          tr.appendChild(el('td', '', s == null ? 'Not played yet' : s + ' / 25'));
-          tr.appendChild(el('td', '', avg(p.scores)));
-          var td = el('td');
-          if (!p.me) td.appendChild(button('Remove', 'nk-link', function () {
-            if (window.confirm('Remove ' + p.name + ' from your friends?')) api('POST', 'friends/remove', { username: p.username }).then(load);
-          }));
-          tr.appendChild(td); tb.appendChild(tr);
+          var s = p.scores[r.today], td = el('td');
+          if (s == null) td.appendChild(el('span', 'nk-none', 'Not played yet'));
+          else {
+            var sc = el('span', 'nk-fscore'); sc.appendChild(el('b', '', String(s))); sc.appendChild(document.createTextNode(' / ' + Qs.length * GEM));
+            var bar = el('span', 'nk-bar'), fill = el('i'); fill.style.width = Math.round(100 * s / (Qs.length * GEM)) + '%'; bar.appendChild(fill);
+            td.appendChild(sc); td.appendChild(bar);
+          }
+          tr.appendChild(td);
+          tr.appendChild(el('td', 'nk-avg', avg(p.scores)));
+          var rm = el('td');
+          if (!p.me) {
+            var x = button('Remove', 'nk-textbtn', function () {
+              if (window.confirm('Remove ' + p.name + ' from your friends?')) api('POST', 'friends/remove', { username: p.username }).then(load);
+            });
+            x.setAttribute('aria-label', 'Remove ' + p.name);
+            rm.appendChild(x);
+          }
+          tr.appendChild(rm); tb.appendChild(tr);
         });
         t.appendChild(tb);
         body.appendChild(t);
-        if (!r.friends.length) body.appendChild(el('p', 'nk-small', 'No friends yet. Ask for their username, or share yours: ' + r.me.username + '.'));
-        else body.appendChild(el('p', 'nk-small', 'Your username is ' + r.me.username + '.'));
+        if (!r.friends.length) body.appendChild(el('p', 'nk-empty', 'Add friends to see how they did each day. Send them your username, or add theirs below.'));
         if (r.outgoing.length) body.appendChild(el('p', 'nk-small', 'Waiting for ' + listWords(r.outgoing.map(function (p) { return p.name; })) + ' to accept.'));
       }, function (er) { body.textContent = (er && er.message) || 'Couldn’t load your friends.'; });
     }
@@ -732,13 +763,14 @@
       body.appendChild(calendarLine('Or '));
       return;
     }
-    var hourSel = el('select'); hourSel.name = 'hour';
+    var hourSel = el('select'); hourSel.name = 'hour'; hourSel.id = 'nk-hour';
     for (var h = 6; h <= 22; h++) { var o = el('option', '', (h < 10 ? '0' : '') + h + ':00'); o.value = h; hourSel.appendChild(o); }
     hourSel.value = 9;
-    var lab = el('label', 'nk-hour'); lab.appendChild(el('span', '', 'Remind me at')); lab.appendChild(hourSel);
-    var on = button('Turn on reminders', 'btn btn-navy', subscribe), off = button('Turn off', 'btn btn-line', unsubscribe);
-    body.appendChild(el('p', '', 'A notification each day if you haven’t played yet (UK time).'));
-    body.appendChild(lab); body.appendChild(on); body.appendChild(off);
+    var on = button('Turn on', 'btn btn-navy', subscribe), off = button('Turn off', 'btn btn-line', unsubscribe);
+    body.appendChild(el('p', 'nk-lede', 'A notification on days you haven’t played yet.'));
+    var field = el('div', 'nk-field'), lab = el('label', '', 'Remind me at (UK time)'); lab.htmlFor = 'nk-hour';
+    var row = el('div', 'nk-inline'); row.appendChild(hourSel); row.appendChild(on); row.appendChild(off);
+    field.appendChild(lab); field.appendChild(row); body.appendChild(field);
     body.appendChild(calendarLine('Prefer your calendar? You can '));
     function state(sub) { on.hidden = !!sub; off.hidden = !sub; hourSel.disabled = !!sub; }
     var reg = navigator.serviceWorker.register('sw.js');
