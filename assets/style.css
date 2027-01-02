@@ -819,7 +819,7 @@ button.nk-link:hover .nk-pts { color: var(--fg); text-decoration: underline; tex
 .nk-topic span { color: var(--muted); font-weight: 400; }
 .nk-prompt { font-size: clamp(1.75rem, 3.8vw, 2.5rem); margin-top: -8px; max-width: 30ch; }
 
-/* the answer pool: how many right answers, and how they split by rarity */
+/* the rarity scale */
 .nk-pool { display: grid; gap: 10px; background: var(--chip); border-radius: var(--rb); padding: 16px 20px 18px; }
 .nk-count { font-size: .95rem; color: var(--muted); }
 .nk-count b { font: 600 1.35rem/1 var(--cond); color: var(--fg); margin-right: 2px; }

@@ -300,22 +300,15 @@
     scoreBox.appendChild(el('span', 'of', 'of ' + Qs.length * GEM));
   }
 
-  // what the right answers look like: how many there are and how they split by rarity
+  // the rarity scale (no answer counts: Marcus wants the size of the pool kept hidden)
   function pool(q, hit) {
     var c = tierCounts(q), box = el('div', 'nk-pool' + (hit != null ? ' scored' : ''));
-    var n = el('p', 'nk-count');
-    n.appendChild(el('b', '', String(q.answers.length)));
-    n.appendChild(document.createTextNode(' right answers'));
-    box.appendChild(n);
-    var mix = el('div', 'nk-mix'); mix.setAttribute('aria-hidden', 'true');
-    [1, 2, 3, 5].forEach(function (t) { if (c[t]) { var s = el('span', 't' + t + (hit === t ? ' hit' : '')); s.style.flexGrow = c[t]; mix.appendChild(s); } });
-    box.appendChild(mix);
     var ol = el('ol', 'nk-scale');
     TIERS.forEach(function (t) {
-      var li = el('li', 't' + t[0] + (hit === t[0] ? ' hit' : '') + (c[t[0]] ? '' : ' none'));
+      var li = el('li', 't' + t[0] + (hit === t[0] ? ' hit' : '') + '');
       li.appendChild(el('i'));
       li.appendChild(el('b', '', t[1] + ', ' + plural(t[0])));
-      li.appendChild(el('span', '', t[0] === GEM ? 'the rarest answer' : c[t[0]] ? c[t[0]] + (c[t[0]] === 1 ? ' answer' : ' answers') : 'none this time'));
+      li.appendChild(el('span', '', t[0] === GEM ? 'the single most obscure answer' : t[0] === 1 ? 'the obvious ones' : t[0] === 2 ? 'less obvious' : 'obscure'));
       ol.appendChild(li);
     });
     box.appendChild(ol);
