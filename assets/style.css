@@ -729,3 +729,7 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 .nav .nav-social + .nav-social { margin-left: -2px; }
 .nav a.nav-social:not(.join):hover { box-shadow: none; background: var(--chip); border-radius: var(--r); }
 @media (max-width: 900px) { .nav .nav-social span { display: inline; } .nav .nav-social { padding: 12px 8px; } .nav .nav-social + .nav-social { margin-left: 0; } }
+
+/* long lists folded to their first rows (data-more) */
+.row.folded { display: none; }
+.see-more { margin-top: 16px; }

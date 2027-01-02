@@ -397,6 +397,8 @@ OPP_NOT = re.compile(r"\bcells?\b|gene|chromatin|calcium|protein|receptor|envelo
 
 
 def _opp_type(title: str) -> str:
+    if re.search(r"post-?doc", title, re.I):      # "postdoctoral" contains "doctoral"
+        return "Research post"
     if re.search(r"ph\.?d|studentship|doctoral", title, re.I):
         return "PhD studentship"
     if re.search(r"fellow", title, re.I):

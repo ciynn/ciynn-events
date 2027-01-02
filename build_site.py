@@ -1346,7 +1346,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 </div></section>"""
     few = (f'<p class="small muted more-by-email">Only a few open right now. New ones go out by email first: '
            f'<a href="join.html#signup">join the mailing list</a>.</p>') if 0 < len(opps) < 5 else ""
-    op += f"""<section class="section"><div class="wrap"><div class="sec-head"><h2>{TRAIL}PhDs, jobs and placements</h2></div><div class="list">{orows or '<p class="empty">Nothing open right now. New opportunities go out by email first: <a href="join.html#signup">join the mailing list</a>.</p>'}</div>{few}
+    op += f"""<section class="section"><div class="wrap"><div class="sec-head"><h2>{TRAIL}PhDs, jobs and placements</h2></div><div class="list" data-more="3">{orows or '<p class="empty">Nothing open right now. New opportunities go out by email first: <a href="join.html#signup">join the mailing list</a>.</p>'}</div>{few}
   <div class="ask"><p><strong>Have an opportunity for nuclear PGRs and postdocs?</strong> Send us the details and a link.</p>{email_block()}</div></div></section>"""
     write("opportunities.html", layout("opportunities.html", "Opportunities", op, "PhDs, jobs, placements and bursaries for nuclear researchers.", "opportunities.html"))
 

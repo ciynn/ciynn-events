@@ -45,6 +45,29 @@
     if (!document.querySelector('[data-month="' + h.dataset.monthHead + '"]')) h.parentNode.removeChild(h);
   });
 
+  // Long lists: <div data-more="3"> shows the first three rows and a button for the rest
+  document.querySelectorAll('[data-more]').forEach(function (list) {
+    var keep = parseInt(list.dataset.more, 10) || 3;
+    var rows = Array.prototype.filter.call(list.children, function (r) { return r.classList.contains('row'); });
+    if (rows.length <= keep) return;
+    var rest = rows.slice(keep), btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-line see-more';
+    function fold(on) {
+      rest.forEach(function (r) { r.classList.toggle('folded', on); });
+      btn.textContent = on ? 'See ' + rest.length + ' more' : 'Show fewer';
+      btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+    }
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      fold(open);
+      if (open) list.scrollIntoView({ block: 'nearest' });
+      else rest[0].querySelector('a') && rest[0].querySelector('a').focus({ preventScroll: true });
+    });
+    list.parentNode.insertBefore(btn, list.nextSibling);
+    fold(true);
+  });
+
   // Filterable lists: <div data-filter-list> with a drop-down (select[data-filter]) and rows (data-tags),
   // an optional search box (data-search) and month headings (data-month) that hide when empty
   document.querySelectorAll('[data-filter-list]').forEach(function (box) {
