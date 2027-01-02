@@ -1,6 +1,7 @@
 /* Daily Nucleus (play.html). One set of five questions a day (set n on day n, counted in London). Each question
    has many right answers and the player gets one guess, scored by how rare it is: 1 to 3 points, 5 for the
-   hidden Isomer, 0 if wrong. Progress and stats stay in this browser (localStorage); nothing is sent anywhere. */
+   hidden Isomer, 0 if wrong. Past sets can be played from the list under the game (?day=n); they don't count
+   towards the stats. Progress and stats stay in this browser (localStorage); nothing is sent anywhere. */
 (function () {
   'use strict';
   var root = document.getElementById('nucleus');
@@ -13,7 +14,7 @@
   var MARK = { 0: '○', 1: '◔', 2: '◑', 3: '◕', 5: '●' };
   var SVGNS = 'http://www.w3.org/2000/svg';
 
-  // ---------- which set today (London date)
+  // ---------- which set (London date)
   function londonParts(d) {
     var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).split('-');
     return [+p[0], +p[1], +p[2]];
@@ -22,21 +23,34 @@
     var p = londonParts(d), s = D.start.split('-');
     return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(+s[0], +s[1] - 1, +s[2])) / 864e5) + 1;
   }
-  function setNo(day) { return (day - 1) % D.sets.length + 1; }
-  function questionsFor(day) { return D.sets[setNo(day) - 1].map(function (i) { return D.puzzles[i]; }); }
+  function setNo(n) { return (n - 1) % D.sets.length + 1; }
+  function questionsFor(n) { return D.sets[setNo(n) - 1].map(function (i) { return D.puzzles[i]; }); }
+  function dateLabel(n, short) {
+    var s = D.start.split('-'), d = new Date(Date.UTC(+s[0], +s[1] - 1, +s[2] + n - 1, 12));
+    return d.toLocaleDateString('en-GB', short ? { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }
+      : { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
   var today = Math.max(1, dayNumber(new Date()));
-  var Qs = questionsFor(today);
+  var firstPast = Math.max(1, today - D.sets.length + 1);      // older days repeat a set that is still to come
+  var asked = +(new URLSearchParams(location.search).get('day')) || 0;
+  var day = asked >= firstPast && asked < today ? asked : today;
+  var past = day !== today;
+  var Qs = questionsFor(day);
+  var ids = Qs.map(function (q) { return q.id; }).join(',');
 
-  // ---------- saved state
+  // ---------- saved state: one game per day, plus stats and the score of every day played on the day
   var store;
   try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private browsing: play on */ } }
   store.stats = store.stats || { played: 0, streak: 0, best: 0, isomers: 0, last: 0 };
-  var ids = Qs.map(function (q) { return q.id; }).join(',');
-  if (!store.game || store.game.day !== today || store.game.ids !== ids) {
-    store.game = { day: today, ids: ids, q: 0, done: false, res: Qs.map(function () { return { k: null, done: false }; }) };
-  }
-  var G = store.game, S = store.stats;
+  store.games = store.games || {};
+  store.hist = store.hist || {};
+  if (store.game) { store.games[store.game.day] = store.game; delete store.game; }   // the old one-game format
+  Object.keys(store.games).forEach(function (n) { if (+n < firstPast) delete store.games[n]; });
+  var G = store.games[day];
+  if (!G || G.ids !== ids) G = store.games[day] = { ids: ids, q: 0, done: false, res: Qs.map(function () { return { k: null, done: false }; }) };
+  var S = store.stats;
+  save();
 
   // ---------- matching
   function fold(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -145,102 +159,191 @@
   // ---------- drawing helpers
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function svg(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); return e; }
+  function tierOf(q, a) { return a.k === q.gem ? GEM : a.pts; }
+  function tierCounts(q) { var c = { 1: 0, 2: 0, 3: 0, 5: 0 }; q.answers.forEach(function (a) { c[tierOf(q, a)]++; }); return c; }
+  function byLabel(a, b) { return a.label.localeCompare(b.label, 'en', { numeric: true, sensitivity: 'base' }); }
+  function listWords(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
+  function total() { return Qs.reduce(function (t, q, i) { return t + ptsOf(q, G.res[i].k); }, 0); }
+  function isomers() { return Qs.filter(function (q, i) { return G.res[i].k === q.gem; }).length; }
+  function firstOpen() { for (var i = 0; i < Qs.length; i++) if (!G.res[i].done) return i; return -1; }
 
-  // five nucleons, one per question, that light up with the score
-  var SPOTS = [[-9, -11], [10, -9], [14, 8], [-2, 14], [-15, 4]];
-  function nucleus(big) {
-    var s = svg('svg', { viewBox: '-40 -34 80 68', class: 'nk-nucleus' + (big ? ' big' : ''), role: 'img' });
-    s.appendChild(svg('ellipse', { cx: 0, cy: 0, rx: 37, ry: 13, class: 'orbit', transform: 'rotate(-24)' }));
-    s.appendChild(svg('ellipse', { cx: 0, cy: 0, rx: 37, ry: 13, class: 'orbit', transform: 'rotate(34)' }));
-    var said = [];
-    [4, 0, 3, 1, 2].forEach(function (i) {               // back to front
-      var r = G.res[i], p = ptsOf(Qs[i], r.k), cls = 'n' + (r.done ? ' s' + p : i === G.q && !G.done ? ' now' : '');
-      var g = svg('g', { class: cls, transform: 'translate(' + SPOTS[i].join(' ') + ')' });
-      g.appendChild(svg('circle', { r: 10.5 }));
-      if (!big) { var t = svg('text', { y: 3.6 }); t.textContent = i + 1; g.appendChild(t); }
-      s.appendChild(g);
+  // the nucleus: 55 protons and neutrons close-packed in a ball, drawn back to front as shaded spheres. The five
+  // nucleons on the front face are the day's questions and take the colour of their score. [x, y, depth, kind]
+  var BALL = [[0.3,0.66,-1.86,"n"],[-0.31,-0.12,-1.7,"n"],[0.68,-0.22,-1.58,"n"],[-0.91,-0.9,-1.54,"n"],[0.07,-1.0,-1.42,"n"],[1.06,-1.1,-1.29,"p"],[-0.23,1.21,-1.22,"n"],[0.75,1.11,-1.1,"n"],[-0.84,0.43,-1.05,"n"],[0.15,0.33,-0.93,"n"],[-1.44,-0.35,-0.89,"p"],[1.14,0.23,-0.81,"p"],[-0.46,-0.45,-0.77,"n"],[0.53,-0.55,-0.65,"p"],[-1.06,-1.23,-0.6,"p"],[-0.76,1.76,-0.57,"n"],[1.52,-0.65,-0.52,"p"],[-0.08,-1.33,-0.48,"n"],[0.22,1.66,-0.45,"p"],[-1.37,0.98,-0.41,"n"],[0.91,-1.43,-0.36,"n"],[1.21,1.56,-0.33,"n"],[-0.38,0.88,-0.29,"p"],[-1.97,0.2,-0.24,"p"],[0.61,0.78,-0.16,"p"],[-0.99,0.1,-0.12,"n"],[1.59,0.68,-0.04,"n"],[0.0,0.0,0.0,"n"],[-1.59,-0.68,0.04,"p"],[0.99,-0.1,0.12,"n"],[-0.61,-0.78,0.16,"p"],[1.97,-0.2,0.24,"p"],[0.38,-0.88,0.29,"p"],[-1.21,-1.56,0.33,1],[-0.91,1.43,0.36,"n"],[1.37,-0.98,0.41,"n"],[-0.22,-1.66,0.45,"n"],[0.08,1.33,0.48,"n"],[-1.52,0.65,0.52,"n"],[0.76,-1.76,0.57,3],[1.06,1.23,0.6,"n"],[-0.53,0.55,0.65,"n"],[0.46,0.45,0.77,"n"],[-1.14,-0.23,0.81,"n"],[1.44,0.35,0.89,"p"],[-0.15,-0.33,0.93,"n"],[0.84,-0.43,1.05,"p"],[-0.75,-1.11,1.1,"n"],[0.23,-1.21,1.22,"n"],[-1.06,1.1,1.29,0],[-0.07,1.0,1.42,"n"],[0.91,0.9,1.54,4],[-0.68,0.22,1.58,"p"],[0.31,0.12,1.7,"p"],[-0.3,-0.66,1.86,2]];
+  var SHADE = { p: ['#7D89CC', '#2A377F'], n: ['#F3F4F7', '#A9AEBE'], open: ['#FFFFFF', '#DAD6CC'], now: ['#FFFFFF', '#C9CEE6'],
+    s0: ['#F4F2ED', '#CFCAC0'], s1: ['#F8E9BE', '#C29B3C'], s2: ['#F6DD94', '#C9971F'], s3: ['#D9A53A', '#7A5503'], s5: ['#3A4690', '#0B1035'] };
+  var nucId = 0;
+  function nucleus(small) {
+    var id = 'nk' + (nucId++), open = firstOpen(), said = [];
+    var s = svg('svg', { viewBox: '-2.75 -2.75 5.5 5.5', class: 'nk-nucleus' + (small ? ' small' : ''), role: 'img' });
+    var defs = svg('defs', {});
+    Object.keys(SHADE).forEach(function (k) {
+      var g = svg('radialGradient', { id: id + k, cx: '.36', cy: '.32', r: '.75' });
+      g.appendChild(svg('stop', { offset: '0', 'stop-color': SHADE[k][0] }));
+      g.appendChild(svg('stop', { offset: '1', 'stop-color': SHADE[k][1] }));
+      defs.appendChild(g);
     });
-    Qs.forEach(function (q, i) { var r = G.res[i]; said.push('question ' + (i + 1) + (r.done ? ': ' + plural(ptsOf(q, r.k)) : '')); });
-    s.setAttribute('aria-label', 'Today’s five questions, ' + said.join('; '));
+    s.appendChild(defs);
+    BALL.forEach(function (b) {
+      var f = 1 + b[2] * 0.07, k = b[3], cls = 'n';
+      if (typeof k === 'number') {
+        var r = G.res[k];
+        k = r.done ? 's' + ptsOf(Qs[k], r.k) : k === open && !G.done ? 'now' : 'open';
+        cls += ' q ' + k;
+      }
+      s.appendChild(svg('circle', { cx: (b[0] * f).toFixed(3), cy: (b[1] * f).toFixed(3), r: (0.58 * f).toFixed(3), fill: 'url(#' + id + k + ')', class: cls }));
+    });
+    Qs.forEach(function (q, i) { var r = G.res[i]; said.push('question ' + (i + 1) + ': ' + (r.done ? plural(ptsOf(q, r.k)) : 'to play')); });
+    s.setAttribute('aria-label', 'A nucleus of protons and neutrons. Its five front nucleons are today’s questions, ' + said.join('; '));
     return s;
   }
 
-  // the rarity scale: common to Isomer as a shrinking trail of dots (rarer = further down the decay chain)
-  function scale(p) {
-    var ol = el('ol', 'nk-scale' + (p != null ? ' scored' : ''));
-    TIERS.forEach(function (t) {
-      var li = el('li', 't' + t[0] + (p === t[0] ? ' hit' : ''));
-      li.appendChild(el('i'));
-      li.appendChild(el('b', '', t[1]));
-      li.appendChild(el('span', '', plural(t[0])));
-      ol.appendChild(li);
-    });
-    return ol;
-  }
-
+  // every right answer, rarest first, with a filter when the list is long
   function answerList(q, mine) {
-    var ul = el('ul', 'nk-answers');
-    q.answers.slice().sort(function (a, b) { return (b.k === q.gem) - (a.k === q.gem) || b.pts - a.pts; }).forEach(function (a) {
-      var isGem = a.k === q.gem, li = el('li', (mine === a.k ? 'got ' : '') + (isGem ? 'gem' : ''));
-      li.appendChild(el('b', '', a.label));
-      if (isGem) li.appendChild(el('span', 'tag', 'Isomer'));
-      if (mine === a.k) li.appendChild(el('span', 'you', 'your answer'));
-      li.appendChild(el('span', 'pts', isGem ? plural(GEM) : WORD[a.pts] + ', ' + plural(a.pts)));
-      if (a.note) li.appendChild(el('span', 'note', a.note));
-      ul.appendChild(li);
+    var box = el('div', 'nk-list'), groups = [];
+    if (q.answers.length > 24) {
+      var lab = el('label', 'nk-filter');
+      lab.appendChild(el('span', 'visually-hidden', 'Filter the answers'));
+      var f = el('input'); f.type = 'search'; f.placeholder = 'Filter ' + q.answers.length + ' answers'; f.autocomplete = 'off';
+      lab.appendChild(f); box.appendChild(lab);
+      f.addEventListener('input', function () {
+        var t = fold(f.value.trim());
+        groups.forEach(function (g) {
+          var shown = 0;
+          g.items.forEach(function (it) { var on = !t || it.text.indexOf(t) >= 0; it.li.hidden = !on; shown += on; });
+          g.head.hidden = g.ul.hidden = !shown;
+        });
+      });
+    }
+    var counts = tierCounts(q);
+    [5, 3, 2, 1].forEach(function (t) {
+      if (!counts[t]) return;
+      var xs = q.answers.filter(function (a) { return tierOf(q, a) === t; }).sort(byLabel);
+      var head = el('p', 'nk-group t' + t);
+      head.appendChild(el('i'));
+      head.appendChild(document.createTextNode(t === GEM ? 'The Isomer, 5 points' : TIERS[t - 1][1] + ', ' + plural(t) + ' (' + xs.length + ')'));
+      var ul = el('ul', 'nk-answers'), g = { head: head, ul: ul, items: [] };
+      xs.forEach(function (a) {
+        var li = el('li', mine === a.k ? 'got' : '');
+        li.appendChild(el('b', '', a.label));
+        if (mine === a.k) li.appendChild(el('span', 'you', 'your answer'));
+        if (a.note) li.appendChild(el('span', 'nk-anote', a.note));
+        ul.appendChild(li);
+        g.items.push({ li: li, text: fold([a.label].concat(a.aka || []).join(' ') + ' ' + (a.note || '')) });
+      });
+      box.appendChild(head); box.appendChild(ul); groups.push(g);
     });
-    return ul;
+    return box;
   }
 
   // ---------- the page
   root.textContent = '';
   var head = el('div', 'nk-top');
   var when = el('div', 'nk-when');
-  when.appendChild(el('p', 'nk-set', 'Set ' + setNo(today) + ' of ' + D.sets.length));
-  var s0 = D.start.split('-'), dd = new Date(Date.UTC(+s0[0], +s0[1] - 1, +s0[2] + today - 1, 12));
-  when.appendChild(el('p', 'nk-date', dd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })));
+  when.appendChild(el('p', 'nk-date', dateLabel(day)));
   var clock = el('p', 'nk-clock');
   when.appendChild(clock);
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function runClock() {          // time to midnight in London, when the next set opens
-    var now = new Date();
-    if (dayNumber(now) !== today) { clock.textContent = ''; var a = el('a', '', 'The next set is ready: play it'); a.href = location.pathname; clock.appendChild(a); return; }
-    var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(now);
-    var t = {}; f.forEach(function (x) { t[x.type] = +x.value; });
-    var left = 86400 - (t.hour * 3600 + t.minute * 60 + t.second);
-    clock.textContent = 'Next set in ';
-    clock.appendChild(el('b', '', pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60)));
-  }
-  runClock(); setInterval(runClock, 1000);
   head.appendChild(when);
+  var side = el('div', 'nk-side');
+  var scoreBox = el('p', 'nk-score');
   var nucHolder = el('div', 'nk-nuc');
-  head.appendChild(nucHolder);
+  side.appendChild(scoreBox); side.appendChild(nucHolder);
+  head.appendChild(side);
   root.appendChild(head);
+  var chain = el('ol', 'nk-chain');
+  root.appendChild(chain);
   var card = el('div', 'nk-q');
   root.appendChild(card);
   var end = el('div', 'nk-end'); end.hidden = true;
   root.appendChild(end);
-  function drawNucleus() { nucHolder.textContent = ''; nucHolder.appendChild(nucleus(false)); }
 
-  function drawQuestion(note) {
-    var i = G.q, q = Qs[i], r = G.res[i], p = ptsOf(q, r.k);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function runClock() {          // time to midnight in London, when the next set opens
+    var now = new Date();
+    clock.textContent = '';
+    if (past) {
+      clock.appendChild(document.createTextNode('A past set, not counted in your stats. '));
+      var back = el('a', '', 'Play today’s set'); back.href = location.pathname; clock.appendChild(back);
+      return;
+    }
+    if (dayNumber(now) !== today) { var a = el('a', '', 'The next set is ready: play it'); a.href = location.pathname; clock.appendChild(a); return; }
+    var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(now);
+    var t = {}; f.forEach(function (x) { t[x.type] = +x.value; });
+    var left = 86400 - (t.hour * 3600 + t.minute * 60 + t.second);
+    clock.appendChild(document.createTextNode('Next set in '));
+    clock.appendChild(el('b', '', pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60)));
+  }
+  runClock(); if (!past) setInterval(runClock, 1000);
+
+  // the five questions as a decay chain: each link fills with the colour of its score, darker for rarer
+  function drawChain(view) {
+    chain.textContent = '';
+    var open = firstOpen();
+    Qs.forEach(function (q, i) {
+      var r = G.res[i], p = ptsOf(q, r.k), li = el('li', r.done ? 's' + p : i === open ? 'now' : '');
+      var b = el(r.done ? 'button' : 'span', 'nk-link');
+      b.appendChild(el('span', 'nk-dot', String(i + 1)));
+      b.appendChild(el('span', 'nk-pts', r.done ? plural(p) : i === open ? 'Now' : ''));
+      if (r.done) {
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Question ' + (i + 1) + ', ' + plural(p) + ': look again');
+        if (i === view && !G.done) b.setAttribute('aria-current', 'step');
+        b.addEventListener('click', function () { if (G.done) { showQuestion(i); } else drawQuestion(i); });
+      } else b.setAttribute('aria-label', 'Question ' + (i + 1) + (i === open ? ', now' : ', to come'));
+      li.appendChild(b);
+      chain.appendChild(li);
+    });
+    nucHolder.textContent = ''; nucHolder.hidden = G.done; if (!G.done) nucHolder.appendChild(nucleus(true));
+    scoreBox.textContent = '';
+    scoreBox.appendChild(el('span', '', 'Score'));
+    scoreBox.appendChild(el('b', '', String(total())));
+    scoreBox.appendChild(el('span', 'of', 'of ' + Qs.length * GEM));
+  }
+
+  // what the right answers look like: how many there are and how they split by rarity
+  function pool(q, hit) {
+    var c = tierCounts(q), box = el('div', 'nk-pool' + (hit != null ? ' scored' : ''));
+    var n = el('p', 'nk-count');
+    n.appendChild(el('b', '', String(q.answers.length)));
+    n.appendChild(document.createTextNode(' right answers'));
+    box.appendChild(n);
+    var mix = el('div', 'nk-mix'); mix.setAttribute('aria-hidden', 'true');
+    [1, 2, 3, 5].forEach(function (t) { if (c[t]) { var s = el('span', 't' + t + (hit === t ? ' hit' : '')); s.style.flexGrow = c[t]; mix.appendChild(s); } });
+    box.appendChild(mix);
+    var ol = el('ol', 'nk-scale');
+    TIERS.forEach(function (t) {
+      var li = el('li', 't' + t[0] + (hit === t[0] ? ' hit' : '') + (c[t[0]] ? '' : ' none'));
+      li.appendChild(el('i'));
+      li.appendChild(el('b', '', t[1] + ', ' + plural(t[0])));
+      li.appendChild(el('span', '', t[0] === GEM ? 'the rarest answer' : c[t[0]] ? c[t[0]] + (c[t[0]] === 1 ? ' answer' : ' answers') : 'none this time'));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    return box;
+  }
+
+  function drawQuestion(i, note) {
+    var q = Qs[i], r = G.res[i], p = ptsOf(q, r.k), open = firstOpen();
+    drawChain(i);
     card.textContent = '';
-    card.appendChild(el('p', 'nk-topic', 'Question ' + (i + 1) + (q.topic ? ': ' + q.topic : '')));
+    var top = el('p', 'nk-topic', 'Question ' + (i + 1) + ' of ' + Qs.length);
+    if (q.topic) top.appendChild(el('span', '', q.topic));
+    card.appendChild(top);
     card.appendChild(el('h2', 'nk-prompt', q.prompt));
-    card.appendChild(scale(r.done ? p : null));
+    card.appendChild(pool(q, r.done ? (r.k ? p : 0) : null));
 
     if (!r.done) {
       var form = el('form', 'nk-form'); form.setAttribute('autocomplete', 'off');
       var label = el('label', 'visually-hidden', 'Your answer'); label.htmlFor = 'nk-input';
       var input = el('input'); input.id = 'nk-input'; input.type = 'text'; input.autocapitalize = 'off'; input.spellcheck = false;
       input.setAttribute('enterkeyhint', 'go');
-      input.placeholder = q.kind === 'isotope' ? 'e.g. ' + q.el + '-' + q.answers[0].k : q.kind === 'nuclide' ? 'e.g. ' + q.answers[0].k : q.kind === 'element' ? 'An element' : 'Your answer';
-      var go = el('button', 'btn btn-gold', 'Guess'); go.type = 'submit';
+      input.placeholder = q.kind === 'isotope' ? 'e.g. ' + q.el + '-' + q.answers[0].k : q.kind === 'nuclide' ? 'e.g. ' + q.answers[0].k : q.kind === 'element' ? 'An element, by name or symbol' : 'Your answer';
+      var go = el('button', 'btn btn-navy', 'Guess'); go.type = 'submit';
       form.appendChild(label); form.appendChild(input); form.appendChild(go);
       card.appendChild(form);
       var msg = el('p', 'nk-msg', note || ''); msg.setAttribute('aria-live', 'polite');
       card.appendChild(msg);
-      card.appendChild(el('p', 'nk-hint', 'One guess. The rarer your answer, the more it scores.'));
+      card.appendChild(el('p', 'nk-hint', 'One guess. Play safe with a common answer, or risk a rare one for more points.'));
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var raw = input.value.trim();
@@ -248,52 +351,86 @@
         var j = judge(q, raw);
         if (j.msg) { msg.textContent = j.msg; input.select(); return; }
         r.k = j.k || null; r.miss = j.miss || ''; r.done = true;
-        save(); drawNucleus(); drawQuestion();
+        G.q = Math.max(firstOpen(), 0);
+        save(); drawQuestion(i);
       });
       input.focus({ preventScroll: true });
       return;
     }
 
-    var res = el('div', 'nk-result' + (r.k === q.gem ? ' gem' : p ? '' : ' miss'));
+    // the verdict
+    var tier = r.k ? p : 0, res = el('div', 'nk-result t' + tier);
     res.setAttribute('aria-live', 'polite');
-    res.appendChild(el('p', 'nk-word', r.k ? WORD[p] + ', ' + plural(p) : '0 points'));
+    var w = el('p', 'nk-word');
+    w.appendChild(el('span', 'nk-chip', r.k ? WORD[p] : 'Not on our list'));
+    w.appendChild(document.createTextNode(plural(p)));
+    res.appendChild(w);
     res.appendChild(el('p', 'nk-answer', r.k ? answerOf(q, r.k).label : (r.miss || 'That isn’t on our list.')));
     var a = r.k && answerOf(q, r.k);
     if (a && a.note) res.appendChild(el('p', 'nk-note', a.note));
-    if (r.k !== q.gem) res.appendChild(el('p', 'nk-note', 'The Isomer was ' + answerOf(q, q.gem).label + '.'));
+    var gem = answerOf(q, q.gem).label;
+    if (r.k === q.gem) res.appendChild(el('p', 'nk-more-note', 'You found the Isomer, the rarest of all ' + q.answers.length + ' answers.'));
+    else if (r.k) {
+      var rarer = q.answers.filter(function (x) { return tierOf(q, x) > p; }).length;
+      res.appendChild(el('p', 'nk-more-note', (rarer === 1 ? 'Only the Isomer was rarer: ' : rarer + ' answers were rarer, including the Isomer: ') + gem + '.'));
+    } else {
+      var rare = q.answers.filter(function (x) { return x.pts === 3 && x.k !== q.gem; }).sort(byLabel).filter(function (x, j, xs) { return xs.length <= 3 || j % Math.floor(xs.length / 3) === Math.floor(xs.length / 6); }).slice(0, 3).map(function (x) { return x.label; });
+      res.appendChild(el('p', 'nk-more-note', (rare.length ? 'Rare answers you could have given: ' + listWords(rare) + '. ' : '') + 'The Isomer was ' + gem + '.'));
+    }
     card.appendChild(res);
     var all = el('details', 'nk-all');
-    all.appendChild(el('summary', '', 'See every answer'));
+    all.appendChild(el('summary', '', 'See all ' + q.answers.length + ' answers'));
     all.appendChild(answerList(q, r.k));
     card.appendChild(all);
-    var next = el('button', 'btn btn-gold nk-next', i + 1 < Qs.length ? 'Next question' : 'See your score'); next.type = 'button';
+    var next = el('button', 'btn btn-navy nk-next', open < 0 ? 'See your score' : open === i + 1 ? 'Next question' : 'Back to question ' + (open + 1));
+    next.type = 'button';
     next.addEventListener('click', function () {
-      if (i + 1 < Qs.length) { G.q = i + 1; save(); drawNucleus(); drawQuestion(); root.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-      else finish(true);
+      if (open < 0) finish(true);
+      else { drawQuestion(open); root.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     });
     card.appendChild(next);
     next.focus({ preventScroll: true });
   }
 
-  function total() { return Qs.reduce(function (t, q, i) { return t + ptsOf(q, G.res[i].k); }, 0); }
-  function isomers() { return Qs.filter(function (q, i) { return G.res[i].k === q.gem; }).length; }
+  // after the set, a question can be looked at again from the chain
+  function showQuestion(i) {
+    end.hidden = true; card.hidden = false;
+    drawQuestion(i);
+    var back = card.querySelector('.nk-next');
+    back.textContent = 'Back to your score';
+    back.replaceWith(back.cloneNode(true));
+    card.querySelector('.nk-next').addEventListener('click', function () { card.hidden = true; end.hidden = false; drawChain(-1); drawEnd(); });
+  }
+
   function shareText() {
-    return 'Daily Nucleus, set ' + setNo(today) + ': ' + total() + '/' + (Qs.length * GEM) + '\n' +
+    return 'Daily Nucleus, ' + dateLabel(day) + ': ' + total() + '/' + (Qs.length * GEM) + '\n' +
       Qs.map(function (q, i) { return MARK[ptsOf(q, G.res[i].k)]; }).join(' ') + '\n' + D.url;
   }
 
   function finish(first) {
-    if (first && !G.done && S.last !== today) {          // once a day, even if the day's set was changed
+    if (first && !G.done && !past && S.last !== today) {          // once a day, even if the day's set was changed
       S.played++;
       S.streak = S.last === today - 1 ? S.streak + 1 : 1;
       S.best = Math.max(S.best, total());
       S.isomers += isomers();
       S.last = today;
+      store.hist[today] = total();
     }
     G.done = true;
     save();
-    card.hidden = true; nucHolder.hidden = true; end.hidden = false;
+    card.hidden = true; end.hidden = false;
+    drawChain(-1);
     drawEnd();
+    if (first) root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function verdict(t) {
+    var max = Qs.length * GEM;
+    if (t >= max * 0.8) return 'Outstanding. Hardly anyone finds that many rare answers.';
+    if (t >= max * 0.6) return 'A strong set: you took risks and they paid off.';
+    if (t >= max * 0.4) return 'A solid set.';
+    if (t > 0) return 'A cautious set. Rarer answers score more, if you dare.';
+    return 'Nothing scored this time. There’s a new set every day.';
   }
 
   function summary(qs, res) {
@@ -306,7 +443,7 @@
         li.appendChild(el('span', 'a', k ? answerOf(q, k).label + ': ' + (p === GEM ? 'the Isomer' : WORD[p].toLowerCase()) + ', ' + plural(p) : 'Not an answer: 0 points'));
       } else li.appendChild(el('span', 'a', 'The Isomer: ' + answerOf(q, q.gem).label));
       var d = el('details', 'nk-all');
-      d.appendChild(el('summary', '', 'Every answer' + (res && res[i].k !== q.gem ? ' (the Isomer was ' + answerOf(q, q.gem).label + ')' : '')));
+      d.appendChild(el('summary', '', 'All ' + q.answers.length + ' answers' + (res && res[i].k !== q.gem ? ' (the Isomer was ' + answerOf(q, q.gem).label + ')' : '')));
       d.appendChild(answerList(q, res ? res[i].k : null));
       li.appendChild(d);
       ol.appendChild(li);
@@ -314,18 +451,45 @@
     return ol;
   }
 
+  // the scores of every set played on its day, in five bands
+  function history() {
+    var days = Object.keys(store.hist);
+    if (days.length < 1) return null;
+    var bands = [[0, 4], [5, 9], [10, 14], [15, 19], [20, 25]], n = bands.map(function () { return 0; }), mine = -1, t = total();
+    days.forEach(function (d) { var v = store.hist[d]; bands.forEach(function (b, j) { if (v >= b[0] && v <= b[1]) n[j]++; }); });
+    if (!past) bands.forEach(function (b, j) { if (t >= b[0] && t <= b[1]) mine = j; });
+    var top = Math.max.apply(null, n), box = el('figure', 'nk-hist');
+    box.appendChild(el('figcaption', '', 'Your scores, ' + days.length + (days.length === 1 ? ' set' : ' sets')));
+    var ol = el('ol');
+    bands.forEach(function (b, j) {
+      var li = el('li', j === mine ? 'mine' : '');
+      li.setAttribute('aria-label', b[0] + ' to ' + b[1] + ' points: ' + n[j] + (n[j] === 1 ? ' set' : ' sets') + (j === mine ? ', including today' : ''));
+      li.appendChild(el('span', 'v', String(n[j])));
+      var bar = el('span', 'bar'); bar.style.height = (n[j] ? Math.max(6, 100 * n[j] / top) : 0) + '%';
+      var well = el('span', 'well'); well.appendChild(bar); li.appendChild(well);
+      li.appendChild(el('span', 'k', b[0] + '–' + b[1]));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    return box;
+  }
+
   function drawEnd() {
     end.textContent = '';
     var hero = el('div', 'nk-hero');
-    hero.appendChild(nucleus(true));
-    var sc = el('div');
+    var fig = el('figure', 'nk-fig');
+    fig.appendChild(nucleus(false));
+    fig.appendChild(el('figcaption', '', 'Protons in blue, neutrons in grey. Your five answers glow gold by score.'));
+    hero.appendChild(fig);
+    var sc = el('div', 'nk-tally');
     var big = el('p', 'nk-big');
     big.appendChild(el('b', '', String(total())));
-    big.appendChild(document.createTextNode(' / ' + Qs.length * GEM));
+    big.appendChild(document.createTextNode(' out of ' + Qs.length * GEM));
     sc.appendChild(big);
     var n = isomers();
-    sc.appendChild(el('p', 'nk-sub', n ? 'You found ' + n + (n === 1 ? ' Isomer' : ' Isomers') + '.' : 'No Isomers this time: each question hides one.'));
-    var share = el('button', 'btn btn-gold', 'Share your result'); share.type = 'button';
+    sc.appendChild(el('p', 'nk-sub', verdict(total()) + ' ' + (n ? 'You found ' + (n === 1 ? 'an Isomer' : n + ' Isomers') + '.' : 'Each question hid one Isomer.')));
+    var acts = el('div', 'nk-acts');
+    var share = el('button', 'btn btn-navy', 'Share your result'); share.type = 'button';
     share.addEventListener('click', function () {
       var t = shareText();
       if (navigator.share && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) { navigator.share({ text: t }).catch(function () {}); return; }
@@ -334,28 +498,68 @@
         setTimeout(function () { share.textContent = 'Share your result'; }, 2500);
       }, function () { window.prompt('Copy your result:', t); });
     });
-    sc.appendChild(share);
+    acts.appendChild(share);
+    if (past) { var back = el('a', 'btn btn-line', 'Play today’s set'); back.href = location.pathname; acts.appendChild(back); }
+    sc.appendChild(acts);
     hero.appendChild(sc);
     end.appendChild(hero);
-    var stats = el('dl', 'nk-stats');
-    [['Sets played', S.played], ['Streak', S.streak], ['Best score', S.best], ['Isomers found', S.isomers]].forEach(function (s) {
-      var d = el('div'); d.appendChild(el('dd', '', String(s[1]))); d.appendChild(el('dt', '', s[0])); stats.appendChild(d);
+
+    // the five answers at a glance
+    var tiles = el('ol', 'nk-tiles');
+    Qs.forEach(function (q, i) {
+      var k = G.res[i].k, p = ptsOf(q, k), li = el('li', 't' + (k ? p : 0));
+      var b = el('button', 'nk-tile'); b.type = 'button';
+      b.appendChild(el('span', 'n', 'Question ' + (i + 1)));
+      b.appendChild(el('span', 'ans', k ? answerOf(q, k).label : 'No score'));
+      b.appendChild(el('span', 'w', (k ? WORD[p] : 'Not an answer') + ', ' + plural(p)));
+      b.addEventListener('click', function () { showQuestion(i); root.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      li.appendChild(b); tiles.appendChild(li);
     });
-    end.appendChild(stats);
+    end.appendChild(tiles);
+
+    var row = el('div', 'nk-statrow');
+    var stats = el('dl', 'nk-stats'), hs = Object.keys(store.hist).map(function (d) { return store.hist[d]; });
+    var avg = hs.length ? (hs.reduce(function (a, b) { return a + b; }, 0) / hs.length).toFixed(1).replace(/\.0$/, '') : '–';
+    [['Sets played', S.played], ['Average', avg], ['Best score', S.best], ['Streak', S.streak], ['Isomers found', S.isomers]].forEach(function (s) {
+      var d = el('div'); d.appendChild(el('dt', '', s[0])); d.appendChild(el('dd', '', String(s[1]))); stats.appendChild(d);
+    });
+    row.appendChild(stats);
+    var h = history();
+    if (h) row.appendChild(h);
+    end.appendChild(row);
+    if (past) end.appendChild(el('p', 'nk-small', 'Past sets don’t count towards your stats.'));
+
     var sheet = el('div', 'nk-sheet');
-    sheet.appendChild(el('h3', '', 'Your answers'));
+    sheet.appendChild(el('h3', '', 'Every answer'));
     sheet.appendChild(summary(Qs, G.res));
     end.appendChild(sheet);
   }
 
-  drawNucleus();
-  if (G.done) finish(false); else drawQuestion();
+  if (G.done) finish(false); else drawQuestion(Math.max(firstOpen(), 0));
 
-  // ---------- yesterday
+  // ---------- yesterday's answers, and the past sets to play
   var y = document.getElementById('nucleus-yesterday');
   if (y && today > 1) {
-    y.appendChild(el('p', 'nk-yset', 'Set ' + setNo(today - 1)));
+    y.appendChild(el('p', 'nk-yset', dateLabel(today - 1)));
     y.appendChild(summary(questionsFor(today - 1), null));
     y.closest('details').hidden = false;
+  }
+  var pl = document.getElementById('nucleus-past');
+  if (pl && today > firstPast) {
+    var ul = el('ul', 'nk-past');
+    for (var n = today - 1; n >= firstPast; n--) {
+      var g = store.games[n], gq = questionsFor(n);
+      if (g && g.ids !== gq.map(function (q) { return q.id; }).join(',')) g = null;
+      var done = g && g.done;
+      var li = el('li', n === day ? 'on' : '');
+      var a = el('a'); a.href = '?day=' + n;
+      a.appendChild(el('span', 'd', dateLabel(n, true)));
+      var t = done ? gq.reduce(function (s, q, i) { return s + ptsOf(q, g.res[i].k); }, 0) : null;
+      a.appendChild(el('span', 's', done ? t + ' out of ' + Qs.length * GEM : g ? 'Carry on' : 'Play'));
+      li.appendChild(a); ul.appendChild(li);
+    }
+    pl.appendChild(ul);
+    pl.closest('details').hidden = false;
+    if (past) pl.closest('details').open = true;
   }
 })();

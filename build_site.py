@@ -1443,12 +1443,14 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         Small spelling slips are forgiven, and if we can't read an element or isotope you can try again.</p>
       <p>Everyone plays the same set, and a new one opens at midnight in London. There are 50 sets, on power
         stations, reactors, fusion, medicine, particles, radiation, people, history, culture and the chart of
-        nuclides. Your scores stay in this browser only.</p>
+        nuclides. Missed a day? Play it from Past sets below (past sets don't count towards your stats). Your
+        scores stay in this browser only.</p>
       <p class="small muted">Isotope data from the <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"{ext("https://www-nds.iaea.org/")}>IAEA
         Live Chart of Nuclides</a>: "found in nature" means a measured natural abundance, and half-lives are
         for ground states. Think we've missed a right answer? <a href="mailto:{esc(CFG['email'])}?subject=Daily%20Nucleus">Tell us</a>.</p>
     </div></details>
     <details class="nk-how" hidden><summary>Yesterday's answers</summary><div id="nucleus-yesterday"></div></details>
+    <details class="nk-how" hidden><summary>Past sets</summary><div id="nucleus-past"></div></details>
   </div>
 </div></section>
 <script src="assets/game.js?v={asset_v('game.js')}" defer></script>"""
