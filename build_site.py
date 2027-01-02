@@ -174,10 +174,11 @@ NAV = [("index.html", "Home"), ("events.html", "What's on"), ("opportunities.htm
        ("news.html", "News"), ("resources.html", "Resources"), ("research.html", "Research"), ("play.html", "Play"), ("about.html", "About"),
        ("members.html", "Members")]
 # pages that sit under a menu item (they light it up, and show a small tab bar between them)
-NAV_PARENT = {"conferences.html": "events.html", "calendar.html": "events.html", "articles.html": "news.html", "partners.html": "about.html"}
+NAV_PARENT = {"conferences.html": "events.html", "calendar.html": "events.html", "articles.html": "news.html", "partners.html": "about.html",
+              "chadwick.html": "about.html"}
 SUBNAV = {"events.html": [("events.html", "Events"), ("conferences.html", "Conferences"), ("calendar.html", "Calendar")],
           "news.html": [("news.html", "News"), ("articles.html", "Articles by members")],
-          "about.html": [("about.html", "About us"), ("partners.html", "Work with us")]}
+          "about.html": [("about.html", "About us"), ("chadwick.html", "Chadwick in Liverpool"), ("partners.html", "Work with us")]}
 
 
 def subnav(current: str) -> str:
@@ -191,12 +192,10 @@ def subnav(current: str) -> str:
 sys.path.insert(0, str(HERE))
 import geomap  # noqa: E402  (the conference map)
 
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; "
+       "font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; "
        "base-uri 'self'; form-action 'none'")
 
-FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&"
-         "family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap")
 
 
 def ext(url: str) -> str:
@@ -535,8 +534,6 @@ def event_form_page(e: dict):
 
 def layout(path: str, title: str, body: str, description: str, current: str = "", head_extra="", csp: str = "") -> str:
     csp = csp or CSP
-    if path in ("news.html", "index.html") and NEWS_IMG_HOSTS:           # news pictures, shown from the publishers' sites
-        csp = csp.replace("img-src 'self' data:", "img-src 'self' data: " + " ".join(f"https://{h}" for h in sorted(NEWS_IMG_HOSTS)), 1)
     if forms_api():                                      # let the forms post to the form server
         u = urllib.parse.urlsplit(forms_api())
         csp = csp.replace("connect-src 'self'", f"connect-src 'self' {u.scheme}://{u.netloc}", 1)
@@ -572,9 +569,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
 <meta property="og:url" content="{esc(canonical)}">
 <meta name="theme-color" content="#121A4A">
 <link rel="icon" href="{root}assets/favicon.svg?v={asset_v('favicon.svg')}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="{root}assets/fonts.css?v={asset_v('fonts.css')}">
 <link rel="stylesheet" href="{root}assets/style.css?v={asset_v('style.css')}">
 <link rel="alternate" type="application/rss+xml" title="News" href="{root}feed.xml">
 {head_extra}</head>
@@ -601,7 +596,8 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
       <li><a href="{CFG['linktree']}"{ext(CFG['linktree'])}>Linktree</a></li></ul></div>
     <div><b>Contact</b><ul>
       <li><a href="mailto:{esc(CFG['email'])}">{esc(CFG['email'])}</a></li>
-      <li><a href="{root}privacy.html">Privacy</a></li><li><a href="{root}feed.xml">News feed (RSS)</a></li></ul></div>
+      <li><a href="{root}privacy.html">Privacy</a></li><li><a href="{root}accessibility.html">Accessibility and credits</a></li>
+      <li><a href="{root}feed.xml">News feed (RSS)</a></li></ul></div>
     <p class="legal">Listings from other organisations belong to them: check the organiser's page before booking.
       Updated {fmt(TODAY, False)}.</p>
   </div>
@@ -959,15 +955,36 @@ def chips(options, label, every) -> str:
 
 # ---- nuclear news from other sites (scrape_news.py), laid out like a news front page
 # Pictures for stories whose feed has none: our own licensed photos, by topic (file, credit)
-NEWS_PHOTOS = {
-    "fusion": [("events/jet_vessel.jpg", "Inside JET: EUROfusion, CC BY 4.0"), ("events/w7x_stellarator.jpg", "Wendelstein 7-X: Gwurden, CC BY-SA 3.0")],
-    "waste": [("events/sellafield.jpg", "Sellafield: Reading Tom, CC BY 2.0")],
-    "new-build": [("events/sizewell_b.jpg", "Sizewell B: John Brodrick, CC BY-SA 3.0")],
-    "medicine": [("events/hpge_detector.jpg", "Germanium detector: Bibric02, CC0")],
-    "": [("events/sizewell_b.jpg", "Sizewell B: John Brodrick, CC BY-SA 3.0"), ("events/sellafield.jpg", "Sellafield: Reading Tom, CC BY 2.0"),
-         ("events/hpge_detector.jpg", "Germanium detector: Bibric02, CC0")],
+PHOTO_CREDITS = {   # file: (what it shows, author, licence, licence deed, source page)
+    "events/jet_vessel.jpg": ("Inside JET", "EUROfusion", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                              "https://commons.wikimedia.org/wiki/File:JET_vessel_internal_view.jpg"),
+    "events/w7x_stellarator.jpg": ("Wendelstein 7-X", "Gwurden", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/",
+                                   "https://commons.wikimedia.org/wiki/File:W7-X_Stellarator_Experiment.jpg"),
+    "events/sellafield.jpg": ("Sellafield", "Reading Tom", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/",
+                              "https://commons.wikimedia.org/wiki/File:Sellafield.jpg"),
+    "events/sizewell_b.jpg": ("Sizewell B", "John Brodrick", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/",
+                              "https://commons.wikimedia.org/wiki/File:Sizewell_B.jpg"),
+    "events/hpge_detector.jpg": ("Germanium detector", "Bibric02", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/",
+                                 "https://commons.wikimedia.org/wiki/File:Frosted_cryostat_of_a_High-Purity_Germanium_(HPGe)_detector.jpg"),
+    "about/james_chadwick.jpg": ("Sir James Chadwick, c. 1945", "Los Alamos National Laboratory", "public domain", "",
+                                 "https://commons.wikimedia.org/wiki/File:James_Chadwick.jpg"),
 }
-NEWS_IMG_HOSTS: set[str] = set()          # publishers' picture hosts, allowed in news.html's CSP
+
+
+def photo_credit(f: str) -> str:
+    """A credit line for one of our licensed photos: what it is, who took it, the licence and where it came from."""
+    what, who, lic, deed, src = PHOTO_CREDITS[f]
+    lic_html = f'<a href="{deed}"{ext(deed)}>{lic}</a>' if deed else lic
+    return f'{esc(what)}: <a href="{src}"{ext(src)}>{esc(who)}</a>, {lic_html}'
+
+
+NEWS_PHOTOS = {
+    "fusion": ["events/jet_vessel.jpg", "events/w7x_stellarator.jpg"],
+    "waste": ["events/sellafield.jpg"],
+    "new-build": ["events/sizewell_b.jpg"],
+    "medicine": ["events/hpge_detector.jpg"],
+    "": ["events/sizewell_b.jpg", "events/sellafield.jpg", "events/hpge_detector.jpg"],
+}
 
 
 def news_rank(s: dict) -> float:
@@ -975,23 +992,18 @@ def news_rank(s: dict) -> float:
     age = (TODAY - date_of(s["date"])).days
     t = s.get("topics", [])
     score = -age / 4 + 2 * (s["region"] == "uk") + 1.5 * ("skills" in t)
-    score += 1.0 * ("fusion" in t) + 0.5 * bool(t) + 1.2 * bool(s.get("image"))
+    score += 1.0 * ("fusion" in t) + 0.5 * bool(t)
     if re.match(r"update \d+", s["title"], re.I):       # numbered statements in a long series
         score -= 3
     return score
 
 
 def news_pic(s: dict, n: int = 0, size: str = "") -> str:
-    """The story's own picture (shown from the publisher's site), else one of our topic photos with its credit."""
-    if s.get("image"):
-        NEWS_IMG_HOSTS.add(urllib.parse.urlsplit(s["image"]).netloc)
-        fb = NEWS_PHOTOS.get((s.get("topics") or [""])[0], NEWS_PHOTOS[""])[0][0]
-        return (f'<figure class="story-img{size}"><img src="{esc(s["image"])}" alt="" loading="lazy" decoding="async" '
-                f'referrerpolicy="no-referrer" data-fallback="images/{fb}"></figure>')
+    """One of our own licensed topic photos, with its credit. Publishers' pictures are not shown: they aren't ours to use."""
     pool = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])
-    f, credit = pool[n % len(pool)]
+    f = pool[n % len(pool)]
     return (f'<figure class="story-img{size}"><img src="images/{f}" alt="" loading="lazy" decoding="async">'
-            f'<figcaption>{esc(credit)}</figcaption></figure>')
+            f'<figcaption>{photo_credit(f)}</figcaption></figure>')
 
 
 def news_kicker(s: dict, names: dict) -> str:
@@ -1004,12 +1016,8 @@ def news_kicker(s: dict, names: dict) -> str:
 def news_preview(s: dict, names: dict) -> str:
     """Attributes on a headline link for the preview that opens when it's clicked (site.js): the source is shown there,
     not on the card. Without JavaScript the link just goes to the story."""
-    if s.get("image"):
-        NEWS_IMG_HOSTS.add(urllib.parse.urlsplit(s["image"]).netloc)
-        img, credit = s["image"], ""
-    else:
-        pool = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])
-        img, credit = "images/" + pool[0][0], pool[0][1]
+    f = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])[0]
+    img, credit = "images/" + f, "{0}: {1}, {2}".format(*PHOTO_CREDITS[f][:3])
     topics = ", ".join(names[k] for k in s.get("topics", []))
     return (f' data-preview data-source="{esc(s["source"])}" data-date="{esc(fmt(date_of(s["date"]), False))}"'
             f' data-place="{esc(s.get("place", ""))}" data-topics="{esc(topics)}" data-img="{esc(img)}" data-credit="{esc(credit)}"')
@@ -1565,10 +1573,10 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     Prof Peter Bryant, Director of the Chadwick Institute, is our academic adviser.</p>
   <aside class="about-aside"><figure class="chadwick"><img src="images/about/james_chadwick.jpg" width="800" height="600"
       alt="Sir James Chadwick in a tweed suit, round glasses and a patterned tie, looking down to his left, around 1945" loading="lazy" decoding="async">
-      <figcaption>Los Alamos National Laboratory, c. 1945 ·
-        <a href="https://commons.wikimedia.org/wiki/File:James_Chadwick.jpg" target="_blank" rel="noopener noreferrer">Commons</a></figcaption></figure>
+      <figcaption>{photo_credit("about/james_chadwick.jpg")}</figcaption></figure>
     <div class="chadwick-text"><p class="who"><strong>Sir James Chadwick</strong> <span>1891–1974 · Nobel Prize in Physics, 1935</span></p>
-    <p>The Institute, launched in June 2026, is named after him. He discovered the neutron and held the Chair of Physics at Liverpool.</p></div></aside>
+    <p>The Institute, launched in June 2026, is named after him. He discovered the neutron and held the Chair of Physics at Liverpool.</p>
+    <p><a href="chadwick.html">Chadwick in Liverpool</a></p></div></aside>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -1590,6 +1598,141 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
       <a class="btn btn-line" href="partners.html">Work with us</a></div></div>
 </div></section>"""
     write("about.html", layout("about.html", "About", ab, "About the Chadwick Institute Young Nuclear Network: who we are, what we do and who we work with.", "about.html"))
+
+    # ---- Chadwick in Liverpool: his years here, what survives, and where to read more (every fact from a linked source)
+    src = {
+        "wiki": ("Wikipedia, James Chadwick", "https://en.wikipedia.org/wiki/James_Chadwick"),
+        "holt": ("J. R. Holt, James Chadwick at Liverpool (1994)", "https://doi.org/10.1098/rsnr.1994.0030"),
+        "pw": ("Physics World (2022)", "https://physicsworld.com/a/the-legacy-of-liverpools-forgotten-synchrocyclotron/"),
+        "rowlands": ("P. Rowlands, The Liverpool 156-inch synchrocyclotron (2023)",
+                     "https://indico.global/event/5641/contributions/45242/attachments/22196/37318/Daresbury2023.pdf"),
+        "nml": ("National Museums Liverpool", "https://liverpoolmuseums.org.uk/artifact/cyclotron-dees"),
+        "foot": ("Liverpool Footprints", "https://www.liverpoolfootprint.co.uk/chadwick-james"),
+        "pt": ("Physics Today (1996)", "https://physicstoday.aip.org/features/liverpool-and-berkeley-the-chadwick-lawrence-letters"),
+    }
+    def cite(*keys):
+        return " ".join(f'<a class="cite" href="{src[k][1]}"{ext(src[k][1])}>{esc(src[k][0].split(",")[0].split(" (")[0])}</a>' for k in keys)
+    timeline = [
+        ("1935", "Offered the Lyon Jones Chair of Physics in March, in his wife's home town, and took it up on 1 October. "
+                 "The laboratory was so old it still ran on direct current. In November his Nobel Prize for discovering the "
+                 "neutron was announced.", ("wiki",)),
+        ("1935–39", "Built a 37-inch cyclotron in the basement of the George Holt Building. Bernard Kinsey and Harold Walke "
+                    "came from Ernest Lawrence's group at Berkeley to help; Metropolitan-Vickers made the 50-ton magnet and "
+                    "vacuum chamber at Trafford Park; a local firm gave the copper for the coils. The University and the Royal "
+                    "Society gave £2,000 each. The machine cost £5,184, and Chadwick paid the rest from his Nobel Prize money.",
+                    ("wiki", "rowlands")),
+        ("1936", "Mike Moore came from Metropolitan-Vickers to fit the cyclotron's magnet and stayed: Chadwick hired him, and he "
+                 "ran much of the technical work for years.", ("rowlands",)),
+        ("1938", "Joined Lord Derby's commission on cancer treatment in Liverpool. He hoped neutrons and radioactive isotopes "
+                 "from the cyclotron would help fight cancer.", ("wiki",)),
+        ("1939", "The cyclotron was running by July. When war came, much of its work turned to measuring how uranium and "
+                 "plutonium capture neutrons.", ("wiki", "rowlands")),
+        ("1940–41", "On the MAUD Committee, Chadwick's Liverpool team measured the cross sections of uranium-235 while bombing "
+                    "blew the lab's windows out so often they were replaced with cardboard. In July 1941 he wrote the final "
+                    "draft of the MAUD Report, which in October reached President Roosevelt and spurred the US bomb project.",
+                    ("wiki",)),
+        ("1943–46", "Left Joseph Rotblat in charge in Liverpool and led the British Mission to the Manhattan Project, living at "
+                    "Los Alamos from early 1944 under the cover name James Chaffee.", ("wiki",)),
+        ("1946–47", "The Liverpool group's wartime work won funding for a 156-inch synchrocyclotron for 400 MeV protons. "
+                    "Chadwick and his team drew up the plans in 1947.", ("pw",)),
+        ("1948", "Left to become Master of Gonville and Caius College, Cambridge, just as building began.", ("wiki", "pw")),
+        ("1949–68", "Herbert Skinner came from Harwell to lead the department and the build. The magnet arrived on Mount "
+                    "Pleasant in 1951, the Nuclear Physics Research Laboratory was finished in 1952, and the first beam came in "
+                    "April 1954. The machine ran until 1968. Rotblat said the idea of building it into the mound by the Catholic "
+                    "cathedral's crypt came to him after visiting the catacombs in Rome.", ("rowlands", "pw")),
+    ]
+    tl = "".join(f'<li><span class="tl-when">{esc(w)}</span><p>{esc(t)} <span class="cites">{cite(*k)}</span></p></li>'
+                 for w, t, k in timeline)
+    relics = [
+        ("Cyclotron dees", "National Museums Liverpool, object 1980.833",
+         "The two D-shaped electrodes from the cyclotron Chadwick built at the University.", "nml"),
+        ("The 156-inch machine's rotating condenser", "World Museum Liverpool collection",
+         "The part that swept the radio frequency as protons sped up, with its frame. The museum acquired it in 1975; it was "
+         "shown at the Victoria Gallery & Museum from 2014 and has been in storage since at least 2018.", "pw"),
+        ("Chadwick's papers", "Churchill Archives Centre, Cambridge",
+         "His letters and papers, open to the public.", "https://archivesearch.lib.cam.ac.uk/repositories/9/resources/1474"),
+        ("Department of Physics records", "University of Liverpool Special Collections & Archives",
+         "Chadwick's correspondence and other papers, and the minutes of the 156-inch Cyclotron Progress Committee.",
+         "https://sca-archives.liverpool.ac.uk/Record/108890"),
+        ("Letters with Ernest Lawrence", "Bancroft Library, University of California, Berkeley",
+         "26 letters, 1935–47, between the discoverer of the neutron and the inventor of the cyclotron.", "pt"),
+        ("His Nobel medal", "Private collection",
+         "Sold at auction in 2014 for $329,000.", "wiki"),
+    ]
+    def link_of(k):
+        return src[k][1] if k in src else k
+    rl = "".join(f'<li><h3><a href="{link_of(k)}"{ext(link_of(k))}>{esc(n)}</a></h3><p class="where">{esc(w)}</p><p>{esc(d)}</p></li>'
+                 for n, w, d, k in relics)
+    named = [("The Chadwick Laboratory", "the University of Liverpool's physics building", "wiki"),
+             ("The Sir James Chadwick Chair of Experimental Physics", "named in 1991, the centenary of his birth", "wiki"),
+             ("The Chadwick Institute for Nuclear Innovation", "launched at Liverpool in June 2026; our host", ""),
+             ("Otterspool Bank, Aigburth Vale", "the house he lived in for his 13 years in Liverpool, since demolished", "foot"),
+             ("Chadwick crater", "on the Moon", "wiki")]
+    nl = "".join(f"<li><strong>{esc(n)}</strong> <span>{esc(d)}</span>{' ' + cite(k) if k else ''}</li>" for n, d, k in named)
+    reading = [
+        ("J. R. Holt, “James Chadwick at Liverpool”, Notes and Records of the Royal Society 48 (1994) 299–308",
+         "https://doi.org/10.1098/rsnr.1994.0030", "By one of his students. Free to read."),
+        ("R. Lea, “The legacy of Liverpool's forgotten synchrocyclotron”, Physics World (2022)",
+         src["pw"][1], "What happened to the 156-inch machine. Free with registration."),
+        ("P. Rowlands, “The Liverpool 156-inch synchrocyclotron”, talk slides (2023)", src["rowlands"][1],
+         "Photos of the building, the magnet's delivery and the machine."),
+        ("A. Brown, “Liverpool and Berkeley: The Chadwick–Lawrence Letters”, Physics Today 49 (1996)", src["pt"][1], ""),
+        ("A. Brown, The Neutron and the Bomb: A Biography of Sir James Chadwick (Oxford University Press, 1997)", "",
+         "The full biography."),
+        ("C. Welsch, “Happy Birthday Sir James Chadwick”, University of Liverpool news (2016)",
+         "https://news.liverpool.ac.uk/2016/10/20/happy-birthday-sir-james-chadwick/", ""),
+        ("“Chadwick, Liverpool and the Bomb”, University of Liverpool repository",
+         "https://livrepository.liverpool.ac.uk/3175960/1/266221.pdf", ""),
+        ("James Chadwick, Wikipedia", src["wiki"][1], "Well sourced, with a long list of references."),
+    ]
+    rd = "".join((f'<li><a href="{u}"{ext(u)}>{esc(t)}</a>' if u else f"<li>{esc(t)}") + (f" <span>{esc(n)}</span>" if n else "") + "</li>"
+                 for t, u, n in reading)
+    ch = page_head("Chadwick in Liverpool", "James Chadwick held Liverpool's Chair of Physics from 1935 to 1948. He built a "
+                   "cyclotron here, led Britain's part in the atomic bomb from here, and planned the machine that came after him.",
+                   tabs_for="about.html")
+    ch += f"""
+<section class="section"><div class="wrap chad-intro">
+  <figure class="chad-portrait"><img src="images/about/james_chadwick.jpg" width="800" height="600"
+      alt="Sir James Chadwick in a tweed suit, round glasses and a patterned tie, around 1945" loading="lazy" decoding="async">
+    <figcaption>{photo_credit("about/james_chadwick.jpg")}</figcaption></figure>
+  <div class="prose">
+    <p>Chadwick discovered the neutron at Cambridge in 1932. Three years later he left for Liverpool, partly because he couldn't
+      persuade Rutherford to build a cyclotron, and Liverpool promised him the money to build his own.
+      <span class="cites">{cite("rowlands")}</span></p>
+    <p>He turned an out-of-date laboratory into one of Britain's centres of nuclear physics. Sir James Mountford, the
+      University's Vice-Chancellor, wrote after the war that he had never seen a man "so physically, mentally and spiritually
+      tired". <span class="cites">{cite("wiki")}</span></p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}His years here</h2></div>
+  <ol class="timeline">{tl}</ol>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}What survives</h2>
+    <p>Objects and papers from Chadwick's Liverpool years, and where they are now. Check with the museum or archive before
+      you visit: not everything is on show.</p></div>
+  <ul class="relics">{rl}</ul>
+</div></section>
+
+<section class="section"><div class="wrap cols">
+  <div><div class="sec-head"><h2>{TRAIL}Named after him</h2></div>
+    <ul class="named">{nl}</ul></div>
+  <div><div class="sec-head"><h2>{TRAIL}Read more</h2></div>
+    <ul class="reading">{rd}</ul></div>
+</div></section>
+
+<section class="band contact-band"><div class="wrap">
+  <div><h2>{TRAIL}Know more?</h2>
+    <p>If you have photos, objects, documents or stories from Liverpool physics in Chadwick's time, we'd like to add them to
+      this page. Email us.</p></div>
+  <div class="contact-side">{email_block()}</div>
+</div></section>"""
+    write("chadwick.html", layout("chadwick.html", "Chadwick in Liverpool", ch,
+                                  "James Chadwick's years at the University of Liverpool, 1935 to 1948: the cyclotrons, the war, "
+                                  "what survives and where to read more.", "chadwick.html"))
 
     # ---- research: members' papers and reports. Locked (no entries or files published) until research_open is true
     research = sorted(load("research"), key=lambda r: r.get("date", ""), reverse=True)
@@ -1638,49 +1781,107 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     # ---- privacy and 404
     pv = page_head("Privacy", "What the network keeps about you, why, and how to see, change or delete it.")
     pv += f"""<section class="section"><div class="wrap"><div class="prose doc">
+  <h2>Who we are</h2>
+  <p>This website belongs to the Chadwick Institute Young Nuclear Network, a student-led network hosted by the
+    {esc(CFG['host'])} at the University of Liverpool. The network's student committee decides what personal data is
+    kept and why, and answers any question about it. Contact us at the address below.</p>{email_block()}
   <h2>This website</h2>
-  <p>This website does not use cookies, analytics or tracking of any kind, and it does not collect any personal data.
-    It is hosted on GitHub Pages, which keeps standard server logs (such as IP addresses) for security; see GitHub's
-    privacy statement. Fonts are loaded from Google Fonts.</p>
+  <p>This website uses no cookies, analytics or tracking. Its pages, fonts and pictures all come from this website, so
+    your browser doesn't contact anyone else when you read it, except where you follow a link. It is hosted on GitHub
+    Pages, which keeps standard server logs (such as IP addresses) for security; see
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"{ext("https://docs.github.com")}>GitHub's privacy statement</a>.</p>
   <h2>Suggestions "for you"</h2>
   <p>If you choose interests on the <a href="for-you.html">For you</a> page, they are saved in your own browser (its local
     storage), on that device only, so the site can show suggestions. If you also tick "learn from what I open", the
     browser counts which subjects you open, again only on your device. None of it is sent to us or anyone else, and
     "Forget me" deletes it. If you never use the page, nothing is stored.</p>
+  <h2>The daily game</h2>
+  <p>Daily Nucleus keeps your progress and scores in your own browser's storage, on your device. Nothing about your
+    games is sent to us or anyone else, and clearing your browser's site data removes it.</p>
   <h2 id="members">Member accounts</h2>
   <p>If you create a free account, your account and profile are kept on the network's own server, a computer run by
     the student committee in Liverpool, reached over an encrypted (HTTPS) connection. Everything in your account is
     stored encrypted. Your password is kept only as a secure, one-way (salted, hashed) version; nobody,
-    including the committee, can see it. Your browser keeps a sign-in token, not your password, until you sign out. Your name, username and email are needed to run your account;
-    everything else in your profile is optional, and each field says what it's used for. Dietary and access needs are
-    kept only if you tick the box that allows it. Other members see you in the directory only if you choose to be listed,
-    and then only the details listed there. The committee can see member profiles in order to run the network, and never
-    shares them with partners or anyone else. You can download your data or delete your account at any time from the
-    Account tab; deleting it removes your profile straight away. Accounts unused for three years are deleted.</p>
-  <h2>Signing up</h2>
+    including the committee, can see it. Your browser keeps a sign-in token, not your password, until you sign out.
+    Your name, username and email are needed to run your account; everything else in your profile is optional, and
+    each field says what it's used for. Dietary and access needs are kept only if you tick the box that allows it.
+    Other members see you in the directory only if you choose to be listed, and then only the details listed there.
+    The committee can see member profiles in order to run the network, and never shares them with partners or anyone
+    else. You can download your data or delete your account at any time from the Account tab; deleting it removes your
+    profile straight away. Accounts unused for three years are deleted.</p>
+  <h2>Signing up and other forms</h2>
   <p>When you send one of the forms on this website, your answers go to a small form server run by the student
     committee on a computer in Liverpool, and are kept there in a private database. Only the committee can
-    read them. The server doesn't keep your IP address: it holds a scrambled, one-way version in memory for an hour, only to block floods of
-    spam. If the server can't be reached, the form opens your own email app instead, and nothing reaches us until you press send.
-    We ask only for what
-    we need to run the network: your name, email, department and interests (or, if you'd like to work with us, your organisation and
-    contact details), plus anything a particular form asks for, such as an entry for a competition. Your details are seen only by
-    the student committee, used only for the reason the form gives, and never shared with partners or anyone else. Sign-ups and
-    entries for a single event are deleted after it. We follow the University of Liverpool's data protection policy.</p>
-  <h2>Leaving or asking about your data</h2>
-  <p>Every email we send has an unsubscribe link. To see, correct or delete what we hold about you, email us and we'll
-    do it within a month.</p>{email_block()}
-  <h2>The daily game</h2>
-  <p>Daily Nucleus keeps your progress and scores in your own browser's storage, on your device. Nothing about your
-    games is sent to us or anyone else, and clearing your browser's site data removes it.</p>
+    read them. The server doesn't keep your IP address: it holds a scrambled, one-way version in memory for an hour,
+    only to block floods of spam. If the server can't be reached, the form opens your own email app instead, and
+    nothing reaches us until you press send. We ask only for what we need: your name, email, department and interests
+    (or, if you'd like to work with us, your organisation and contact details), plus anything a particular form asks
+    for, such as an entry for a competition. Your details are used only for the reason the form gives and never shared
+    with partners or anyone else.</p>
+  <h2>Why we're allowed to use your data</h2>
+  <ul>
+    <li><strong>Our emails</strong>: because you asked for them (consent). Every email has an unsubscribe link.</li>
+    <li><strong>Your account, event places and sign-ups</strong>: because you asked us to provide them.</li>
+    <li><strong>Dietary and access needs</strong>: only with your explicit consent, given by ticking the box.</li>
+    <li><strong>Blocking spam on the forms</strong>: our legitimate interest in keeping the forms working.</li>
+  </ul>
+  <h2>Who else handles it</h2>
+  <p>We don't sell or share your details. A few services carry them for us:</p>
+  <ul>
+    <li><strong>GitHub</strong> hosts this website (see above).</li>
+    <li><strong>Microsoft Outlook</strong> holds our email account, so your emails to us and our emails to you pass through it.</li>
+    <li><strong>Tailscale</strong> carries the encrypted connection to our form server. It sees your IP address but
+      can't read what you send.</li>
+  </ul>
+  <p>GitHub and Microsoft are based in the United States, and Tailscale in Canada, so your data may be handled outside
+    the UK.</p>
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>The mailing list: until you unsubscribe.</li>
+    <li>Sign-ups and entries for a single event: deleted after the event.</li>
+    <li>Accounts: until you delete yours, or three years after you last signed in.</li>
+  </ul>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete what we hold about you, ask us to stop using it, or take back your consent
+    at any time. Email us; the law gives us a month to reply. If you're unhappy with how we've handled your data, you can
+    complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/"{ext("https://ico.org.uk")}>ico.org.uk</a>.</p>
   <h2>Other organisations' events and news</h2>
-  <p>Event and conference listings are collected from other organisations' public pages. We keep only the title, dates,
-    place, organiser and a link; descriptions and images stay on their sites.</p>
-  <p>The News page shows headlines from news sites' public feeds: we keep only the headline, date, source, link and the
-    address of the story's picture. Those pictures load straight from the publisher's website, so, as with any
-    picture on the web, your browser contacts that site when you open the News page. We never send it anything else.</p>
+  <p>Event and conference listings are collected from other organisations' public pages, and the News page shows
+    headlines from news sites' public feeds. We keep only the title or headline, dates, place, organiser or source,
+    and a link; their descriptions and pictures stay on their sites. The pictures on the News page are our own
+    licensed photos, chosen by topic; see <a href="accessibility.html#credits">credits</a>.</p>
 </div></div></section>"""
     write("privacy.html", layout("privacy.html", "Privacy", pv, "How the Chadwick Institute Young Nuclear Network handles personal data."))
+    credit_rows = "".join(f"<li>{photo_credit(f)}</li>" for f in PHOTO_CREDITS)
+    ac = page_head("Accessibility and credits", "How we try to make this website work for everyone, and who made the pictures, fonts and data it uses.")
+    ac += f"""<section class="section"><div class="wrap"><div class="prose doc">
+  <h2>Accessibility</h2>
+  <p>We want everyone to be able to use this website. It is built to work with a keyboard, screen readers and zoom up to
+    400%, to follow your device's settings for reduced motion, and to keep text readable against its background. We aim
+    to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+  <p>Some things may fall short. The talk recordings have captions, which were made automatically and may contain mistakes.
+    Documents and other organisations' websites we link to may not be fully accessible.</p>
+  <p>If something doesn't work for you, or you need information in a different format, please email us.</p>{email_block()}
+  <p>This statement was last reviewed on {fmt(TODAY, False)}.</p>
+  <h2 id="credits">Photos</h2>
+  <ul>{credit_rows}</ul>
+  <p>Some photos are cropped or resized to fit the page. Logos and pictures of partner organisations and their events
+    belong to those organisations.</p>
+  <h2>Fonts, maps and data</h2>
+  <ul>
+    <li>IBM Plex Sans and IBM Plex Sans Condensed, by IBM, used under the
+      <a href="assets/fonts/OFL.txt">SIL Open Font License 1.1</a>.</li>
+    <li>Conference map: Natural Earth (public domain); places from GeoNames via Open-Meteo (CC BY 4.0); facilities
+      from Wikidata (CC0).</li>
+    <li>Daily Nucleus: nuclide data from the IAEA's Live Chart of Nuclides. The questions and answer lists are our own.</li>
+  </ul>
+  <h2>Other organisations' listings and links</h2>
+  <p>Events, conferences, opportunities and news from other organisations belong to them. We copy only the basic facts and
+    link to their pages; check the organiser's page before you book or apply. We aren't responsible for the content of
+    other websites.</p>
+</div></div></section>"""
+    write("accessibility.html", layout("accessibility.html", "Accessibility and credits", ac,
+                                       "Accessibility statement and credits for the Chadwick Institute Young Nuclear Network website."))
     nf = page_head("Page not found", 'That page has moved or never existed. Try the <a href="index.html">home page</a> or our <a href="events.html">events</a>.')
     write("404.html", layout("404.html", "Page not found", nf, "Page not found."))
 

@@ -967,3 +967,35 @@ button.nk-link:hover .nk-pts { color: var(--fg); text-decoration: underline; tex
   .about-aside .chadwick { flex: 1 1 0; min-height: 170px; }
   .about-aside .chadwick img { height: 100%; aspect-ratio: auto; position: absolute; inset: 0; }
 }
+
+/* Chadwick in Liverpool: a dated timeline down a gold decay-chain line, then the surviving objects */
+.chad-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px 56px; align-items: center; }
+.chad-portrait { margin: 0; position: relative; border-radius: var(--rb); overflow: hidden; }
+.chad-portrait img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+.chad-portrait figcaption { position: absolute; right: 8px; bottom: 8px; font-size: .72rem; line-height: 1.3; color: #fff; background: rgba(18,26,74,.82); padding: 3px 8px; border-radius: 4px; max-width: calc(100% - 16px); }
+.chad-portrait figcaption a { color: #fff; }
+.chad-intro .prose p:first-child { font-size: clamp(1.15rem, 1.8vw, 1.35rem); }
+.cites { white-space: nowrap; font-size: .8rem; }
+.cite { color: var(--muted); }
+.cite + .cite::before { content: "· "; color: var(--muted); }
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 28px; padding: 0 0 26px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: calc(7.5rem + 13px); top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+.timeline li::after { content: ""; position: absolute; left: calc(7.5rem + 17px); top: 1.4em; bottom: 0; width: 1px; background: var(--line); }
+.timeline li:last-child::after { display: none; }
+.timeline .tl-when { font: 600 1.2rem/1.3 var(--cond); color: var(--accent-text); }
+.timeline p { padding-left: 14px; max-width: var(--text); }
+@media (max-width: 640px) {
+  .chad-intro { grid-template-columns: minmax(0, 1fr); }
+  .timeline li { grid-template-columns: minmax(0, 1fr); padding-left: 24px; }
+  .timeline li::before { left: 0; } .timeline li::after { left: 4px; }
+  .timeline p { padding-left: 0; }
+}
+.sec-head > p { flex-basis: 100%; color: var(--muted); max-width: var(--text); }
+.relics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 26px 40px; }
+.relics li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 3px solid var(--gold); }
+.relics h3 a { color: var(--fg); }
+.relics .where { font-weight: 500; color: var(--accent-text); font-size: .95rem; }
+.relics p:last-child { color: var(--muted); }
+.named, .reading { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.named span, .reading span { display: block; color: var(--muted); font-size: .95rem; }
