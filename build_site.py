@@ -571,7 +571,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(canonical)}">
 <meta name="theme-color" content="#121A4A">
-<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/favicon.svg?v={asset_v('favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
