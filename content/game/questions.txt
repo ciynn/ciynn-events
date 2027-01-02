@@ -6177,55 +6177,34 @@ theme: general
 3 Mahogany
 *3 Wollemi pine
 
-## Name a flower
-topic: Nature
+## Name a part of the eye
+topic: Body
 theme: general
-1 Rose
-1 Daisy
-1 Tulip
-1 Sunflower
-1 Daffodil
-1 Lily
-2 Orchid
-2 Poppy
-2 Bluebell
-2 Dandelion
-2 Carnation
-2 Lavender
-2 Violet
-2 Pansy
-2 Buttercup
-2 Iris
-2 Chrysanthemum
-2 Marigold
-2 Geranium
-2 Snowdrop
-2 Hyacinth
-2 Crocus
-2 Lotus
-2 Forget-me-not
-2 Foxglove
-3 Peony
-3 Dahlia
-3 Hydrangea
-3 Camellia
-3 Begonia
-3 Petunia
-3 Primrose
-3 Sweet pea
-3 Lupin
-3 Gerbera
-3 Freesia
-3 Magnolia
-3 Honeysuckle
-3 Jasmine
-3 Cornflower
-3 Edelweiss
-3 Aster
-3 Anemone
-3 Clematis
-3 Cosmos
-*3 Spiderwort     # its stamen hairs change colour after radiation exposure, so it was used as a radiation indicator
+1 Pupil
+1 Iris
+1 Lens     # one of the most radiation-sensitive tissues: too much dose can cause cataracts, so it has its own dose limit
+1 Retina
+1 Cornea
+1 Eyelid
+1 Eyelash
+2 Optic nerve
+2 Sclera | White of the eye
+2 Tear duct | Lacrimal duct | Tear gland | Lacrimal gland
+2 Rods | Rod
+2 Cones | Cone
+2 Eyebrow
+2 Blind spot | Optic disc
+2 Conjunctiva
+3 Macula
+3 Fovea
+3 Choroid
+3 Vitreous humour | Vitreous | Vitreous humor
+3 Aqueous humour | Aqueous | Aqueous humor
+3 Ciliary body | Ciliary muscle
+3 Suspensory ligament | Suspensory ligaments | Zonules
+3 Trabecular meshwork
+3 Tear film
+*3 Bruch's membrane     # a thin layer between the retina and the choroid
 
 ## Name a sea creature
 topic: Nature
