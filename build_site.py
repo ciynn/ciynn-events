@@ -171,7 +171,7 @@ MARK = ('<svg class="mark" viewBox="-1.24 -1.02 2.69 2.04" aria-hidden="true" fo
 TRAIL = '<span class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
 NAV = [("index.html", "Home"), ("events.html", "What's on"), ("opportunities.html", "Opportunities"),
-       ("news.html", "News"), ("resources.html", "Resources"), ("research.html", "Research"), ("about.html", "About"),
+       ("news.html", "News"), ("resources.html", "Resources"), ("research.html", "Research"), ("play.html", "Play"), ("about.html", "About"),
        ("members.html", "Members")]
 # pages that sit under a menu item (they light it up, and show a small tab bar between them)
 NAV_PARENT = {"conferences.html": "events.html", "calendar.html": "events.html", "articles.html": "news.html", "partners.html": "about.html"}
@@ -1385,6 +1385,35 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 </div></section>"""
     write("resources.html", layout("resources.html", "Resources", rs, "Key laws, standards, strategies and data for the nuclear industry, with links to the official sources.", "resources.html"))
 
+    # ---- Daily Nucleus: a daily game (the page picks today's puzzle itself; see game.py)
+    import game
+    gdata = {"start": game.START, "url": CFG["base_url"].rstrip("/") + "/play", "names": game.NAMES, "symbols": game.SYMBOLS,
+             "aliases": {k: v for k, v in game.ALIASES.items()}, "puzzles": game.puzzles()}
+    gjson = json.dumps(gdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    gm = page_head("Daily Nucleus", "One question a day with many right answers. Name as many as you can: rarer answers "
+                   "score more, and one hidden answer, the Isomer, is worth a bonus. Three wrong guesses and the round ends.") + f"""
+<section class="section"><div class="wrap nk-wrap">
+  <div class="nk" id="nucleus"><noscript><p>The game needs JavaScript switched on.</p></noscript></div>
+  <script type="application/json" id="nucleus-data">{gjson}</script>
+  <div class="nk-more">
+    <details class="nk-how"><summary>How to play</summary><div class="prose">
+      <p>Type an answer and press Guess. Elements can be a name or a symbol (<i>tin</i> or <i>Sn</i>); isotopes
+        a mass number (<i>118</i>, <i>Sn-118</i> or <i>tin-118</i>). Small spelling slips are forgiven.</p>
+      <p>Common answers score 1 point, less common ones 2 and rare ones 3. One answer is the Isomer: find it for
+        5 more. A wrong answer uses up one of your three guesses; a typo or an answer you've already given doesn't.
+        Stop whenever you like to see every answer.</p>
+      <p>Everyone gets the same puzzle, and a new one arrives at midnight in London. Your scores stay in this
+        browser only.</p>
+      <p class="small muted">Isotope data from the <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"{ext("https://www-nds.iaea.org/")}>IAEA
+        Live Chart of Nuclides</a>: "found in nature" means a measured natural abundance, and half-lives are
+        for ground states.</p>
+    </div></details>
+    <details class="nk-how" hidden><summary>Yesterday's answers</summary><div id="nucleus-yesterday"></div></details>
+  </div>
+</div></section>
+<script src="assets/game.js?v={asset_v('game.js')}" defer></script>"""
+    write("play.html", layout("play.html", "Daily Nucleus", gm, "A daily nuclear physics puzzle: name as many answers as you can and find the hidden Isomer.", "play.html"))
+
     # ---- join
     ACCOUNT_ROUTE = f"""
 <section class="section"><div class="wrap"><div class="route">
@@ -1601,6 +1630,9 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   <h2>Leaving or asking about your data</h2>
   <p>Every email we send has an unsubscribe link. To see, correct or delete what we hold about you, email us and we'll
     do it within a month.</p>{email_block()}
+  <h2>The daily game</h2>
+  <p>Daily Nucleus keeps your progress and scores in your own browser's storage, on your device. Nothing about your
+    games is sent to us or anyone else, and clearing your browser's site data removes it.</p>
   <h2>Other organisations' events and news</h2>
   <p>Event and conference listings are collected from other organisations' public pages. We keep only the title, dates,
     place, organiser and a link; descriptions and images stay on their sites.</p>

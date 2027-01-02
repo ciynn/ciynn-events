@@ -733,3 +733,60 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 /* long lists folded to their first rows (data-more) */
 .row.folded { display: none; }
 .see-more { margin-top: 16px; }
+
+/* ---------- Daily Nucleus (play.html) ---------- */
+.nk-wrap { max-width: 760px; }
+.nk { border: 1px solid var(--line); border-radius: var(--rb); padding: var(--pad); display: grid; gap: 20px; }
+.nk-date { font-size: .9rem; color: var(--accent-text); font-weight: 500; }
+.nk-prompt { font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-top: 6px; color: var(--midnight); }
+.nk-sub { color: var(--muted); margin-top: 10px; }
+.nk-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-block: 12px; border-block: 1px solid var(--line); }
+.nk-tally { font-size: 1.02rem; } .nk-tally b { font-weight: 600; }
+/* three lives as the logo's trail of shrinking gold dots; a wrong guess empties one */
+.nk-lives { display: flex; align-items: center; gap: 8px; }
+.nk-lives i { display: block; border-radius: 50%; border: 2px solid var(--gold-bright); transition: background-color .25s ease, opacity .25s ease; opacity: .45; }
+.nk-lives i:nth-child(1) { width: 18px; height: 18px; } .nk-lives i:nth-child(2) { width: 14px; height: 14px; } .nk-lives i:nth-child(3) { width: 10px; height: 10px; }
+.nk-lives i.on { background: var(--gold-bright); opacity: 1; }
+.nk-form { display: flex; gap: 10px; }
+.nk-form input { flex: 1; min-width: 0; font: 1.1rem var(--sans); padding: 12px 14px; border: 1px solid #CFCAC0; border-radius: var(--r); color: var(--fg); background: #fff; }
+.nk-form input:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--gold); }
+.nk-msg { min-height: 1.6em; font-weight: 500; }
+.nk-msg.good { color: var(--navy); } .nk-msg.bad { color: #9B2C1F; } .nk-msg.gem { color: var(--gold-deep); }
+.nk-found, .nk-answers { list-style: none; margin: 0; padding: 0; }
+.nk-found { display: flex; flex-wrap: wrap; gap: 8px; }
+.nk-found:empty { display: none; }
+.nk-found li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: var(--r); background: var(--chip); border: 1px solid var(--line); }
+.nk-found b, .nk-answers b { font-weight: 500; }
+.nk .pts { font-size: .85rem; color: var(--muted); }
+.nk .tag { font: 600 .78rem/1 var(--cond); letter-spacing: .04em; color: var(--midnight); background: var(--gold-bright); padding: 4px 7px; border-radius: 4px; }
+.nk-found li.gem { border-color: var(--gold-bright); background: #FBF3DE; }
+.nk-stop { justify-self: start; background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.nk-stop:hover { text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.nk-end { display: grid; gap: 20px; }
+.nk-end[hidden] { display: none; }
+.nk-result { display: grid; gap: 8px; }
+.nk-big { font: 600 clamp(2.2rem, 5vw, 3rem)/1 var(--cond); color: var(--midnight); }
+.nk-actions { margin-top: 8px; }
+.nk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding-block: 16px; border-block: 1px solid var(--line); }
+.nk-stats div { display: grid; gap: 2px; }
+.nk-stats dt { font-size: .85rem; color: var(--muted); order: 2; }
+.nk-stats dd { margin: 0; font: 600 1.6rem/1.1 var(--cond); order: 1; }
+.nk-answers { display: grid; }
+.nk-answers li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.nk-answers li:last-child { border-bottom: 0; }
+.nk-answers .note { flex-basis: 100%; font-size: .88rem; color: var(--muted); }
+.nk-answers li .pts { margin-left: auto; }
+.nk-end .nk-answers li:not(.got) b { color: var(--muted); font-weight: 400; }
+.nk-end .nk-answers li.got b::before { content: "\2713\00a0"; color: var(--navy); }
+.nk-more { margin-top: 28px; display: grid; gap: 12px; }
+.nk-how { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.nk-how summary { cursor: pointer; font: 600 1.15rem var(--cond); padding-block: 6px; }
+.nk-how .prose, #nucleus-yesterday { margin-top: 10px; }
+.nk-yprompt { font: 600 1.25rem/1.2 var(--cond); margin: 4px 0 8px; }
+@media (max-width: 560px) {
+  .nk { padding: 22px 18px; }
+  .nk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .nk-lives i { transition: none; } }
+.nk-form[hidden], .nk-found[hidden], .nk-stop[hidden] { display: none; }
