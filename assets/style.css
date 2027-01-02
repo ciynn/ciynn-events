@@ -895,7 +895,6 @@ button.nk-link:hover .nk-pts { color: var(--fg); text-decoration: underline; tex
 .nk-big b { font-size: clamp(3.4rem, 8vw, 4.8rem); color: var(--fg); margin-right: 8px; }
 .nk-sub { max-width: 46ch; }
 .nk-rank { font: 600 1.3rem/1.25 var(--cond); color: var(--accent-text); display: grid; gap: 2px; }
-.nk-rank span { font: 400 .8rem var(--sans); color: var(--muted); }
 .nk-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .nk-statrow { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px 40px; align-items: end; padding-block: 20px; border-block: 1px solid var(--line); }
 .nk-statrow:has(> :only-child) { grid-template-columns: 1fr; }

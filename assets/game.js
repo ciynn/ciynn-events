@@ -456,7 +456,7 @@
       li.appendChild(hd);
       var main = el('p', 'nk-row-a');
       if (!r) {
-        main.appendChild(el('span', 'ans', gem));
+        main.appendChild(el('span', 'ans', 'The Isomer: ' + gem));
       } else if (k) {
         main.appendChild(el('span', 'ans', answerOf(q, k).label));
       } else {
@@ -517,7 +517,6 @@
     var n = isomers();
     var pc = percentile(total()), rank = el('p', 'nk-rank');
     rank.appendChild(document.createTextNode(pc >= 50 ? 'You’re in the top ' + Math.max(1, 100 - pc) + '% of players' : 'Better than ' + pc + '% of players'));
-    rank.appendChild(el('span', '', 'An estimate, from how often each kind of answer is given.'));
     sc.appendChild(rank);
     sc.appendChild(el('p', 'nk-sub', verdict(total()) + ' ' + (n ? 'You found ' + (n === 1 ? 'an Isomer' : n + ' Isomers') + '.' : 'Each question hid one Isomer.')));
     var acts = el('div', 'nk-acts');
