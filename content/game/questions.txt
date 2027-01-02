@@ -946,3 +946,581 @@ topic: Power stations
 3 Shin Wolsong
 3 Bilibino
 3 Aktau | BN-350 | Shevchenko
+
+## Name a fundamental force of nature
+topic: Particles
+1 Strong force | strong | strong nuclear force | strong interaction
+1 Electromagnetism | electromagnetic force | electromagnetic
+1 Gravity | gravitation | gravitational force
+*2 Weak force | weak | weak nuclear force | weak interaction
+
+## Name a type of ionising radiation
+topic: Radiation
+1 Alpha particles | alpha | alpha radiation
+1 Beta particles | beta | beta radiation | electrons
+1 Gamma rays | gamma | gamma radiation
+2 X-rays | x ray | xray
+2 Neutrons | neutron radiation | neutron
+2 Cosmic rays | cosmic radiation
+3 Protons | proton
+3 Positrons | positron
+3 Heavy ions | heavy ion
+3 Muons | muon
+*3 Auger electrons | Auger
+3 Ultraviolet (high energy) | extreme ultraviolet | UV-C
+
+## Name a source of natural background radiation
+topic: Radiation
+1 Radon | radon gas
+1 Cosmic rays | cosmic radiation | space
+2 Rocks and soil | rocks | soil | ground | granite | terrestrial radiation
+2 Food and drink | food | bananas | potassium-40 | K-40 | brazil nuts
+3 The human body | your body | body | internal
+3 Building materials | buildings | bricks | concrete
+*3 Thoron | radon-220
+3 Carbon-14 | C-14
+3 Air travel | flying | flights
+
+## Name a use of radiation in medicine, industry or everyday life
+topic: Radiation
+1 Smoke detectors | smoke alarm | smoke detector
+1 X-ray imaging | X-rays | x ray
+1 Radiotherapy | cancer treatment | radiation therapy
+1 Nuclear power | electricity
+2 PET scans | PET | positron emission tomography
+2 Food irradiation | irradiating food
+2 Sterilising medical equipment | sterilisation | sterilization
+2 Carbon dating | radiocarbon dating | dating
+2 CT scans | CT | computed tomography
+3 Industrial radiography | weld inspection | checking welds
+3 Thickness gauges | gauging | level gauges
+3 Radioactive tracers | tracers | leak detection
+3 Tritium exit signs | exit signs | glow-in-the-dark signs
+3 Luminous watch dials | watch dials | radium dials
+3 Sterile insect technique | insect control
+3 Space probes | RTGs | radioisotope generators
+3 Airport baggage scanners | airport scanners | baggage scanners
+*3 Static eliminators | anti-static brushes | static elimination
+3 Gemstone colouring | gemstone irradiation
+3 Oil well logging | well logging
+3 Brachytherapy
+3 Gamma knife
+
+## Name a baryon
+topic: Particles
+1 Proton
+1 Neutron
+2 Lambda | lambda baryon
+3 Sigma | sigma baryon
+*3 Xi | cascade | xi baryon
+3 Omega baryon | omega minus | omega
+3 Delta | delta baryon | delta resonance
+3 Antiproton
+3 Antineutron
+
+## Name a meson
+topic: Particles
+1 Pion | pi meson | pi
+2 Kaon | K meson | k
+2 J/psi | J/ψ | psi | J
+3 Eta | eta meson
+3 Rho | rho meson
+3 B meson | B
+3 D meson | D
+3 Phi | phi meson
+*3 Upsilon | Υ
+3 Omega meson
+3 Eta prime | η′
+
+## Name a fundamental boson
+topic: Particles
+1 Photon
+1 Higgs boson | Higgs
+2 Gluon
+2 Z boson | Z | Z0
+*3 W boson | W | W+ | W-
+
+## Name a part of an atom
+topic: Particles
+1 Proton
+1 Neutron
+1 Electron
+1 Nucleus
+2 Quark | quarks
+2 Electron shell | shell | orbital | energy level
+*3 Gluon | gluons
+3 Nucleon | nucleons
+
+## Name a part of a nuclear power station
+topic: Reactors
+1 Fuel rods | fuel | fuel assembly | fuel pins | fuel rod
+1 Control rods | control rod
+1 Reactor core | core
+1 Cooling tower | cooling towers
+2 Moderator
+2 Coolant
+2 Pressure vessel | reactor vessel | reactor pressure vessel
+2 Steam generator | boiler
+2 Containment | containment building | dome
+2 Turbine | steam turbine
+2 Generator
+3 Reflector
+3 Pressuriser | pressurizer
+3 Biological shield | shielding | shield
+3 Coolant pumps | pumps | reactor coolant pump
+3 Condenser
+3 Spent fuel pool | fuel pond | cooling pond
+3 Control room
+*3 Core catcher
+3 Emergency diesel generators | diesel generators | backup generators
+3 Transformer
+3 Charge machine | refuelling machine | fuelling machine
+
+## Name a fission product
+topic: Fuel cycle
+kind: nuclide
+1 Cs-137
+1 Sr-90
+1 I-131
+2 Xe-135
+2 Kr-85
+2 Tc-99
+2 Mo-99
+2 Ba-140
+2 Xe-133
+3 Zr-95
+3 Nb-95
+3 Ce-144
+3 Ru-106
+3 Sm-149
+3 Pm-147
+3 I-129
+3 La-140
+3 Nd-147
+3 Sr-89
+3 Y-91
+3 Te-132
+3 Ru-103
+*3 Pd-107
+3 Se-79
+3 Sn-126
+3 Zr-93
+3 Cs-135
+3 Eu-155
+3 Kr-88
+3 I-133
+3 Sm-151
+
+## Name a radionuclide in nuclear waste with a half-life over 20 years
+topic: Waste
+kind: nuclide
+1 Cs-137
+1 Sr-90
+1 Pu-239
+2 Tc-99
+2 I-129
+2 Am-241
+2 Pu-240
+2 C-14
+2 U-235
+2 U-238
+3 Np-237
+3 Pu-242
+3 Am-243
+3 Cs-135
+3 Se-79
+3 Zr-93
+*3 Pd-107
+3 Sn-126
+3 Cl-36
+3 Ni-59
+3 Ni-63
+3 U-234
+3 U-236
+3 Cm-245
+3 Pu-238
+3 Nb-94
+3 Ra-226
+3 Th-230
+
+## Name a film or TV series about nuclear power, nuclear weapons or a nuclear disaster
+topic: Culture
+1 Chernobyl
+1 Oppenheimer
+2 The China Syndrome | China Syndrome
+2 Dr. Strangelove | Dr Strangelove | Doctor Strangelove
+2 Godzilla
+2 The Simpsons | Simpsons
+2 Fallout
+3 Silkwood
+3 Threads
+3 The Day After
+3 Fat Man and Little Boy
+3 K-19: The Widowmaker | K-19
+3 Fukushima 50
+3 Manhattan
+3 Crimson Tide
+3 WarGames | War Games
+3 Fail Safe | Fail-Safe
+3 On the Beach
+3 Barefoot Gen
+3 Chain Reaction
+*3 Edge of Darkness
+3 The Bedford Incident
+3 The Hunt for Red October | Hunt for Red October
+3 Chernobyl Diaries
+3 The Day the Earth Caught Fire
+3 Atomic
+3 Radioactive     # the 2019 film about Marie Curie
+3 Vigil
+3 Thirteen Days
+3 Nuclear Family
+
+## Name a fictional character whose story involves radiation or nuclear power
+topic: Culture
+1 The Hulk | Hulk | Bruce Banner | Incredible Hulk
+1 Spider-Man | Spiderman | Peter Parker
+1 Homer Simpson | Homer
+1 Godzilla
+2 Mr Burns | Montgomery Burns | Mr. Burns
+2 Doctor Manhattan | Dr Manhattan
+2 Fantastic Four | Mister Fantastic | the Thing | Human Torch | Invisible Woman
+3 Radioactive Man
+*3 Blinky     # the three-eyed fish in The Simpsons
+3 Daredevil | Matt Murdock
+3 Captain Atom
+3 Firestorm
+3 Teenage Mutant Ninja Turtles | Ninja Turtles | TMNT
+3 Atom Ant
+3 Lenny | Lenny Leonard
+3 Carl | Carl Carlson
+3 Smithers | Waylon Smithers
+3 The Atom | Atom Smasher
+3 Rad | Rad Roach
+3 Them! ants | giant ants
+
+## Name a country that generated nuclear power in 2025
+topic: Power stations
+1 United States | USA | US | America | United States of America
+1 France
+1 China
+1 Russia
+1 United Kingdom | UK | Britain | Great Britain | England | Scotland | Wales
+1 Japan
+1 Canada
+2 South Korea | Korea | Republic of Korea
+2 India
+2 Ukraine
+2 Spain
+2 Sweden
+2 Finland
+2 Belgium
+2 Switzerland
+2 Czechia | Czech Republic
+3 Slovakia
+3 Hungary
+3 Bulgaria
+3 Romania
+3 Slovenia
+3 Netherlands | Holland
+3 Brazil
+3 Argentina
+3 Mexico
+3 South Africa
+3 Pakistan
+3 Iran
+3 United Arab Emirates | UAE
+3 Belarus
+*3 Armenia
+
+## Name a UK organisation that works in the nuclear sector
+topic: Industry
+1 EDF | EDF Energy
+1 Sellafield Ltd | Sellafield
+2 Nuclear Decommissioning Authority | NDA
+2 Office for Nuclear Regulation | ONR
+2 UK Atomic Energy Authority | UKAEA
+2 Rolls-Royce | Rolls-Royce SMR | Rolls Royce
+2 National Nuclear Laboratory | NNL
+2 AWE | Atomic Weapons Establishment
+2 Great British Energy - Nuclear | GBE-N | Great British Nuclear
+3 Urenco
+3 Nuclear Waste Services | NWS
+3 Nuclear Industry Association | NIA
+3 Nuclear Institute
+3 Magnox Ltd | Magnox
+3 Westinghouse | Springfields
+3 Cavendish Nuclear
+3 Babcock
+3 Jacobs
+3 Amentum
+3 Frazer-Nash | Frazer Nash
+3 Mott MacDonald
+3 Atkins | AtkinsRéalis | SNC-Lavalin
+3 Dounreay Site Restoration Ltd | DSRL
+3 Low Level Waste Repository | LLWR
+3 STFC | Science and Technology Facilities Council
+3 Tokamak Energy
+3 First Light Fusion
+3 Nuclear AMRC | Nuclear Advanced Manufacturing Research Centre
+3 Orano
+*3 Chadwick Institute | Chadwick Institute for Nuclear Innovation     # that's us
+3 Nuclear Skills Delivery Group
+3 Society for Radiological Protection | SRP
+
+## Name a UK university that does nuclear research
+topic: Industry
+1 University of Liverpool | Liverpool
+1 University of Manchester | Manchester
+2 University of York | York
+2 University of Surrey | Surrey
+2 University of Birmingham | Birmingham
+2 University of Edinburgh | Edinburgh
+2 University of Glasgow | Glasgow
+2 Imperial College London | Imperial
+2 University of Bristol | Bristol
+2 University of Oxford | Oxford
+2 University of Cambridge | Cambridge
+3 University of Sheffield | Sheffield
+3 Lancaster University | Lancaster
+3 University of Leeds | Leeds
+3 University of Strathclyde | Strathclyde
+3 University of Brighton | Brighton
+3 University of the West of Scotland | UWS | West of Scotland
+3 Bangor University | Bangor
+3 University of Warwick | Warwick
+3 University of Huddersfield | Huddersfield
+3 University of Nottingham | Nottingham
+3 Loughborough University | Loughborough
+3 University College London | UCL
+3 Cardiff University | Cardiff
+3 Royal Holloway
+3 University of Salford | Salford
+3 University of Central Lancashire | UCLan
+3 Queen's University Belfast | Queen's Belfast
+*3 Open University | the Open University
+3 University of Cumbria | Cumbria
+3 Durham University | Durham
+3 University of Southampton | Southampton
+3 Coventry University | Coventry
+
+## Name a scientist who worked on the Manhattan Project
+topic: History
+1 J. Robert Oppenheimer | Oppenheimer | Robert Oppenheimer
+1 Enrico Fermi | Fermi
+2 Richard Feynman | Feynman
+2 Hans Bethe | Bethe
+2 Edward Teller | Teller
+2 Leo Szilard | Szilard
+2 Niels Bohr | Bohr
+2 Ernest Lawrence | Lawrence
+2 James Chadwick | Chadwick
+3 John von Neumann | von Neumann
+3 Arthur Compton | Compton
+3 Glenn Seaborg | Seaborg
+3 Otto Frisch | Frisch
+3 Rudolf Peierls | Peierls
+*3 Joseph Rotblat | Rotblat     # the only scientist to leave on moral grounds; he'd later work at Liverpool
+3 Klaus Fuchs | Fuchs
+3 Stanislaw Ulam | Ulam
+3 Eugene Wigner | Wigner
+3 Robert Serber | Serber
+3 Luis Alvarez | Alvarez
+3 George Kistiakowsky | Kistiakowsky
+3 Emilio Segrè | Segre
+3 Chien-Shiung Wu | Wu
+3 Leona Woods | Leona Woods Marshall
+3 Seth Neddermeyer | Neddermeyer
+3 Harold Urey | Urey
+3 Edwin McMillan | McMillan
+3 Kenneth Bainbridge | Bainbridge
+3 Victor Weisskopf | Weisskopf
+3 Robert Wilson | Robert R. Wilson
+3 Ernest Titterton | Titterton
+3 William Penney | Penney
+3 Joan Hinton | Hinton
+3 Elizabeth Riddle Graves
+
+## Name a type of nuclear fuel
+topic: Fuel cycle
+1 Enriched uranium | low enriched uranium | LEU
+1 Uranium dioxide | UO2 | uranium oxide
+2 MOX | mixed oxide
+2 Natural uranium
+2 Uranium metal | metallic uranium
+2 Plutonium
+2 Thorium | thorium fuel
+3 TRISO | TRISO particles
+3 HALEU | high-assay low-enriched uranium
+3 Uranium nitride
+3 Uranium carbide
+3 Uranium silicide
+3 Molten salt fuel | fuel salt
+*3 Accident tolerant fuel | ATF
+3 Highly enriched uranium | HEU
+3 Uranium-zirconium hydride | TRIGA fuel
+3 Metallic fuel | U-Zr | uranium-zirconium
+
+## Name a scientist who discovered or predicted a subatomic particle
+topic: People
+1 J. J. Thomson | Thomson | JJ Thomson     # the electron
+1 Ernest Rutherford | Rutherford     # the proton
+1 James Chadwick | Chadwick     # the neutron
+2 Carl Anderson | Anderson     # the positron and the muon
+2 Paul Dirac | Dirac     # predicted the positron
+2 Wolfgang Pauli | Pauli     # predicted the neutrino
+2 Murray Gell-Mann | Gell-Mann     # quarks
+2 Peter Higgs | Higgs     # the Higgs boson
+3 George Zweig | Zweig     # quarks
+3 Frederick Reines | Reines     # detected the neutrino
+3 Clyde Cowan | Cowan     # detected the neutrino
+3 Cecil Powell | Powell     # the pion, at Bristol
+3 Hideki Yukawa | Yukawa     # predicted the pion
+3 Carlo Rubbia | Rubbia     # the W and Z
+3 Simon van der Meer | van der Meer
+3 Martin Perl | Perl     # the tau
+3 Samuel Ting | Ting     # the J/psi
+3 Burton Richter | Richter     # the J/psi
+3 Emilio Segrè | Segre     # the antiproton
+3 Owen Chamberlain | Chamberlain     # the antiproton
+3 Leon Lederman | Lederman     # the muon neutrino
+3 Melvin Schwartz | Schwartz
+3 Jack Steinberger | Steinberger
+3 Seth Neddermeyer | Neddermeyer     # the muon
+3 François Englert | Englert     # the Higgs mechanism
+*3 George Rochester | Rochester     # kaons, with Butler, at Manchester in 1947
+3 Clifford Butler | Butler
+3 Enrico Fermi | Fermi     # named the neutrino
+3 Robert Brout | Brout
+
+## Name an experiment or machine at CERN
+topic: Labs
+1 Large Hadron Collider | LHC
+1 ATLAS
+1 CMS | Compact Muon Solenoid
+2 ALICE
+2 LHCb
+2 ISOLDE
+2 Super Proton Synchrotron | SPS
+2 LEP | Large Electron-Positron Collider
+3 Proton Synchrotron | PS
+3 n_TOF | nTOF
+3 CLOUD
+3 Antiproton Decelerator | AD
+3 ELENA
+3 ALPHA
+3 AEgIS
+3 CAST
+3 NA62
+3 AMBER | COMPASS
+3 HL-LHC | High-Luminosity LHC
+3 Linac4 | Linac 4
+3 MEDICIS
+3 HIE-ISOLDE
+*3 ISOLDE Solenoidal Spectrometer | ISS
+3 Miniball
+3 ISOLTRAP
+3 CRIS
+3 BASE
+3 GBAR
+3 ASACUSA
+3 ATRAP
+3 FASER
+3 TOTEM
+3 LHCf
+3 MoEDAL
+3 NA61 | SHINE
+3 PS Booster | Booster
+3 North Area
+3 East Area
+3 SND@LHC | SND
+
+## Name a kind of vessel that has been powered by a nuclear reactor
+topic: History
+1 Submarine
+1 Aircraft carrier | carrier
+2 Icebreaker
+3 Cruiser
+3 Cargo ship | merchant ship | container ship | NS Savannah | Otto Hahn
+*3 Floating power station | floating power plant | Akademik Lomonosov     # a barge, not a ship with engines
+3 Research submarine | NR-1
+3 Command ship | communications ship
+
+## Name an element used in a nuclear reactor core (fuel, cladding, control rods or moderator)
+topic: Reactors
+kind: element
+1 U
+1 Pu
+2 Th
+2 Zr
+2 B
+2 Cd
+2 C
+2 O
+2 H
+3 Hf
+3 Gd
+3 Be
+3 Na
+3 He
+3 Li
+3 In
+3 Ag
+3 Er
+3 Fe
+3 Cr
+3 Ni
+3 Pb
+3 Bi
+*3 Eu
+3 Dy
+3 F
+3 Sn
+3 Nb
+3 Mo
+
+## Name a Greek letter used for a type of radiation or a particle
+topic: Particles
+1 Alpha | α
+1 Beta | β
+1 Gamma | γ
+2 Mu | μ     # the muon
+2 Pi | π     # the pion
+2 Tau | τ
+2 Nu | ν     # the neutrino
+3 Lambda | λ
+3 Sigma | σ
+3 Xi | ξ
+3 Omega | ω
+3 Eta | η
+3 Rho | ρ
+3 Psi | ψ     # the J/psi
+*3 Upsilon | υ
+3 Phi | φ
+3 Delta | δ
+3 Kappa | κ     # the kaon's K
+
+## Name a UK nuclear site that isn't a power station
+topic: Power stations
+1 Sellafield | Windscale
+1 Harwell
+2 Culham
+2 Aldermaston | AWE Aldermaston
+2 Capenhurst
+2 Springfields
+2 Dounreay
+2 Drigg | LLWR
+3 Winfrith
+3 Burghfield
+*3 Risley     # the UKAEA's northern headquarters, near Warrington
+3 Daresbury
+3 Amersham
+3 Faslane
+3 Devonport
+3 Rosyth
+3 Barrow-in-Furness | Barrow
+3 Raynesway | Rolls-Royce Raynesway | Derby
+3 Rutherford Appleton Laboratory | RAL
+3 Coulport
+3 Lillyhall | Workington
+3 Windscale Piles | Windscale piles

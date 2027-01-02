@@ -21,8 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "content" / "game" / "ground_states.csv"
 QUESTIONS = HERE / "content" / "game" / "questions.txt"
-PER_DAY = 5
-DAYS = 366
+SETS = 50
 START = "2027-01-02"   # day 1
 
 NAMES = """hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon
@@ -66,6 +65,11 @@ ELEMENT_LISTS = [
     ("Name an alkali metal", "Li Na K Rb Cs Fr"),
     ("Name an element whose proton number is a magic number", "He O Ca Ni Sn Pb"),
     ("Name an alkaline earth metal", "Be Mg Ca Sr Ba Ra"),
+    ("Name an element in the same group as carbon", "C Si Ge Sn Pb Fl"),
+    ("Name an element in the same group as oxygen", "O S Se Te Po Lv"),
+    ("Name an element in the same group as nitrogen", "N P As Sb Bi Mc"),
+    ("Name a transition metal from scandium to zinc", "Sc Ti V Cr Mn Fe Co Ni Cu Zn"),
+    ("Name an element named after a figure from mythology", "Ti V Nb Pm Ta Th"),
 ]
 
 
@@ -109,33 +113,57 @@ def _fmt_half_life(sec: float) -> str:
     return f"{sec:.3g} s"
 
 
-def puzzles() -> list[dict]:
+# elements whose isotopes make fair questions (well known, and not too many isotopes to be sure of)
+FAMILIAR = """H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Ti Cr Mn Fe Co Ni Cu Zn Se Br Kr Rb Sr Zr Mo Tc Ag
+Cd Sn Sb I Xe Cs Ba Ce Nd Sm Eu Gd W Pt Au Hg Tl Pb Bi Po Rn Ra Th U Pu Am""".split()
+H_NAMES = {1: "protium", 2: "deuterium", 3: "tritium"}
+
+
+def _label(sym: str, a: int) -> str:
+    return f"{sym}-{a} ({H_NAMES[a]})" if sym == "H" and a in H_NAMES else f"{sym}-{a}"
+
+
+def _iso_note(x: dict, name: str) -> str:
+    if x["abund"]:
+        return f"{x['abund']:.3g}% of natural {name}" + ("" if x["stable"] else f", half-life {_fmt_half_life(x['sec'])}")
+    if x["stable"]:
+        return "stable"
+    return f"half-life {_fmt_half_life(x['sec'])}" if x["sec"] else "half-life not measured"
+
+
+def puzzles() -> dict:
     nuc = _nuclides()
     by_el: dict[str, list] = {}
     for x in nuc:
         by_el.setdefault(x["sym"], []).append(x)
 
-    natural, halflife = [], []
-    for sym in SYMBOLS:
-        iso = by_el.get(sym, [])
+    anyiso, natural, halflife = [], [], []
+    for sym in FAMILIAR:
+        iso = sorted(by_el.get(sym, []), key=lambda x: x["a"])
         name = NAMES[Z[sym] - 1]
-        nat = sorted((x for x in iso if x["abund"]), key=lambda x: x["a"])
-        if 3 <= len(nat) <= 10:
+        base = {"kind": "isotope", "topic": "Isotopes", "el": sym, "name": name}
+        # any isotope at all: almost any sensible guess is right; the Isomer is the heaviest one known
+        heaviest = iso[-1]
+        anyiso.append({**base, "id": f"any-{sym}", "prompt": f"Name an isotope of {name}",
+                       "answers": [{"k": str(x["a"]), "label": _label(sym, x["a"]),
+                                    "note": _iso_note(x, name) + ("; the heaviest known" if x is heaviest else ""),
+                                    "pts": 1 if (x["abund"] and x["abund"] >= 10) or f"{sym}{x['a']}" in FAMOUS
+                                    else 2 if x["abund"] or x["stable"] or (x["sec"] and x["sec"] >= 86400) else 3}
+                                   for x in iso],
+                       "gem": str(heaviest["a"])})
+        nat = [x for x in iso if x["abund"]]
+        if 2 <= len(nat) <= 10:
             gem = min(nat, key=lambda x: x["abund"])
-            natural.append({"id": f"nat-{sym}", "kind": "isotope", "topic": "Isotopes", "el": sym, "name": name,
-                            "prompt": f"Name an isotope of {name} found in nature",
-                            "answers": [{"k": str(x["a"]), "label": f"{sym}-{x['a']}",
-                                         "note": f"{x['abund']:.3g}% of natural {name}",
+            natural.append({**base, "id": f"nat-{sym}", "prompt": f"Name an isotope of {name} found in nature",
+                            "answers": [{"k": str(x["a"]), "label": _label(sym, x["a"]), "note": _iso_note(x, name),
                                          "pts": 1 if x["abund"] > 10 else 2 if x["abund"] > 1 else 3} for x in nat],
                             "gem": str(gem["a"])})
-        hot = sorted((x for x in iso if not x["stable"] and x["sec"] and x["sec"] > 86400 and not x["abund"]),
-                     key=lambda x: x["a"])
-        if 3 <= len(hot) <= 12 and Z[sym] <= 100:
+        hot = [x for x in iso if not x["stable"] and x["sec"] and x["sec"] > 86400 and not x["abund"]]
+        if 2 <= len(hot) <= 12:
             gem = min(hot, key=lambda x: x["sec"])       # the one that only just makes the cut
-            halflife.append({"id": f"hl-{sym}", "kind": "isotope", "topic": "Isotopes", "el": sym, "name": name,
+            halflife.append({**base, "id": f"hl-{sym}",
                              "prompt": f"Name a radioactive isotope of {name} with a half-life longer than a day",
-                             "answers": [{"k": str(x["a"]), "label": f"{sym}-{x['a']}",
-                                          "note": f"half-life {_fmt_half_life(x['sec'])}",
+                             "answers": [{"k": str(x["a"]), "label": _label(sym, x["a"]), "note": _iso_note(x, name),
                                           "pts": 1 if f"{sym}{x['a']}" in FAMOUS else 2 if x["sec"] > 365.25 * 86400 else 3}
                                          for x in hot],
                              "gem": str(gem["a"])})
@@ -145,14 +173,29 @@ def puzzles() -> list[dict]:
     one_stable = [s for s in SYMBOLS if sum(x["stable"] for x in by_el.get(s, [])) == 1]
     longest = {s: max((x for x in by_el[s] if x["sec"]), key=lambda x: x["sec"]) for s in none_stable}
     only = {s: next(x for x in by_el[s] if x["stable"]) for s in one_stable}
-    elements.insert(3, _element_puzzle("el-nostable", "Name an element, up to fermium, with no stable isotope", none_stable,
-                                       {s: f"longest-lived: {s}-{x['a']}, {_fmt_half_life(x['sec'])}" for s, x in longest.items()}))
-    elements.insert(8, _element_puzzle("el-onestable", "Name an element with exactly one stable isotope", one_stable,
-                                       {s: f"stable isotope: {s}-{x['a']}" for s, x in only.items()}))
+    elements.append(_element_puzzle("el-nostable", "Name an element, up to fermium, with no stable isotope", none_stable,
+                                    {s: f"longest-lived: {s}-{x['a']}, {_fmt_half_life(x['sec'])}" for s, x in longest.items()}))
+    elements.append(_element_puzzle("el-onestable", "Name an element with exactly one stable isotope", one_stable,
+                                    {s: f"stable isotope: {s}-{x['a']}" for s, x in only.items()}))
+    elements.append(_element_puzzle("el-transu", "Name an element heavier than uranium", SYMBOLS[92:]))
+    natural_radio = "Tc Pm Bi Po At Rn Fr Ra Ac Th Pa U Np Pu".split()
+    elements.append(_element_puzzle("el-natradio", "Name an element with no stable isotopes that is found in nature", natural_radio,
+                                    {"Tc": "traces, from uranium fission", "Pm": "traces, from uranium fission",
+                                     "Np": "traces, in uranium ores", "Pu": "traces, in uranium ores",
+                                     "Bi": "Bi-209 decays, with a half-life a billion times the age of the Universe"}))
+    # "an element whose symbol starts with C", for letters with plenty of two-letter symbols
+    for letter in "CSNPBAMTRHGLFED":
+        syms = [x for x in SYMBOLS if len(x) == 2 and x[0] == letter]
+        if len(syms) >= 3:
+            elements.append(_element_puzzle(f"el-letter-{letter}", f"Name an element with a two-letter symbol starting with {letter}", syms))
 
-    for key, lst in (("nat", natural), ("hl", halflife)):
+    for key, lst in (("any", anyiso), ("nat", natural), ("hl", halflife)):
         _seeded("daily-nucleus-" + key).shuffle(lst)
-    isotopes = [x for pair in zip(natural, halflife) for x in pair] + natural[len(halflife):] + halflife[len(natural):]
+    isotopes = []
+    while anyiso or natural or halflife:               # two easy "any isotope" questions for each of the others
+        for lst in (anyiso, natural, anyiso, halflife):
+            if lst:
+                isotopes.append(lst.pop(0))
     return {"written": written(), "element": elements, "isotope": isotopes}
 
 
@@ -201,28 +244,40 @@ def written() -> list[dict]:
 
 
 def build() -> dict:
-    """Everything the page needs: the questions, and which five are on each day."""
+    """Everything the page needs: the questions, and the 50 sets of five (set n is played on day n)."""
     groups = puzzles()
+    w = groups["written"]
+    old, new = w[:40], w[40:]                          # mix the easier new questions in with the first ones
+    written_order = [q for pair in zip(new, old) for q in pair] + new[len(old):] + old[len(new):]
     allq = groups["written"] + groups["element"] + groups["isotope"]
     index = {id(p): i for i, p in enumerate(allq)}
-    slots = ["written", "isotope", "element", "written", "isotope"]     # the shape of every day
-    turn = {k: 0 for k in groups}
-    days = []
-    for _ in range(DAYS):
-        day = []
-        for slot in slots:
-            lst = groups[slot]
-            day.append(index[id(lst[turn[slot] % len(lst)])])
-            turn[slot] += 1
-        days.append(day)
-    return {"puzzles": allq, "days": days}
+    iso, els = list(groups["isotope"]), list(groups["element"])
+
+    def take_iso(used_els):
+        for n, q in enumerate(iso):                    # never two questions on the same element in one set
+            if q["el"] not in used_els:
+                used_els.add(q["el"])
+                return iso.pop(n)
+        if not iso:
+            raise ValueError("not enough isotope questions for 50 sets")
+        return iso.pop(0)
+
+    sets = []
+    for n in range(SETS):
+        used: set = set()
+        a = written_order[n]
+        b = els[n] if n < len(els) else take_iso(used)
+        extra = written_order[SETS + n] if SETS + n < len(written_order) else take_iso(used)
+        sets.append([index[id(q)] for q in (a, take_iso(used), b, extra, take_iso(used))])
+    return {"puzzles": allq, "sets": sets}
 
 
 if __name__ == "__main__":
     b = build()
-    print(len(b["puzzles"]), "questions;", len(b["days"]), "days")
-    for d in b["days"][:2]:
-        for i in d:
+    used = {i for st in b["sets"] for i in st}
+    print(len(b["puzzles"]), "questions,", len(b["sets"]), "sets,", len(used), "used")
+    for st in b["sets"][:3]:
+        for i in st:
             p = b["puzzles"][i]
             print(f'  [{p["topic"]}] {p["prompt"]}: {len(p["answers"])} answers, Isomer {p["gem"]}')
         print()

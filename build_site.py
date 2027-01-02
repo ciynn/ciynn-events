@@ -535,7 +535,7 @@ def event_form_page(e: dict):
 
 def layout(path: str, title: str, body: str, description: str, current: str = "", head_extra="", csp: str = "") -> str:
     csp = csp or CSP
-    if path == "news.html" and NEWS_IMG_HOSTS:           # news pictures, shown from the publishers' sites
+    if path in ("news.html", "index.html") and NEWS_IMG_HOSTS:           # news pictures, shown from the publishers' sites
         csp = csp.replace("img-src 'self' data:", "img-src 'self' data: " + " ".join(f"https://{h}" for h in sorted(NEWS_IMG_HOSTS)), 1)
     if forms_api():                                      # let the forms post to the form server
         u = urllib.parse.urlsplit(forms_api())
@@ -1155,7 +1155,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 
     # ---- home
     own_row = own_event_row(own_up[0], full=False) if own_up else ""
-    next_events = [e for e in events if e["start"] >= TODAY.isoformat()][:5]
+    next_events = [e for e in events if e["start"] >= TODAY.isoformat()][:8]
     ext_next = "\n".join(ext_row(e, "") for e in next_events)
     shown = {re.sub(r"\W", "", e["title"].lower()) for e in next_events}      # don't list the same thing twice
 
@@ -1165,6 +1165,10 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     conf_next = "\n".join(ext_row(e, "") for e in [e for e in confs if e["start"] >= TODAY.isoformat()
                                                    and re.sub(r"\W", "", e["title"].lower()) not in shown and near(e)][:3])
     news_cards = "".join(post_card(n, "news") for n in news[:3])
+    import scrape_news as sn
+    topic_names = {k: v for k, v, _ in sn.TOPICS}
+    top_news = sorted(found_news or [], key=news_rank, reverse=True)[:4]
+    world_news = "".join(news_story(s, topic_names, " side", n=i + 1) for i, s in enumerate(top_news))
     home = f"""
 <section class="hero"><div class="wrap">
   <h1>Nuclear researchers at Liverpool, connected.</h1>
@@ -1188,7 +1192,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2>{TRAIL}Across the UK</h2><a href="events.html#digest">All {len(events)} events</a></div>
   <p class="lead-in">Talks, webinars and socials from the UK's nuclear membership groups.</p>
-  <div class="list">{ext_next or '<p class="empty">No upcoming events found this week.</p>'}</div>
+  <div class="list" data-more="3">{ext_next or '<p class="empty">No upcoming events found this week.</p>'}</div>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -1199,10 +1203,11 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2>{TRAIL}News</h2><a href="news.html">All news</a></div>
   <div class="posts">{news_cards or '<p class="empty">No news yet.</p>'}</div>
+  {f'<h3 class="home-news-head">Across the nuclear world</h3><div class="home-news">{world_news}</div>' if world_news else ''}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div><h2>{TRAIL}Could you give one talk?</h2>
+  <div><h2>{TRAIL}Could you give a talk?</h2>
     <p>Our members work across radiation detection and protection, fusion, reactor physics, materials,
       decommissioning, nuclear medicine and policy, and they'd love to hear from you. A single talk, a visit or a
       shared opportunity all help, with no commitment beyond that.</p></div>
@@ -1390,25 +1395,22 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     gdata = {"start": game.START, "url": CFG["base_url"].rstrip("/") + "/play", "names": game.NAMES, "symbols": game.SYMBOLS,
              "aliases": {k: v for k, v in game.ALIASES.items()}, **game.build()}
     gjson = json.dumps(gdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    gm = page_head("Daily Nucleus", "Five nuclear questions a day, each with many right answers and one guess. The rarer "
-                   "your answer, the more it scores, so skip the obvious ones. Each question also hides its rarest "
-                   "answer, the Isomer.") + f"""
+    gm = page_head("Daily Nucleus", "Five nuclear questions, one guess each. The rarer your answer, the more it "
+                   "scores, and each question hides one rarest answer: the Isomer. A new set every day at midnight.") + f"""
 <section class="section"><div class="wrap nk-wrap">
   <div class="nk" id="nucleus"><noscript><p>The game needs JavaScript switched on.</p></noscript></div>
   <script type="application/json" id="nucleus-data">{gjson}</script>
   <div class="nk-more">
     <details class="nk-how"><summary>How to play</summary><div class="prose">
-      <p>Each question has many right answers, marked by how rare they are: common answers score 1 point,
-        uncommon 2 and rare 3, and the Isomer, the one rarest answer, scores 5. A wrong answer scores 0.</p>
-      <p>You get one guess per question, so it's a gamble: play safe with an answer you're sure of, or go for
-        something rarer. If we can't read an element or isotope (a typo, or a different element), you can try
-        again.</p>
+      <p>Each question has many right answers, and you get one guess. Common answers score 1 point, uncommon
+        ones 2 and rare ones 3. The Isomer, the single rarest answer, scores 5. A wrong answer scores 0, so it's
+        a gamble: play safe, or go for something rarer.</p>
       <p>Type elements as a name or a symbol (<i>tin</i> or <i>Sn</i>), isotopes as <i>Sn-118</i>, <i>118Sn</i> or
         <i>tin-118</i> (or just the mass number when the question names the element), and everything else in words.
-        Small spelling slips are forgiven.</p>
-      <p>Questions cover power stations, reactors, fusion, medicine, particles, detectors, labs, history, people,
-        waste, space and the chart of nuclides. Everyone gets the same five, and new ones arrive at midnight in
-        London. Your scores stay in this browser only.</p>
+        Small spelling slips are forgiven, and if we can't read an element or isotope you can try again.</p>
+      <p>Everyone plays the same set, and a new one opens at midnight in London. There are 50 sets, on power
+        stations, reactors, fusion, medicine, particles, radiation, people, history, culture and the chart of
+        nuclides. Your scores stay in this browser only.</p>
       <p class="small muted">Isotope data from the <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"{ext("https://www-nds.iaea.org/")}>IAEA
         Live Chart of Nuclides</a>: "found in nature" means a measured natural abundance, and half-lives are
         for ground states. Think we've missed a right answer? <a href="mailto:{esc(CFG['email'])}?subject=Daily%20Nucleus">Tell us</a>.</p>
@@ -1417,7 +1419,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   </div>
 </div></section>
 <script src="assets/game.js?v={asset_v('game.js')}" defer></script>"""
-    write("play.html", layout("play.html", "Daily Nucleus", gm, "Five nuclear questions a day: name the rarest answers you can and find the hidden Isomers.", "play.html"))
+    write("play.html", layout("play.html", "Daily Nucleus", gm, "A daily set of five nuclear questions with one guess each: the rarer your answer, the more it scores.", "play.html"))
 
     # ---- join
     ACCOUNT_ROUTE = f"""
@@ -1471,7 +1473,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         ("Help with the summer school", "Teach a session, lend kit, or support a place for a student who couldn't otherwise come."),
     ]
     way_list = "".join(f"<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>" for t, d in ways)
-    pt = page_head("Work with us", "Whether you can give one talk or would like to do more over time, we'd love to hear from you. "
+    pt = page_head("Work with us", "Whether you can give a talk or would like to do more over time, we'd love to hear from you. "
                    "There's no fee, no minimum and no yearly commitment: just whatever suits you.", tabs_for="partners.html")
     pt += f"""
 <section class="section"><div class="wrap">
@@ -1524,7 +1526,8 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
 <section class="section"><div class="wrap about-intro">
   <p class="about-lede">Nuclear researchers at Liverpool sit across Physics, Engineering, Chemistry, Environmental Sciences,
     Medicine and beyond, yet rarely meet. We bring them together: a student-led community of PGRs and postdocs, hosted by
-    the Chadwick Institute for Nuclear Innovation.</p>
+    the Chadwick Institute for Nuclear Innovation. The student committee runs the network and makes its decisions, and
+    Prof Peter Bryant, Director of the Chadwick Institute, is our academic adviser.</p>
   <aside class="about-aside"><figure class="chadwick"><img src="images/about/james_chadwick.jpg" width="800" height="600"
       alt="Sir James Chadwick in a tweed suit, round glasses and a patterned tie, looking down to his left, around 1945" loading="lazy" decoding="async">
       <figcaption>Los Alamos National Laboratory, c. 1945 ·
@@ -1538,12 +1541,9 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
   <ul class="ways aims">{aim_list}</ul>
 </div></section>
 {committee_section()}
-<section class="section"><div class="wrap cols about-pair">
-  <div><h2>{TRAIL}How we're run</h2>
-    <p>The student committee runs the network and makes its decisions. Prof Peter Bryant, Director of the Chadwick
-      Institute, is our academic adviser.</p></div>
-  <div><h2>{TRAIL}Who we work with</h2>
-    <ul class="partner-list">{partner_list}</ul></div>
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>{TRAIL}Who we work with</h2></div>
+  <ul class="partner-list">{partner_list}</ul>
 </div></section>
 
 <section class="band contact-band"><div class="wrap">
