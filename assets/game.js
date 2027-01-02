@@ -1,6 +1,5 @@
-/* Daily Nucleus (play.html): five questions a day. Each has many right answers; a player gets three guesses per
-   question and scores the rarest answer they name (1 to 3 points, or 5 for the hidden Isomer, which ends the
-   question). Today's questions are picked here from the date in London, so they change at midnight without a
+/* Daily Nucleus (play.html): five questions a day. Each has many right answers; a player gets one guess per
+   question, scored by how rare the answer is (1 to 3 points, or 5 for the hidden Isomer; a wrong answer scores 0). Today's questions are picked here from the date in London, so they change at midnight without a
    rebuild. Progress and stats stay in this browser (localStorage); nothing is sent anywhere. */
 (function () {
   'use strict';
@@ -8,7 +7,7 @@
   var dataEl = document.getElementById('nucleus-data');
   if (!root || !dataEl) return;
   var D = JSON.parse(dataEl.textContent);
-  var GUESSES = 3, GEM = 5, KEY = 'ciynn-nucleus-2';
+  var GUESSES = 1, GEM = 5, KEY = 'ciynn-nucleus-3';
   var RARITY = { 1: 'Common', 2: 'Uncommon', 3: 'Rare', 5: 'Isomer' };
   var MARK = { 0: '○', 1: '◔', 2: '◑', 3: '◕', 5: '●' };
 
@@ -191,23 +190,13 @@
     var head = el('div', 'nk-head');
     head.appendChild(el('p', 'nk-topic', 'Question ' + (i + 1) + ' of ' + Qs.length + (q.topic ? ': ' + q.topic : '')));
     head.appendChild(el('h2', 'nk-prompt', q.prompt));
-    head.appendChild(el('p', 'nk-sub', q.answers.length + ' right answers. Go for the rarest: you score your rarest one.'));
+    head.appendChild(el('p', 'nk-sub', q.answers.length + ' right answers and one guess. The rarer your answer, the more it scores.'));
     card.appendChild(head);
 
-    var bar = el('div', 'nk-bar');
-    var lives = el('div', 'nk-lives'); lives.setAttribute('role', 'img');
-    var left = GUESSES - r.found.length - r.misses;
-    for (var n = 0; n < GUESSES; n++) lives.appendChild(el('i', n < left ? 'on' : ''));
-    lives.setAttribute('aria-label', left + ' of ' + GUESSES + ' guesses left');
-    bar.appendChild(lives);
-    var b = best(q, r), tally = el('p', 'nk-tally');
-    tally.appendChild(el('b', '', b ? 'Best: ' + (b === GEM ? 'the Isomer' : RARITY[b].toLowerCase()) + ', ' + plural(b) : 'No answer yet'));
-    if (!r.done) tally.appendChild(document.createTextNode(', ' + left + (left === 1 ? ' guess left' : ' guesses left')));
-    bar.appendChild(tally);
-    card.appendChild(bar);
+    var b = best(q, r);
 
     var msg = el('p', 'nk-msg' + (noteKind ? ' ' + noteKind : ''), note || ''); msg.setAttribute('aria-live', 'polite');
-    var mine = el('ul', 'nk-found'); mine.setAttribute('aria-label', 'Your answers');
+    var mine = el('ul', 'nk-found'); mine.setAttribute('aria-label', 'Your answer'); mine.setAttribute('aria-live', 'polite');
     r.found.forEach(function (k) {
       var a = answerOf(q, k), p = ptsOf(q, k), li = el('li', k === q.gem ? 'gem' : '');
       li.appendChild(el('b', '', a.label));
@@ -230,7 +219,6 @@
         var raw = input.value.trim();
         if (!raw) return;
         var j = judge(q, raw);
-        if (j.k && r.found.indexOf(j.k) >= 0) j = { msg: answerOf(q, j.k).label + ' is already in: try another.' };
         if (j.msg) { msg.textContent = j.msg; msg.className = 'nk-msg'; input.select(); return; }
         var say, kind;
         if (j.k) {
@@ -240,13 +228,13 @@
           kind = j.k === q.gem ? 'gem' : 'good';
         } else { r.misses++; say = j.miss; kind = 'bad'; }
         if (r.found.indexOf(q.gem) >= 0 || r.found.length + r.misses >= GUESSES) r.done = true;
-        save(); drawSteps(); drawQuestion(say, kind);
+        save(); drawSteps(); drawQuestion(j.k ? '' : say, kind);   // a right answer shows as its chip
       });
       input.focus({ preventScroll: true });
     } else {
       card.appendChild(msg); card.appendChild(mine);
-      var verdict = el('p', 'nk-verdict', b ? 'You scored ' + plural(b) + ' on this one.' : 'No right answer this time: 0 points.');
-      if (r.found.indexOf(q.gem) < 0) verdict.appendChild(document.createTextNode(' The Isomer was ' + answerOf(q, q.gem).label + '.'));
+      var verdict = el('p', 'nk-verdict', b ? '' : '0 points.');
+      if (r.found.indexOf(q.gem) < 0) verdict.appendChild(document.createTextNode((b ? '' : ' ') + 'The Isomer was ' + answerOf(q, q.gem).label + '.'));
       card.appendChild(verdict);
       var all = el('details', 'nk-all');
       all.appendChild(el('summary', '', 'See all ' + q.answers.length + ' answers'));

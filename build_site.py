@@ -1390,19 +1390,19 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     gdata = {"start": game.START, "url": CFG["base_url"].rstrip("/") + "/play", "names": game.NAMES, "symbols": game.SYMBOLS,
              "aliases": {k: v for k, v in game.ALIASES.items()}, **game.build()}
     gjson = json.dumps(gdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    gm = page_head("Daily Nucleus", "Five nuclear questions a day, each with many right answers. You get three guesses "
-                   "per question and score your rarest answer, so skip the obvious ones. Each question also hides its "
-                   "rarest answer, the Isomer.") + f"""
+    gm = page_head("Daily Nucleus", "Five nuclear questions a day, each with many right answers and one guess. The rarer "
+                   "your answer, the more it scores, so skip the obvious ones. Each question also hides its rarest "
+                   "answer, the Isomer.") + f"""
 <section class="section"><div class="wrap nk-wrap">
   <div class="nk" id="nucleus"><noscript><p>The game needs JavaScript switched on.</p></noscript></div>
   <script type="application/json" id="nucleus-data">{gjson}</script>
   <div class="nk-more">
     <details class="nk-how"><summary>How to play</summary><div class="prose">
       <p>Each question has many right answers, marked by how rare they are: common answers score 1 point,
-        uncommon 2 and rare 3. The Isomer, the one rarest answer, scores 5 and ends the question straight away.</p>
-      <p>You get three guesses per question, right or wrong, and your score is your rarest answer. So a common
-        answer is a safe start, and then it's worth trying for something rarer. A typo, or an answer
-        you've already given, doesn't use a guess.</p>
+        uncommon 2 and rare 3, and the Isomer, the one rarest answer, scores 5. A wrong answer scores 0.</p>
+      <p>You get one guess per question, so it's a gamble: play safe with an answer you're sure of, or go for
+        something rarer. If we can't read an element or isotope (a typo, or a different element), you can try
+        again.</p>
       <p>Type elements as a name or a symbol (<i>tin</i> or <i>Sn</i>), isotopes as <i>Sn-118</i>, <i>118Sn</i> or
         <i>tin-118</i> (or just the mass number when the question names the element), and everything else in words.
         Small spelling slips are forgiven.</p>

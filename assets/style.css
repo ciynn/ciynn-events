@@ -815,3 +815,4 @@ form[data-mailform] .agree { background: var(--chip); border: 1px solid var(--li
 .nk-summary .a { display: block; color: var(--muted); margin-bottom: 2px; }
 .nk-summary .nk-all { font-size: .95rem; }
 .nk-found li .tag { margin-left: 2px; }
+.nk-verdict:empty { display: none; }
