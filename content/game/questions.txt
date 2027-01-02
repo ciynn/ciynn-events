@@ -5588,49 +5588,6 @@ topic: Medicine
 3 Sulphur
 *3 Cobalt     # at the heart of vitamin B12
 
-## Name something that glows in the dark or gives off its own light
-topic: Science
-1 Glow stick
-1 Firefly | glow-worm
-1 Jellyfish
-1 Stars | star
-1 Sun
-2 Glow-in-the-dark stars | glow stars
-2 Luminous watch | watch dial
-2 Exit sign
-2 Anglerfish
-2 Fungi | glowing mushrooms | foxfire
-2 Plankton | bioluminescent plankton | sea sparkle
-2 Candle
-2 Lava
-2 Lightning
-2 Aurora | northern lights
-2 Phone screen
-2 Neon sign
-2 LED
-2 Torch
-2 Fire
-3 Cherenkov radiation | Cherenkov glow     # the blue glow in a reactor pool
-3 Radium paint     # used on old watch dials
-3 Tritium light | betalight | GTLS     # tritium gas lights
-3 Uranium glass | vaseline glass     # glows green under UV
-3 Phosphorus
-3 Tonic water     # under UV light
-3 Scorpions     # under UV light
-3 Comet
-3 Meteor | shooting star
-3 Will-o'-the-wisp
-3 Krill
-3 Squid | firefly squid
-3 Vampire squid
-3 Railroad worm
-3 Hot metal | red-hot iron
-3 Plasma
-3 Cathode ray tube | CRT
-3 Fluorescent tube
-3 Scintillator     # glows when radiation hits it
-*3 Demon core     # a flash of blue light in the 1946 criticality accident
-
 ## Name a phrase or idiom that uses a nuclear or science word
 topic: Words
 theme: general
@@ -5773,37 +5730,6 @@ topic: Careers
 3 Parliamentary adviser | policy adviser
 *3 Rocket scientist
 
-## Name a vitamin or a mineral you need in your diet
-topic: Food
-1 Vitamin C | C | Ascorbic acid
-1 Vitamin D | D
-1 Calcium
-1 Iron
-1 Vitamin A | A
-1 Vitamin B12 | B12 | Cobalamin
-2 Vitamin E | E
-2 Vitamin K | K
-2 Potassium
-2 Magnesium
-2 Zinc
-2 Sodium | Salt
-2 Vitamin B6 | B6
-2 Folic acid | Folate | Vitamin B9 | B9
-2 Iodine     # the thyroid needs it, which is why iodine tablets can block radioactive iodine after a release
-2 Vitamin B1 | B1 | Thiamine | Thiamin
-2 Vitamin B2 | B2 | Riboflavin
-2 Vitamin B3 | B3 | Niacin
-3 Vitamin B5 | B5 | Pantothenic acid
-3 Vitamin B7 | B7 | Biotin
-3 Phosphorus | Phosphate
-3 Selenium
-3 Copper
-3 Manganese
-3 Chromium
-3 Fluoride | Fluorine
-3 Chloride | Chlorine
-*3 Molybdenum     # you need only a few micrograms a day; technetium-99m for medical scans is made from molybdenum-99
-
 ## Name something that is measured in a blood test
 topic: Medicine
 1 Cholesterol
@@ -5839,46 +5765,6 @@ topic: Medicine
 3 Cortisol
 3 Testosterone
 *3 Dicentric chromosomes | Dicentric assay | Dicentric chromosome assay     # the standard blood test for estimating radiation dose after an accident
-
-## Name an infectious disease
-topic: Health
-1 Flu | Influenza
-1 COVID-19 | COVID | Coronavirus
-1 Measles
-1 Chickenpox
-1 Malaria
-1 Tuberculosis | TB
-1 Common cold | Cold
-2 Mumps
-2 HIV | AIDS
-2 Cholera
-2 Polio
-2 Smallpox
-2 Rubella | German measles
-2 Hepatitis | Hepatitis B | Hepatitis C | Hepatitis A
-2 Ebola
-2 Typhoid
-2 Whooping cough | Pertussis
-2 Tetanus
-2 Meningitis
-2 Norovirus
-2 Shingles
-3 Diphtheria
-3 Rabies
-3 Lyme disease
-3 Dengue
-3 Zika
-3 Plague | Black Death | Bubonic plague
-3 Leprosy
-3 Scarlet fever
-3 Yellow fever
-3 Glandular fever | Mononucleosis
-3 SARS
-3 MERS
-3 Syphilis
-3 Gonorrhoea | Gonorrhea
-3 Chlamydia
-*3 Legionnaires' disease | Legionella     # spread by water droplets, so cooling towers and water systems are checked for it
 
 ## Name a medicine or a drug used in medicine
 topic: Medicine
@@ -6935,46 +6821,6 @@ kind: element
 3 O
 3 H
 *3 Ga     # in the LEDs of modern headlights
-
-## Name something you'd find in an office
-topic: Office
-1 Desk
-1 Chair
-1 Computer | PC
-1 Printer
-1 Stapler
-1 Phone | Telephone
-1 Pen | Pens
-1 Laptop
-2 Filing cabinet
-2 Whiteboard
-2 Photocopier
-2 Kettle
-2 Coffee machine
-2 Monitor | Screen
-2 Keyboard
-2 Mouse
-2 Calculator
-2 Hole punch
-2 Paperclip | Paper clip
-2 Post-it notes | Sticky notes | Post-it
-2 Scissors
-2 Calendar
-2 Bin | Wastepaper basket
-2 Water cooler
-2 Shredder
-2 Projector
-3 Notice board | Noticeboard
-3 In-tray
-3 Lanyard
-3 Pot plant | Plants | Houseplant
-3 Microwave
-3 Headset
-3 Fire extinguisher
-3 Desk lamp
-3 Franking machine
-3 Fax machine
-*3 Rolodex     # a spinning file of contact cards, common before email
 
 ## Name something you'd see on a payslip
 topic: Money
@@ -8291,45 +8137,6 @@ topic: Space
 3 N1
 *3 Black Arrow     # Britain's only home-grown rocket to reach orbit, in 1971
 
-## Name a kind of rock
-topic: Geology
-1 Granite     # slightly radioactive, which is why Cornwall and Aberdeen have high radon levels
-1 Limestone
-1 Sandstone
-1 Marble
-1 Slate
-1 Chalk
-1 Basalt
-2 Shale
-2 Coal
-2 Obsidian
-2 Pumice
-2 Quartzite
-2 Gneiss
-2 Schist
-2 Flint
-2 Clay
-2 Mudstone
-2 Conglomerate
-2 Igneous
-2 Sedimentary
-2 Metamorphic
-3 Dolerite
-3 Gabbro
-3 Diorite
-3 Andesite
-3 Rhyolite
-3 Tuff
-3 Breccia
-3 Gypsum
-3 Rock salt | Halite
-3 Ironstone
-3 Serpentinite
-3 Travertine
-3 Siltstone
-3 Peridotite
-*3 Bentonite     # a clay that swells when wet; planned as the seal around waste canisters in a geological repository
-
 ## Name something you'd find on a building site
 topic: Construction
 1 Crane
@@ -8920,4 +8727,181 @@ topic: Words
 3 Hydrogel
 3 Hydroxyapatite
 *3 Hydrostatic test | Hydrotest     # pressure vessels and pipework are proved by filling them with water at high pressure
+
+## Name something you'd find on a hospital ward
+topic: Hospital
+1 Bed | Hospital bed
+1 Drip | IV | IV stand
+1 Nurse | Nurses
+1 Doctor
+1 Wheelchair
+1 Curtains
+1 Monitor | Heart monitor
+2 Call button | Nurse call button
+2 Oxygen
+2 Thermometer
+2 Blood pressure cuff | Blood pressure monitor
+2 Stethoscope
+2 Commode
+2 Bedpan
+2 Trolley
+2 Hoist
+2 Defibrillator | Defib
+2 Crash trolley | Crash cart
+2 Chart | Notes | Patient notes
+2 Wristband | Patient wristband
+2 Hospital gown | Gown
+2 Nurses' station | Nurses station
+2 Hand gel | Hand sanitiser
+2 Sharps bin
+2 Water jug
+2 Visitors
+3 Pulse oximeter | Oximeter
+3 Catheter
+3 Ventilator
+3 Bedside locker | Locker
+3 Walking frame | Zimmer frame
+3 Menu
+3 Side room
+3 Pressure mattress
+*3 Lead-lined room | Shielded side room     # patients having radioiodine treatment stay in a shielded room until their activity falls
+
+## Name a word beginning with "bio"
+topic: Words
+1 Biology
+1 Biography
+1 Biodegradable
+1 Biohazard
+1 Biofuel
+1 Biodiversity
+2 Biometric | Biometrics
+2 Biopsy
+2 Biosphere
+2 Biome
+2 Biotechnology | Biotech
+2 Biomass
+2 Bioluminescence | Bioluminescent
+2 Biochemistry
+2 Bionic
+2 Biopic
+2 Biological
+2 Bioplastic
+2 Biodiesel
+2 Biogas
+3 Biofilm
+3 Biomarker
+3 Bioethics
+3 Biosecurity
+3 Biorhythm
+3 Biofeedback
+3 Biomedical
+3 Biophysics
+3 Bioinformatics
+3 Biodome
+3 Bioassay     # measuring radioactivity in urine or faeces to check what a worker has taken in
+*3 Biological shield | Bioshield     # the thick concrete around a reactor that protects people from its radiation
+
+## Name a unit you might see on food packaging or in a recipe
+topic: Food
+1 Grams | Gram | g
+1 Kilograms | Kilogram | kg
+1 Calories | Kcal | Kilocalories
+1 Millilitres | Millilitre | ml
+1 Litres | Litre
+1 Teaspoon | Teaspoons | tsp
+1 Tablespoon | Tablespoons | tbsp
+2 Kilojoules | kJ
+2 Ounces | Ounce | oz
+2 Pounds | Pound | lb
+2 Cups | Cup
+2 Pints | Pint
+2 Fluid ounces | fl oz
+2 Degrees Celsius | Celsius | Centigrade
+2 Fahrenheit
+2 Gas mark
+2 Percent | Percentage
+2 Servings | Portions
+2 Pinch
+2 Milligrams | mg
+3 Micrograms
+3 Dash
+3 Handful
+3 Sprig
+3 Clove
+3 Knob
+3 Drop | Drops
+3 Quart
+3 Gallon
+3 Stick     # of butter, in American recipes
+3 Reference intake | RI
+*3 Becquerels per kilogram | Bq/kg     # the unit of food radioactivity limits, as used for food from around Fukushima
+
+## Name something you'd find in a control room
+topic: Control room
+1 Screens | Monitors
+1 Computers
+1 Desks | Desk
+1 Alarms | Alarm
+1 Phones | Telephone
+1 Operators | Operator
+1 Buttons | Switches
+2 CCTV
+2 Control panel | Panels
+2 Clock
+2 Radio | Radios
+2 Headsets
+2 Video wall | Big screen
+2 Keyboards
+2 Chairs
+2 Coffee
+2 Procedures | Procedure manual
+2 Logbook | Log
+2 Dials | Gauges
+2 Status lights | Warning lights
+2 Shift manager | Supervisor
+2 Printer
+3 Mimic panel | Mimic diagram
+3 Annunciator | Annunciator panel
+3 Emergency lighting
+3 Fire panel | Fire alarm panel
+3 Plant drawings
+3 Communications desk
+3 Backup power
+3 Shift log
+3 Handover sheet
+*3 Reactor trip button | Trip button | Scram button     # shuts the reactor down at once by dropping in the control rods
+
+## Name a word beginning with "mega"
+topic: Words
+1 Megabyte
+1 Megaphone
+1 Megawatt
+1 Megastar
+1 Megahertz
+1 Megapixel
+2 Megalodon
+2 Megalomaniac | Megalomania
+2 Megalith
+2 Megastore
+2 Megacity
+2 Megaton | Megatonne     # the energy of a million tonnes of TNT, used for the largest nuclear weapons
+2 Megafauna
+2 Megabus
+2 Megastructure
+2 Megavolt
+2 Megajoule
+2 Mega Drive
+2 Megadeth
+3 Megachurch
+3 Megadose
+3 Megatrend
+3 Megayacht
+3 Megaplex
+3 Megalopolis
+3 Megacorp | Megacorporation
+3 Megafire
+3 Megaflood
+3 Megaproject
+3 Megatherium
+*3 Megaelectronvolt | MeV     # the usual unit of energy in nuclear physics
 

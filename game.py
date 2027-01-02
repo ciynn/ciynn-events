@@ -29,9 +29,8 @@ START = "2027-01-02"   # day 1
 ISOTOPE_ELEMENTS = "U I Cs Co Sr Rn Tc Ra".split()
 # sets people have already played, kept exactly as they were when the question list changes (set 1 first)
 PINNED = [
-    ["Name a country that is a member or associate member of CERN (2025)", 'Name a word beginning with "therm"',
-     "Name an everyday thing or product that is (or was) radioactive", "Name a part of the eye",
-     "Name a health and safety term or practice used at work"],
+    ["Name something that glows in the dark", "Name a chemical element used in medicine, for treatment, scans or drugs",
+     'Name a word containing "ray"', "Name something very cold", "Name a kind of battery"],
 ]
 
 NAMES = """hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon
