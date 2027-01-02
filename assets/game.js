@@ -355,8 +355,8 @@
     var tier = r.k ? p : 0, res = el('div', 'nk-result t' + tier);
     res.setAttribute('aria-live', 'polite');
     var w = el('p', 'nk-word');
-    w.appendChild(el('span', 'nk-chip', r.k ? WORD[p] : 'Not on our list'));
-    w.appendChild(document.createTextNode(plural(p)));
+    w.appendChild(el('i'));
+    w.appendChild(document.createTextNode((r.k ? WORD[p] : 'Not on our list') + ', ' + plural(p)));
     res.appendChild(w);
     res.appendChild(el('p', 'nk-answer', r.k ? answerOf(q, r.k).label : (r.miss || 'That isn’t on our list.')));
     var a = r.k && answerOf(q, r.k);
@@ -417,6 +417,23 @@
     if (first) root.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
+  // where a score sits among players: modelled, not measured (nothing is sent anywhere). A typical player
+  // misses 12% of the time and otherwise picks common, uncommon, rare or the Isomer in the shares below; the
+  // five questions' score distributions are convolved, and a score beats everything below it and half of ties.
+  var PICK = { 0: 0.12, 1: 0.52, 2: 0.24, 3: 0.10, 5: 0.02 };
+  function percentile(score) {
+    var dist = [1];
+    Qs.forEach(function (q) {
+      var c = tierCounts(q), p = {}, sum = 0, k, next = [];
+      for (k in PICK) if (+k === 0 || c[k]) { p[k] = PICK[k]; sum += PICK[k]; }
+      for (var s = 0; s < dist.length; s++) for (k in p) next[s + +k] = (next[s + +k] || 0) + dist[s] * p[k] / sum;
+      dist = []; for (var j = 0; j < next.length; j++) dist[j] = next[j] || 0;
+    });
+    var below = 0;
+    for (var s = 0; s < dist.length; s++) { if (s < score) below += dist[s] || 0; else if (s === score) below += (dist[s] || 0) / 2; }
+    return Math.max(1, Math.min(99, Math.round(below * 100)));
+  }
+
   function verdict(t) {
     var max = Qs.length * GEM;
     if (t >= max * 0.8) return 'Outstanding. Hardly anyone finds that many rare answers.';
@@ -440,15 +457,17 @@
       var main = el('p', 'nk-row-a');
       if (!r) {
         main.appendChild(el('span', 'ans', gem));
-        main.appendChild(el('span', 'nk-chip', 'The Isomer'));
       } else if (k) {
         main.appendChild(el('span', 'ans', answerOf(q, k).label));
-        main.appendChild(el('span', 'nk-chip', p === GEM ? 'The Isomer' : WORD[p]));
       } else {
-        main.appendChild(el('span', 'ans miss', r.g ? '\u201c' + r.g + '\u201d' : 'No answer'));
-        main.appendChild(el('span', 'nk-chip', 'Not on our list'));
+        main.appendChild(el('span', 'ans miss', r.g ? '\u201c' + r.g + '\u201d' : 'Not on our list'));
       }
-      if (r) main.appendChild(el('span', 'pts', plural(p)));
+      if (r) {
+        var sc = el('span', 'pts');
+        sc.appendChild(el('i'));
+        sc.appendChild(document.createTextNode((k ? (p === GEM ? 'Isomer' : WORD[p]) : 'Not on our list') + ', ' + plural(p)));
+        main.appendChild(sc);
+      }
       li.appendChild(main);
       if (r) li.appendChild(el('p', 'nk-row-gem', k === q.gem ? 'You found the Isomer, the rarest answer.' : 'The Isomer was ' + gem + '.'));
       var d = el('details', 'nk-all');
@@ -496,6 +515,10 @@
     big.appendChild(document.createTextNode(' out of ' + Qs.length * GEM));
     sc.appendChild(big);
     var n = isomers();
+    var pc = percentile(total()), rank = el('p', 'nk-rank');
+    rank.appendChild(document.createTextNode(pc >= 50 ? 'You’re in the top ' + Math.max(1, 100 - pc) + '% of players' : 'Better than ' + pc + '% of players'));
+    rank.appendChild(el('span', '', 'An estimate, from how often each kind of answer is given.'));
+    sc.appendChild(rank);
     sc.appendChild(el('p', 'nk-sub', verdict(total()) + ' ' + (n ? 'You found ' + (n === 1 ? 'an Isomer' : n + ' Isomers') + '.' : 'Each question hid one Isomer.')));
     var acts = el('div', 'nk-acts');
     var share = el('button', 'btn btn-navy', 'Share your result'); share.type = 'button';

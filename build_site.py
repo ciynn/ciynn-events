@@ -548,7 +548,7 @@ def layout(path: str, title: str, body: str, description: str, current: str = ""
         for href, label in NAV[1:]
         if not (href == "research.html" and not CFG.get("research_open"))          # hidden while locked
         and not (href == "members.html" and accounts_on()))                        # then it's the gold button
-    join_href, join_label = "join.html", "Join"
+    join_href, join_label = "join.html", "Join / Sign in"
     # Signed-in members see their profile here instead, linking to members.html (site.js reads the saved session
     # token; no network call). Signing in is offered on the join page.
     auth_attr = ""
@@ -1389,7 +1389,7 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
         items = [r for r in res if r["group"] == g]
         topic_cards.append(
             f'<details class="res-topic" id="{gkey[g]}" data-month-head="{gkey[g]}">'
-            f'<summary><span class="res-head"><span class="res-group">{esc(g)} <span>{len(items)}</span></span>'
+            f'<summary><span class="res-head"><span class="res-group">{esc(g)}</span>'
             f'<span class="res-ask">{esc(ask)}</span>'
             f'{f"<span class=res-intro>{esc(intro)}</span>" if intro else ""}</span></summary>'
             f'<div class="res-items">{"".join(res_item(r) for r in items)}</div></details>')
@@ -1441,9 +1441,9 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
       <p>Type elements as a name or a symbol (<i>tin</i> or <i>Sn</i>), isotopes as <i>Sn-118</i>, <i>118Sn</i> or
         <i>tin-118</i> (or just the mass number when the question names the element), and everything else in words.
         Small spelling slips are forgiven, and if we can't read an element or isotope you can try again.</p>
-      <p>Everyone plays the same set, and a new one opens at midnight in London. There are 50 sets, on power
-        stations, reactors, fusion, medicine, particles, radiation, people, history, culture and the chart of
-        nuclides. Missed a day? Play it from Past sets below (past sets don't count towards your stats). Your
+      <p>Everyone plays the same set, and a new one opens at midnight in London. There are 50 sets, written for
+        anyone in the nuclear world, from medicine and energy to project management, radiation protection and
+        regulation: every set mixes nuclear and work questions with general knowledge. Missed a day? Play it from Past sets below (past sets don't count towards your stats). Your
         scores stay in this browser only.</p>
       <p class="small muted">Isotope data from the <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"{ext("https://www-nds.iaea.org/")}>IAEA
         Live Chart of Nuclides</a>: "found in nature" means a measured natural abundance, and half-lives are

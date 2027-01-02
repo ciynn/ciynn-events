@@ -1,4 +1,6 @@
 # Daily Nucleus questions written by hand. The isotope and element questions are made from data in game.py.
+# Aim them at anyone in the nuclear world (medicine, energy, industry, project management, radiation protection,
+# regulation, students): general knowledge with a nuclear flavour, not specialist physics.
 #
 # Each question starts with "## " and the question itself. Then, one per line, the accepted answers:
 #     <points> <answer> | <other way to write it> | ...     # optional note shown when the answers are revealed
@@ -7,6 +9,7 @@
 # Optional lines straight after the question:
 #     topic: <a short label shown above the question>
 #     kind: nuclide     answers are nuclides written like Tc-99m (players can type 99mTc, technetium-99m, ...)
+#     theme: general    general knowledge; every set mixes these with nuclear and work questions
 # Matching ignores capitals, accents, punctuation and the words "nuclear", "power", "station", "plant", "the";
 # small typos are forgiven, and "Hinkley Point B" also matches "Hinkley Point".
 # Add new questions at the end: the daily order depends on the order here.
@@ -213,28 +216,6 @@ topic: People
 *3 Charles Wilson | C. T. R. Wilson     # the cloud chamber
 3 Donald Glaser | Glaser
 3 Carl Anderson | Anderson
-
-## Name a type of quark
-topic: Particles
-1 Up
-1 Down
-2 Strange
-2 Charm | charmed
-2 Top | truth
-*3 Bottom | beauty
-
-## Name a lepton
-topic: Particles
-1 Electron
-2 Muon
-2 Tau | tauon
-2 Positron | antielectron
-3 Electron neutrino | neutrino
-3 Muon neutrino
-*3 Tau neutrino
-3 Antineutrino | electron antineutrino
-3 Antimuon
-3 Antitau
 
 ## Name a radioactive decay mode
 topic: Nuclear physics
@@ -458,21 +439,6 @@ topic: Reactors
 3 Organic liquid | organic coolant
 3 Mercury     # Clementine, Los Alamos, 1946
 
-## Name an element in the decay chain of uranium-238
-topic: Nuclear physics
-kind: element
-1 U
-1 Th
-1 Ra
-1 Rn
-1 Po
-1 Pb
-2 Pa
-2 Bi
-3 Tl
-*3 Hg
-3 At
-
 ## Name a Royal Navy nuclear submarine: a boat or its class
 topic: History
 2 Dreadnought
@@ -579,106 +545,6 @@ topic: Waste
 2 Intermediate-level waste | ILW
 *3 Very low-level waste | VLLW
 
-## Name a doubly magic nucleus
-topic: Nuclear physics
-kind: nuclide
-1 He-4
-1 Pb-208
-2 O-16
-2 Ca-40
-2 Ca-48
-2 Ni-56
-3 Sn-132
-3 Sn-100
-3 Ni-78
-*3 Ni-48
-3 O-24
-
-## Name a fissile isotope
-topic: Nuclear physics
-kind: nuclide
-1 U-235
-1 Pu-239
-2 U-233
-2 Pu-241
-3 Am-242m
-3 Cm-243
-3 Cm-245
-3 Cm-247
-3 Cf-249
-3 Cf-251
-*3 Np-236
-
-## Name an isotope used for radiometric dating
-topic: Dating
-kind: nuclide
-1 C-14
-2 K-40
-2 U-238
-2 U-235
-2 H-3
-3 Rb-87
-3 Sm-147
-3 Lu-176
-3 Re-187
-3 Th-230
-3 Pb-210
-3 Be-10
-3 Al-26
-3 Cl-36
-3 Ar-39
-3 Cs-137
-3 I-129
-3 Kr-81
-*3 Si-32
-3 Th-232
-3 U-234
-3 Ra-226
-3 Pa-231
-3 Hf-182
-3 Mn-53
-3 Fe-60
-3 Kr-85
-3 Ca-41
-
-## Name a nuclear magic number
-topic: Nuclear physics
-1 2 | two
-1 8 | eight
-2 20 | twenty
-2 28 | twenty-eight
-2 50 | fifty
-2 82 | eighty-two
-*3 126 | one hundred and twenty-six
-
-## Name a model of the atomic nucleus
-topic: Nuclear physics
-1 Liquid drop model | liquid drop
-1 Shell model | nuclear shell model | independent particle model
-2 Collective model | Bohr-Mottelson model | unified model
-2 Fermi gas model | Fermi gas
-3 Interacting boson model | IBM | IBA
-3 Cluster model | alpha cluster model
-3 Hartree-Fock | mean field | self-consistent mean field | energy density functional | Skyrme
-3 Ab initio | no-core shell model
-3 Optical model
-3 Nilsson model | deformed shell model
-3 Plum pudding model | Thomson model | plum pudding
-3 Semi-empirical mass formula | Bethe-Weizsäcker formula | Weizsacker formula
-*3 Relativistic mean field | RMF
-3 Lattice effective field theory | chiral effective field theory | effective field theory
-3 Rotational model | rotor model
-3 Vibrational model
-3 Particle-rotor model
-3 Droplet model | finite-range droplet model | FRDM
-3 Skyrme model | Skyrme energy density functional | Skyrme
-3 Nuclear density functional theory | energy density functional | DFT
-3 Hartree-Fock-Bogoliubov | HFB
-3 Random phase approximation | RPA
-3 Thomas-Fermi model
-3 Compound nucleus model
-3 Cranked shell model
-
 ## Name a woman who pioneered nuclear science
 topic: People
 1 Marie Curie | Curie
@@ -756,35 +622,6 @@ topic: Accelerators
 3 Recirculating linac
 3 Racetrack microtron
 3 Rapid cycling synchrotron | RCS
-
-## Name a type of nuclear reaction
-topic: Nuclear physics
-1 Fission
-1 Fusion
-1 Neutron capture | radiative capture | capture
-2 Transfer | transfer reaction | (d,p) | stripping | pickup
-2 Spallation
-2 Elastic scattering
-2 Inelastic scattering
-3 Fragmentation | projectile fragmentation
-3 Coulomb excitation | Coulex
-3 Knockout | knockout reaction
-3 Photodisintegration | photonuclear
-3 Fusion-evaporation | fusion evaporation
-3 Charge exchange
-3 Deep inelastic | deep inelastic collision | multinucleon transfer
-*3 Quasi-fission | quasifission
-3 Direct reaction
-3 Compound nucleus reaction | compound nucleus
-3 Photofission
-3 Proton capture | (p,gamma)
-3 Alpha capture | (alpha,gamma)
-3 Pickup reaction | pickup
-3 Stripping reaction | stripping
-3 Multifragmentation
-3 Incomplete fusion
-3 Breakup reaction | breakup
-3 Resonance scattering | resonant scattering
 
 ## Name a radioactive waste repository or proposed disposal site
 topic: Waste
@@ -1197,40 +1034,6 @@ topic: Radiation
 3 Pacemakers | nuclear pacemaker
 3 Neutron activation analysis | NAA
 
-## Name a baryon
-topic: Particles
-1 Proton
-1 Neutron
-2 Lambda | lambda baryon
-3 Sigma | sigma baryon
-*3 Xi | cascade | xi baryon
-3 Omega baryon | omega minus | omega
-3 Delta | delta baryon | delta resonance
-3 Antiproton
-3 Antineutron
-
-## Name a meson
-topic: Particles
-1 Pion | pi meson | pi
-2 Kaon | K meson | k
-2 J/psi | J/ψ | psi | J
-3 Eta | eta meson
-3 Rho | rho meson
-3 B meson | B
-3 D meson | D
-3 Phi | phi meson
-*3 Upsilon | Υ
-3 Omega meson
-3 Eta prime | η′
-
-## Name a fundamental boson
-topic: Particles
-1 Photon
-1 Higgs boson | Higgs
-2 Gluon
-2 Z boson | Z | Z0
-*3 W boson | W | W+ | W-
-
 ## Name a part of an atom
 topic: Particles
 1 Proton
@@ -1275,73 +1078,6 @@ topic: Reactors
 3 Feedwater pump
 3 Accumulator
 3 Switchyard
-
-## Name a fission product
-topic: Fuel cycle
-kind: nuclide
-1 Cs-137
-1 Sr-90
-1 I-131
-2 Xe-135
-2 Kr-85
-2 Tc-99
-2 Mo-99
-2 Ba-140
-2 Xe-133
-3 Zr-95
-3 Nb-95
-3 Ce-144
-3 Ru-106
-3 Sm-149
-3 Pm-147
-3 I-129
-3 La-140
-3 Nd-147
-3 Sr-89
-3 Y-91
-3 Te-132
-3 Ru-103
-*3 Pd-107
-3 Se-79
-3 Sn-126
-3 Zr-93
-3 Cs-135
-3 Eu-155
-3 Kr-88
-3 I-133
-3 Sm-151
-
-## Name a radionuclide in nuclear waste with a half-life over 20 years
-topic: Waste
-kind: nuclide
-1 Cs-137
-1 Sr-90
-1 Pu-239
-2 Tc-99
-2 I-129
-2 Am-241
-2 Pu-240
-2 C-14
-2 U-235
-2 U-238
-3 Np-237
-3 Pu-242
-3 Am-243
-3 Cs-135
-3 Se-79
-3 Zr-93
-*3 Pd-107
-3 Sn-126
-3 Cl-36
-3 Ni-59
-3 Ni-63
-3 U-234
-3 U-236
-3 Cm-245
-3 Pu-238
-3 Nb-94
-3 Ra-226
-3 Th-230
 
 ## Name a film or TV series about nuclear power, nuclear weapons or a nuclear disaster
 topic: Culture
@@ -1958,48 +1694,6 @@ topic: Particles
 3 Tetraquark
 3 Phi meson | phi
 
-## Name a particle physics or neutrino experiment outside CERN
-topic: Particles
-1 Super-Kamiokande | Super-K
-1 IceCube
-2 SNO | Sudbury Neutrino Observatory | SNO+
-2 KamLAND
-2 Daya Bay
-1 DUNE | Deep Underground Neutrino Experiment
-2 T2K
-2 NOvA
-3 MINOS
-2 Belle | Belle II
-2 BaBar
-2 CDF
-3 D0 | DZero
-3 BESIII
-2 STAR
-3 PHENIX
-2 KATRIN
-3 GERDA
-3 LEGEND
-3 Borexino
-2 XENONnT | XENON
-2 LUX-ZEPLIN | LZ | LUX
-3 PandaX
-3 CUORE
-3 EXO-200 | nEXO
-3 MicroBooNE
-2 Muon g-2 | g-2
-3 Mu2e
-3 MEG
-3 Hyper-Kamiokande | Hyper-K
-3 JUNO
-3 Homestake
-3 KARMEN
-*3 LSND
-3 Kamiokande
-3 SuperCDMS | CDMS
-3 DarkSide
-3 MAJORANA Demonstrator | MAJORANA
-3 SNOLAB
-
 ## Name a research reactor (past or present)
 topic: Reactors
 1 Chicago Pile-1 | CP-1 | Chicago Pile
@@ -2220,38 +1914,6 @@ topic: History
 3 Becquerel's discovery of radioactivity
 3 Röntgen's discovery of X-rays | Rontgen
 
-## Name a quantum number or conserved quantity
-topic: Physics
-1 Energy
-1 Momentum | linear momentum
-1 Electric charge | charge
-1 Angular momentum
-1 Spin
-2 Parity
-2 Baryon number
-2 Lepton number
-2 Isospin | isotopic spin
-2 Strangeness
-3 Charm | charm number
-3 Bottomness | beauty
-3 Topness | truth
-2 Colour charge | color charge | colour
-3 Hypercharge
-3 Weak isospin
-2 Principal quantum number | n
-2 Orbital angular momentum quantum number | azimuthal quantum number | l
-2 Magnetic quantum number | m
-3 Spin projection | spin quantum number | ms
-3 Total angular momentum | j
-3 C-parity | charge conjugation
-*3 G-parity
-3 CPT
-3 Electron lepton number
-3 Muon lepton number
-3 Tau lepton number
-3 Mass-energy | mass
-3 K quantum number | projection on the symmetry axis
-
 ## Name a word beginning with "radio"
 topic: Words
 1 Radioactive
@@ -2324,119 +1986,6 @@ topic: Everyday
 3 Beer
 3 Radium toothpaste | Doramad
 
-## Name a piece of equipment you'd find in a nuclear physics lab
-topic: Lab
-1 Oscilloscope
-1 Geiger counter
-2 Multichannel analyser | MCA | multichannel analyzer
-2 Preamplifier | preamp
-2 Shaping amplifier | spectroscopy amplifier | amplifier
-2 Discriminator | constant fraction discriminator | CFD
-3 Coincidence unit
-2 TDC | time-to-digital converter
-2 ADC | analogue-to-digital converter
-3 QDC
-2 Digitiser | digitizer
-2 NIM crate | NIM bin | NIM
-2 VME crate | VME
-1 High-voltage supply | HV supply | power supply
-2 Dewar | liquid nitrogen dewar
-2 Glovebox | glove box
-2 Fume cupboard | fume hood
-3 Hot cell
-2 Lead castle | lead shielding | lead bricks
-2 Calibration source | check source | source
-2 Vacuum pump | roughing pump
-3 Turbomolecular pump | turbo pump
-3 Pulse generator | pulser
-3 Logic fan-in/fan-out | fan-in fan-out
-3 Scaler
-3 Gate generator
-3 Delay unit | delay box
-2 Contamination monitor
-2 Dose rate meter | survey meter
-2 Photomultiplier tube | PMT
-*3 Timing filter amplifier | TFA
-3 Faraday cup
-3 Cryostat
-2 Scintillation detector | scintillator
-2 Germanium detector | HPGe
-
-## Name a piece of software used in nuclear physics or engineering
-topic: Lab
-1 ROOT
-1 Geant4 | GEANT
-1 MCNP
-2 FLUKA
-2 PHITS
-2 SRIM | TRIM
-2 TALYS
-3 NuShellX
-3 KSHELL
-3 RadWare | gf3 | escl8r
-2 LISE++ | LISE
-3 PACE4 | PACE
-2 OpenMC
-2 Serpent
-2 SCALE
-3 WIMS
-2 FISPACT
-2 ORIGEN
-3 NJOY
-3 EMPIRE
-3 Fresco
-3 DWUCK
-3 Ptolemy
-3 MAD-X
-3 G4beamline
-1 Python
-2 Fortran
-2 MATLAB
-3 NPTool
-3 GRSISort
-3 MIDAS
-3 EPICS
-2 Jupyter
-2 C++
-3 GEF
-3 CASCADE
-3 SPECTER
-*3 TRACE
-3 OpenFOAM
-3 RELAP
-
-## Name a nuclear data library, database or evaluation
-topic: Data
-1 ENDF/B | ENDF
-2 JEFF
-2 JENDL
-2 TENDL
-3 CENDL
-3 ROSFOND
-1 ENSDF
-3 XUNDL
-2 EXFOR
-2 NUBASE
-2 Atomic Mass Evaluation | AME
-2 NuDat
-1 LiveChart | Live Chart of Nuclides
-3 RIPL
-3 IRDFF
-3 EAF | European Activation File
-3 FENDL
-3 BROND
-3 JANIS
-2 Nuclear Wallet Cards
-3 ICRP 107
-3 DDEP
-*3 EGAF | Evaluated Gamma-ray Activation File
-3 IAEA Photonuclear Data Library | photonuclear data library
-3 ESTAR | PSTAR | ASTAR
-2 Nuclear Science References | NSR
-2 KAERI table of nuclides | KAERI
-3 Karlsruhe Nuclide Chart | Karlsruher Nuklidkarte
-3 ATOMKI
-
 ## Name a job in the nuclear sector
 topic: Careers
 1 Nuclear engineer
@@ -2476,76 +2025,6 @@ topic: Careers
 3 Software engineer
 3 Site inspector
 3 Health and safety adviser
-
-## Name a branch of physics
-topic: Physics
-1 Nuclear physics
-1 Particle physics
-1 Astrophysics
-2 Atomic physics
-2 Condensed matter physics
-2 Cosmology
-2 Optics
-2 Acoustics
-2 Thermodynamics
-2 Electromagnetism
-1 Quantum mechanics | quantum physics
-2 Plasma physics
-2 Biophysics
-2 Geophysics
-1 Medical physics
-3 Mathematical physics
-3 Solid-state physics
-3 Fluid dynamics
-3 Statistical mechanics
-2 High-energy physics
-3 Computational physics
-3 Accelerator physics
-3 Health physics
-3 Reactor physics
-3 Chemical physics
-3 Atmospheric physics
-3 Space physics
-3 Photonics
-2 Relativity
-2 Mechanics | classical mechanics
-*3 Hadron physics
-3 Molecular physics
-3 Materials physics
-3 Quantum field theory
-3 Laser physics
-
-## Name a process or place in the Universe that makes elements
-topic: Astrophysics
-1 Big Bang nucleosynthesis | Big Bang
-1 Supernova | core-collapse supernova
-2 Neutron star merger | kilonova
-1 Nuclear fusion in stars | stars | stellar fusion
-2 r-process | rapid neutron capture
-2 s-process | slow neutron capture
-3 i-process
-3 p-process | gamma process
-3 rp-process | rapid proton capture
-3 νp-process | nu-p process | neutrino-p process
-3 Cosmic-ray spallation | spallation
-2 Proton-proton chain | pp chain
-2 CNO cycle
-2 Triple-alpha process | helium burning
-3 Carbon burning
-3 Neon burning
-3 Oxygen burning
-3 Silicon burning
-2 Type Ia supernova | thermonuclear supernova
-3 AGB stars | asymptotic giant branch
-3 Classical nova | nova
-3 X-ray burst
-3 Alpha process | alpha ladder
-*3 Collapsar
-3 Magnetorotational supernova
-3 Hydrogen burning
-3 Red giant
-3 Wolf-Rayet star
-3 Electron-capture supernova
 
 ## Name a chemical element found in the human body
 topic: Elements
@@ -2773,84 +2252,6 @@ kind: nuclide
 3 Pu-238     # radioisotope power sources
 3 Gd-153     # bone densitometers and calibration
 
-## Name a radionuclide in one of the natural decay chains (from U-238, U-235 or Th-232)
-topic: Decay
-kind: nuclide
-1 U-238
-1 U-235
-2 Th-234
-3 Pa-234m | Pa-234
-2 U-234
-2 Th-230
-1 Ra-226
-1 Rn-222
-2 Po-218
-2 Pb-214
-2 Bi-214
-2 Po-214
-2 Pb-210
-3 Bi-210
-1 Po-210
-1 Th-232
-2 Ra-228
-3 Ac-228
-2 Th-228
-2 Ra-224
-2 Rn-220     # thoron
-3 Po-216
-2 Pb-212
-3 Bi-212
-3 Po-212
-3 Tl-208
-3 Th-231
-2 Pa-231
-2 Ac-227
-3 Th-227
-3 Fr-223
-2 Ra-223
-3 Rn-219
-3 Po-215
-3 Pb-211
-3 Bi-211
-3 Tl-207
-3 At-218
-*3 Tl-210
-3 Hg-206
-3 At-219
-
-## Name an analysis technique that uses radiation or particle beams
-topic: Techniques
-1 Gamma-ray spectroscopy | gamma spectroscopy
-2 Alpha spectroscopy
-2 X-ray fluorescence | XRF
-1 X-ray diffraction | XRD
-2 Neutron activation analysis | NAA
-2 PIXE | particle-induced X-ray emission
-3 Rutherford backscattering | RBS
-3 ERDA | elastic recoil detection
-3 Nuclear reaction analysis | NRA
-2 Accelerator mass spectrometry | AMS
-3 Secondary ion mass spectrometry | SIMS
-2 Mössbauer spectroscopy | Mossbauer
-3 Electron spin resonance | ESR | EPR
-2 Neutron diffraction
-2 Small-angle neutron scattering | SANS
-3 Small-angle X-ray scattering | SAXS
-3 X-ray photoelectron spectroscopy | XPS
-3 Auger electron spectroscopy | AES
-3 EXAFS
-3 XANES
-3 Muon spin rotation | muSR | μSR
-3 Positron annihilation spectroscopy | PAS
-3 Neutron radiography | neutron imaging
-2 X-ray tomography | micro-CT
-*3 Prompt gamma activation analysis | PGAA
-2 Electron microscopy | TEM | SEM
-3 EDX | energy-dispersive X-ray spectroscopy
-3 Neutron reflectometry
-3 Inelastic neutron scattering
-3 Muon tomography | muography
-
 ## Name a physics prize or medal
 topic: People
 1 Nobel Prize
@@ -2917,82 +2318,6 @@ topic: Protection
 3 Radiation proctitis
 3 Radiation cystitis
 3 Shortened life expectancy
-
-## Name a property of a nucleus or nuclear state that you can measure
-topic: Nuclei
-1 Half-life
-1 Mass
-1 Binding energy
-2 Cross section
-2 Q-value
-1 Spin
-2 Parity
-2 Magnetic dipole moment | magnetic moment
-2 Electric quadrupole moment | quadrupole moment
-2 Charge radius | radius
-3 Mass excess
-3 Decay constant
-2 Branching ratio
-2 Lifetime
-2 Excitation energy
-3 Level density
-3 Spectroscopic factor
-3 B(E2) | reduced transition probability
-3 Deformation | deformation parameter | beta2
-2 Separation energy | neutron separation energy | proton separation energy
-3 Neutron skin | neutron skin thickness
-3 Isotope shift
-3 g-factor
-3 Mixing ratio | multipole mixing ratio
-*3 Internal conversion coefficient
-3 Angular distribution
-2 Fission yield
-2 Activity
-3 Specific activity
-2 Abundance | isotopic abundance
-3 Decay energy
-3 Moment of inertia
-
-## Name a particle or quasiparticle whose name ends in "-on"
-topic: Particles
-1 Electron
-1 Proton
-1 Neutron
-1 Photon
-2 Gluon
-2 Muon
-2 Pion
-2 Kaon
-2 Baryon
-2 Meson
-2 Lepton
-2 Hadron
-2 Fermion
-2 Boson
-2 Nucleon
-2 Positron
-3 Hyperon
-2 Graviton
-3 Tachyon
-3 Phonon
-3 Magnon
-3 Plasmon
-3 Polaron
-3 Exciton
-3 Roton
-3 Axion
-3 Preon
-3 Anyon
-3 Skyrmion
-3 Soliton
-3 Instanton
-3 Inflaton
-3 Dyon
-3 Polariton
-*3 Majoron
-3 Tauon
-3 Dilaton
-3 Fluxon
 
 ## Name a company developing fusion energy
 topic: Fusion
@@ -3142,42 +2467,6 @@ topic: Labs
 3 West Valley
 3 Moab
 
-## Name a physical constant
-topic: Physics
-1 Speed of light | c
-1 Planck constant | Planck's constant | h
-1 Gravitational constant | G | Newton's constant
-1 Avogadro constant | Avogadro's number
-1 Boltzmann constant | k
-1 Elementary charge | charge of the electron | e
-2 Electron mass
-2 Proton mass
-2 Neutron mass
-2 Fine-structure constant | alpha
-2 Rydberg constant
-2 Bohr radius
-3 Bohr magneton
-3 Nuclear magneton
-2 Vacuum permittivity | permittivity of free space | epsilon zero
-2 Vacuum permeability | permeability of free space | mu zero
-3 Faraday constant
-2 Gas constant | molar gas constant | R
-2 Stefan-Boltzmann constant
-3 Wien's displacement constant | Wien constant
-3 Compton wavelength
-3 Classical electron radius
-2 Atomic mass unit | unified atomic mass unit | dalton
-3 Fermi coupling constant | Fermi constant
-3 Josephson constant
-3 von Klitzing constant
-3 Magnetic flux quantum
-3 Hartree energy
-*3 Loschmidt constant
-3 Weinberg angle | weak mixing angle
-3 Strong coupling constant | alpha s
-2 Hubble constant
-2 Reduced Planck constant | h-bar | hbar
-
 ## Name an SI unit (base or derived)
 topic: Physics
 1 Metre | meter | m
@@ -3210,59 +2499,6 @@ topic: Physics
 3 Radian
 3 Steradian
 
-## Name a specific particle accelerator (past, present or planned)
-topic: Accelerators
-1 Large Hadron Collider | LHC
-2 LEP | Large Electron-Positron Collider
-2 SPS | Super Proton Synchrotron
-3 PS | Proton Synchrotron
-2 Tevatron
-2 RHIC | Relativistic Heavy Ion Collider
-3 HERA
-3 SLC | SLAC Linear Collider
-3 PEP-II
-3 KEKB | SuperKEKB
-3 BEPC | BEPCII
-3 CESR
-3 DAFNE | DAΦNE
-2 ISIS
-1 Diamond Light Source | Diamond
-2 ESRF
-3 APS | Advanced Photon Source
-3 SPring-8
-3 PETRA
-3 FLASH
-2 European XFEL
-2 LCLS
-3 CEBAF
-2 FRIB
-2 GANIL
-2 ISOLDE
-2 RIBF | RIKEN RI Beam Factory
-2 FAIR | SIS100
-3 UNILAC
-3 ATLAS at Argonne
-3 J-PARC
-2 Spallation Neutron Source | SNS
-2 European Spallation Source | ESS
-2 TRIUMF
-3 HIPA | PSI proton accelerator
-3 Cosmotron
-3 Bevatron
-3 AGS | Alternating Gradient Synchrotron
-3 MAMI
-2 Electron-Ion Collider | EIC
-2 Future Circular Collider | FCC
-2 International Linear Collider | ILC
-3 CLIC
-3 NICA
-3 Nuclotron
-3 Linac4
-*3 ELENA
-3 Antiproton Decelerator | AD
-3 Jyväskylä K130 | JYFL cyclotron
-3 ALICE (Daresbury)
-
 ## Name a material used for radiation shielding
 topic: Protection
 1 Lead
@@ -3294,161 +2530,6 @@ topic: Protection
 3 Copper
 3 Plastic
 3 Boron
-
-## Name a physicist who worked at the Cavendish Laboratory, Cambridge
-topic: People
-1 Ernest Rutherford | Rutherford
-1 J. J. Thomson | JJ Thomson
-1 James Chadwick | Chadwick
-1 James Clerk Maxwell | Maxwell
-2 Lord Rayleigh | Rayleigh
-2 John Cockcroft | Cockcroft
-2 Ernest Walton | Walton
-2 Lawrence Bragg | Bragg
-2 Francis Aston | Aston
-2 C. T. R. Wilson | CTR Wilson | Charles Wilson
-2 Pyotr Kapitsa | Kapitza | Kapitsa
-2 Patrick Blackett | Blackett
-3 Mark Oliphant | Oliphant
-3 Nevill Mott | Mott
-2 Francis Crick | Crick
-2 James Watson | Watson
-3 Max Perutz | Perutz
-3 John Kendrew | Kendrew
-3 Martin Ryle | Ryle
-3 Antony Hewish | Hewish
-2 Jocelyn Bell Burnell | Bell Burnell
-3 Brian Josephson | Josephson
-3 Charles Barkla | Barkla
-2 Niels Bohr | Bohr
-2 Robert Oppenheimer | Oppenheimer
-3 Edward Appleton | Appleton
-3 Brian Pippard | Pippard
-3 Otto Frisch | Frisch
-*3 Norman Feather | Feather
-3 George Gamow | Gamow
-3 Philip Dee | Dee
-3 Harrie Massey | Massey
-
-## Name a German physicist (past or present)
-topic: People
-1 Albert Einstein | Einstein
-1 Max Planck | Planck
-1 Werner Heisenberg | Heisenberg
-2 Max Born | Born
-1 Wilhelm Röntgen | Rontgen | Roentgen | Röntgen
-2 Heinrich Hertz | Hertz
-2 Arnold Sommerfeld | Sommerfeld
-2 Hans Geiger | Geiger
-3 Walther Bothe | Bothe
-3 James Franck | Franck
-3 Gustav Hertz
-3 Otto Stern | Stern
-3 Hans Jensen | J. Hans D. Jensen | Jensen
-3 Rudolf Mössbauer | Mossbauer | Mössbauer
-3 Max von Laue | von Laue | Laue
-3 Wilhelm Wien | Wien
-3 Ferdinand Braun | Braun
-3 Philipp Lenard | Lenard
-3 Johannes Stark | Stark
-3 Carl Friedrich von Weizsäcker | Weizsacker | Weizsäcker
-2 Gustav Kirchhoff | Kirchhoff
-2 Hermann von Helmholtz | Helmholtz
-2 Georg Ohm | Ohm
-3 Joseph von Fraunhofer | Fraunhofer
-2 Carl Friedrich Gauss | Gauss
-3 Pascual Jordan | Jordan
-3 Klaus von Klitzing | von Klitzing | Klitzing
-3 Wolfgang Ketterle | Ketterle
-3 Theodor Hänsch | Hansch | Hänsch
-3 Herbert Kroemer | Kroemer
-3 Peter Grünberg | Grunberg | Grünberg
-3 Reinhard Genzel | Genzel
-3 Klaus Hasselmann | Hasselmann
-3 Gerd Binnig | Binnig
-3 Horst Störmer | Stormer | Störmer
-2 Hans Bethe | Bethe
-*3 Maria Goeppert Mayer | Goeppert Mayer     # born in Kattowitz, Germany
-3 Emmy Noether | Noether
-2 Otto Hahn | Hahn     # a chemist, but he discovered fission
-3 Fritz Strassmann | Strassmann
-
-## Name a French physicist (past or present)
-topic: People
-1 Marie Curie | Marie Skłodowska-Curie     # Polish-born, worked in France
-1 Pierre Curie
-1 Henri Becquerel | Becquerel
-2 Irène Joliot-Curie | Irene Joliot-Curie
-2 Frédéric Joliot-Curie | Frederic Joliot-Curie | Joliot
-1 André-Marie Ampère | Ampere | Ampère
-2 Charles-Augustin de Coulomb | Coulomb
-2 Augustin-Jean Fresnel | Fresnel
-3 Joseph Fourier | Fourier
-3 Pierre-Simon Laplace | Laplace
-2 Sadi Carnot | Carnot
-2 Léon Foucault | Foucault
-3 Hippolyte Fizeau | Fizeau
-2 Louis de Broglie | de Broglie
-3 Paul Langevin | Langevin
-3 Jean Perrin | Perrin
-3 Gabriel Lippmann | Lippmann
-3 Louis Néel | Neel | Néel
-3 Alfred Kastler | Kastler
-3 Pierre-Gilles de Gennes | de Gennes
-3 Georges Charpak | Charpak
-3 Claude Cohen-Tannoudji | Cohen-Tannoudji
-3 Albert Fert | Fert
-3 Serge Haroche | Haroche
-2 Alain Aspect | Aspect
-3 Gérard Mourou | Gerard Mourou | Mourou
-3 Pierre Agostini | Agostini
-3 Anne L'Huillier | L'Huillier | Lhuillier
-2 Blaise Pascal | Pascal
-3 Joseph Louis Gay-Lussac | Gay-Lussac
-3 Jean-Baptiste Biot | Biot
-3 Félix Savart | Savart
-3 François Arago | Arago
-3 Siméon Denis Poisson | Poisson
-*3 Paul Villard | Villard     # discovered gamma rays in 1900
-3 Marguerite Perey | Perey
-3 Pierre Auger | Auger
-3 Lew Kowarski | Kowarski
-3 Bertrand Goldschmidt | Goldschmidt
-
-## Name an Italian physicist (past or present)
-topic: People
-1 Enrico Fermi | Fermi
-1 Galileo Galilei | Galileo
-1 Alessandro Volta | Volta
-2 Amedeo Avogadro | Avogadro
-2 Guglielmo Marconi | Marconi
-2 Emilio Segrè | Segre | Segrè
-2 Ettore Majorana | Majorana
-2 Bruno Pontecorvo | Pontecorvo
-3 Edoardo Amaldi | Amaldi
-3 Franco Rasetti | Rasetti
-3 Giuseppe Occhialini | Occhialini
-2 Carlo Rubbia | Rubbia
-3 Riccardo Giacconi | Giacconi
-2 Giorgio Parisi | Parisi
-3 Nicola Cabibbo | Cabibbo
-2 Evangelista Torricelli | Torricelli
-2 Luigi Galvani | Galvani
-2 Fabiola Gianotti | Gianotti
-3 Bruno Rossi | Rossi
-3 Gian-Carlo Wick | Wick
-3 Giulio Racah | Racah
-3 Tullio Regge | Regge
-3 Marcello Conversi | Conversi
-3 Ettore Pancini | Pancini
-3 Oreste Piccioni | Piccioni
-3 Gilberto Bernardini | Bernardini
-3 Antonino Zichichi | Zichichi
-3 Luciano Maiani | Maiani
-*3 Orso Mario Corbino | Corbino
-3 Augusto Righi | Righi
-3 Oscar D'Agostino | D'Agostino
-3 Carlo Rovelli | Rovelli
 
 ## Name an American physicist (past or present)
 topic: People
@@ -3501,45 +2582,6 @@ topic: People
 3 Glenn Seaborg | Seaborg     # a chemist who made ten elements
 3 Edwin McMillan | McMillan
 3 Emilio Segrè
-
-## Name a physicist from Russia or the Soviet Union
-topic: People
-1 Lev Landau | Landau
-1 Andrei Sakharov | Sakharov
-2 Pyotr Kapitsa | Kapitza | Kapitsa
-2 Pavel Cherenkov | Cherenkov | Cerenkov
-3 Igor Tamm | Tamm
-3 Ilya Frank | Frank
-1 Igor Kurchatov | Kurchatov
-3 Pyotr Lebedev | Lebedev
-3 Alexander Popov | Popov
-2 George Gamow | Gamow
-2 Georgy Flerov | Flerov
-2 Yuri Oganessian | Oganessian
-3 Nikolay Basov | Basov
-3 Alexander Prokhorov | Prokhorov
-3 Zhores Alferov | Alferov
-3 Vitaly Ginzburg | Ginzburg
-3 Alexei Abrikosov | Abrikosov
-2 Yakov Zeldovich | Zeldovich
-3 Vladimir Veksler | Veksler
-3 Gersh Budker | Budker
-2 Bruno Pontecorvo | Pontecorvo     # Italian-born, moved to the USSR in 1950
-3 Nikolay Bogolyubov | Bogoliubov | Bogolyubov
-3 Vladimir Fock | Fock
-2 Mikhail Lomonosov | Lomonosov
-3 Emil Lenz | Lenz
-3 Yulii Khariton | Khariton
-3 Abram Ioffe | Ioffe
-3 Alexander Friedmann | Friedmann
-3 Arkady Migdal | Migdal
-2 Konstantin Novoselov | Novoselov
-2 Andre Geim | Geim
-3 Rashid Sunyaev | Sunyaev
-3 Lev Artsimovich | Artsimovich
-*3 Konstantin Petrzhak | Petrzhak     # co-discovered spontaneous fission with Flerov
-3 Dmitri Ivanenko | Ivanenko
-3 Isaak Pomeranchuk | Pomeranchuk
 
 ## Name a UK body that funds research
 topic: Funding
@@ -3643,80 +2685,6 @@ topic: Policy
 *3 Mutual Defence Agreement | 1958 US-UK Mutual Defence Agreement
 3 Atoms for Peace
 
-## Name an author of a nuclear, particle or detector physics textbook
-topic: People
-1 Kenneth Krane | Krane
-2 Glenn Knoll | Knoll
-2 Samuel Wong | Wong
-2 John Lilley | Lilley
-2 Brian Martin | Martin
-3 Carlos Bertulani | Bertulani
-3 Kris Heyde | Heyde
-3 Richard Casten | Casten
-2 Aage Bohr | Bohr
-2 Ben Mottelson | Mottelson
-3 Peter Ring | Ring
-3 Peter Schuck | Schuck
-3 John Blatt | Blatt
-3 Victor Weisskopf | Weisskopf
-2 Emilio Segrè | Segre
-3 Robley Evans | Evans
-3 William Burcham | Burcham
-3 Noel Cottingham | Cottingham
-3 Derek Greenwood | Greenwood
-2 Bogdan Povh | Povh
-3 William Leo | Leo
-2 Gordon Gilmore | Gilmore
-3 Nicholas Tsoulfanidis | Tsoulfanidis
-2 John Lamarsh | Lamarsh
-3 Samuel Glasstone | Glasstone
-3 James Duderstadt | Duderstadt
-2 David Griffiths | Griffiths
-2 Donald Perkins | Perkins
-3 Francis Halzen | Halzen
-3 Alan Martin
-3 Ashok Das | Das
-3 Thomas Ferbel | Ferbel
-*3 Igal Talmi | Talmi
-3 Walter Meyerhof | Meyerhof
-3 Harald Enge | Enge
-3 Mark Thomson | Thomson
-3 Herman Cember | Cember
-3 Paul Reuss | Reuss
-
-## Name a radioactive source used to calibrate a gamma-ray detector
-topic: Detectors
-kind: nuclide
-1 Co-60
-1 Cs-137
-1 Eu-152
-1 Ba-133
-1 Am-241
-2 Na-22
-2 Co-57
-2 Mn-54
-2 Y-88
-2 Bi-207
-2 Th-228
-2 Ra-226
-3 Cd-109
-3 Zn-65
-3 Ce-139
-3 Sr-85
-3 Hg-203
-3 Sn-113
-3 Cr-51
-2 Co-56
-3 Eu-154
-3 Eu-155
-*3 Ho-166m
-3 Sb-125
-3 K-40
-3 U-232
-3 Te-123m
-3 Sc-46
-3 Ag-110m
-
 ## Name a winner of the Nobel Prize in Chemistry since 2000
 topic: People
 3 Alan Heeger | Heeger
@@ -3786,3 +2754,7426 @@ topic: People
 3 Susumu Kitagawa | Kitagawa     # 2025, for metal-organic frameworks
 *3 Richard Robson | Robson
 2 Omar Yaghi | Yaghi
+
+## Name a way of generating electricity
+topic: Energy
+1 Nuclear | nuclear power | fission
+1 Wind | wind power | wind turbines
+1 Solar | solar power | solar panels | photovoltaic | PV
+1 Gas | natural gas | gas turbine | combined cycle gas turbine | CCGT
+1 Coal
+1 Hydroelectric | hydro | hydropower | hydroelectricity
+2 Tidal | tidal power | tidal stream | tidal barrage | tidal lagoon
+2 Wave | wave power
+2 Geothermal
+2 Biomass
+2 Oil | diesel | diesel generator
+2 Pumped storage | pumped hydro
+2 Fusion | fusion power
+2 Offshore wind
+2 Onshore wind
+2 Energy from waste | waste incineration | incineration
+3 Concentrated solar power | solar thermal | CSP
+3 Biogas | anaerobic digestion | landfill gas
+3 Peat
+3 Fuel cell | hydrogen fuel cell
+3 Hydrogen | hydrogen turbine
+3 Thermoelectric | Seebeck effect | thermocouple
+3 Radioisotope thermoelectric generator | RTG
+3 Osmotic power | salinity gradient power | blue energy
+3 Ocean thermal energy conversion | OTEC
+3 Dynamo | bicycle dynamo
+3 Piezoelectric | piezoelectricity
+*3 Magnetohydrodynamic generator | MHD generator | magnetohydrodynamics
+
+## Name a unit of energy or power
+topic: Units
+1 Joule | J
+1 Watt | W
+1 Kilowatt-hour | kWh | kilowatt hour
+1 Calorie | kcal | kilocalorie
+1 Megawatt | MW
+2 Gigawatt | GW
+2 Kilowatt | kW
+2 Electronvolt | eV | MeV | keV
+2 Horsepower | hp
+2 British thermal unit | BTU
+2 Terawatt-hour | TWh
+2 Megawatt-hour | MWh
+2 Gigawatt-hour | GWh
+2 Kilojoule | kJ
+2 Megajoule | MJ
+3 Erg
+3 Therm
+3 Tonne of oil equivalent | toe
+3 Tonne of TNT | kiloton | megaton | ton of TNT
+3 Foot-pound | ft-lb
+3 Barrel of oil equivalent | boe
+3 Quad
+3 Hartree
+3 Rydberg
+3 Volt-ampere | VA | kVA | MVA
+3 Watt-second
+3 Terawatt | TW
+*3 Foe     # 10^44 joules, used for supernova energies
+
+## Name a UK energy supplier or generator (past or present)
+topic: Energy
+1 EDF | EDF Energy
+1 British Gas
+1 Octopus | Octopus Energy
+1 E.ON | EON | E.ON Next
+1 Scottish Power | ScottishPower
+1 SSE | Scottish and Southern Energy
+2 OVO | OVO Energy
+2 npower | RWE npower
+2 Centrica
+2 RWE
+2 Drax
+2 Ørsted | Orsted | DONG Energy
+2 Vattenfall
+2 Good Energy
+2 Ecotricity
+2 Octopus Energy Generation
+2 Bulb
+2 Shell Energy
+2 Utility Warehouse
+3 Central Electricity Generating Board | CEGB
+3 British Energy
+3 Nuclear Electric
+3 Powergen
+3 Magnox Electric
+3 South of Scotland Electricity Board | SSEB
+3 Co-op Energy
+3 So Energy
+3 Outfox the Market
+*3 Eastern Electricity | Eastern Group
+
+## Name a country building or planning its first nuclear power station, or one that has started one since 2010
+topic: Energy
+1 Poland
+1 Turkey | Türkiye
+1 Egypt
+1 Bangladesh
+1 United Arab Emirates | UAE
+2 Belarus
+2 Saudi Arabia
+2 Uzbekistan
+2 Ghana
+2 Kenya
+2 Philippines
+2 Indonesia
+2 Vietnam
+2 Jordan
+2 Estonia
+3 Nigeria
+3 Uganda
+3 Rwanda
+3 Sri Lanka
+3 Thailand
+3 Morocco
+3 Serbia
+3 Kyrgyzstan
+3 Algeria
+*3 Ethiopia
+
+## Name a form of energy
+topic: Science
+1 Kinetic
+1 Potential | gravitational potential
+1 Thermal | heat
+1 Electrical | electric
+1 Chemical
+1 Nuclear
+1 Light | radiant | electromagnetic
+1 Sound
+2 Elastic | elastic potential | strain
+2 Mechanical
+2 Magnetic
+2 Gravitational
+2 Solar
+2 Wind
+2 Rest mass | mass energy | E=mc2
+3 Ionisation | ionization
+3 Binding energy
+3 Dark energy
+3 Vacuum energy | zero-point energy
+3 Rotational
+3 Vibrational
+3 Surface energy
+3 Internal energy
+3 Free energy | Gibbs free energy
+3 Enthalpy
+3 Latent heat
+*3 Helmholtz free energy
+
+## Name something that burns or stores fuel or energy in a home
+topic: Home
+theme: general
+1 Boiler | gas boiler
+1 Battery | batteries
+1 Cooker | oven | hob | gas hob
+1 Fire | open fire | fireplace
+1 Candle
+1 Heat pump | air source heat pump
+1 Solar panels
+2 Log burner | wood burner | wood-burning stove
+2 Hot water tank | hot water cylinder | immersion heater
+2 Storage heater
+2 Home battery | Powerwall
+2 Electric car | EV
+2 Barbecue | BBQ
+2 Aga | range cooker
+2 Oil tank | oil boiler
+2 Gas fire
+2 Lighter
+2 Matches
+3 Paraffin heater | kerosene heater
+3 Calor gas | LPG bottle | gas bottle
+3 Power bank
+3 Patio heater
+3 Thermal store
+3 Ground source heat pump
+3 Coal bunker | coal scuttle
+3 UPS | uninterruptible power supply
+3 Hand warmer
+*3 Night storage heater
+
+## Name a fossil fuel or a fuel made from one
+topic: Energy
+1 Coal
+1 Oil | crude oil | petroleum
+1 Natural gas | gas | methane
+1 Petrol | gasoline
+1 Diesel
+2 Kerosene | paraffin
+2 Jet fuel | aviation fuel | Jet A-1
+2 Propane
+2 Butane
+2 LPG | liquefied petroleum gas | autogas
+2 LNG | liquefied natural gas
+2 Coke
+2 Heating oil | fuel oil
+2 Lignite | brown coal
+2 Anthracite
+2 Peat
+3 Bitumen | tar
+3 Shale gas
+3 Shale oil | oil shale
+3 Tar sands | oil sands
+3 Bunker fuel | heavy fuel oil | marine fuel oil
+3 Naphtha
+3 Town gas | coal gas
+3 Red diesel | gas oil
+3 Bituminous coal
+3 Coalbed methane
+3 Avgas | aviation gasoline
+*3 Orimulsion
+
+## Name a hospital department
+topic: Medicine
+1 A&E | accident and emergency | emergency department | ED | casualty
+1 Radiology | X-ray department | imaging
+1 Oncology | cancer
+1 Maternity | obstetrics
+1 Cardiology
+1 Paediatrics | pediatrics | children's ward
+2 Nuclear medicine
+2 Radiotherapy | radiation oncology
+2 Intensive care | ICU | critical care | ITU
+2 Orthopaedics | orthopedics | trauma and orthopaedics
+2 Neurology
+2 Pharmacy
+2 Pathology
+2 Haematology | hematology
+2 Dermatology
+2 Gynaecology | gynecology
+2 Ophthalmology | eye clinic
+2 Urology
+2 Physiotherapy | physio
+2 Renal | nephrology | dialysis
+3 Medical physics | clinical engineering
+3 Gastroenterology
+3 Endocrinology
+3 Rheumatology
+3 ENT | ear nose and throat | otolaryngology
+3 Geriatrics | elderly care | care of the elderly
+3 Respiratory | pulmonology
+3 Audiology
+3 Anaesthetics | anesthesiology
+3 Neonatal | NICU | special care baby unit
+*3 Sterile services | decontamination | CSSD
+
+## Name a job in a hospital
+topic: Medicine
+1 Doctor
+1 Nurse
+1 Surgeon
+1 Radiographer
+1 Porter
+1 Paramedic
+2 Midwife
+2 Pharmacist
+2 Physiotherapist
+2 Anaesthetist | anesthesiologist
+2 Radiologist
+2 Consultant
+2 Healthcare assistant | HCA
+2 Receptionist
+2 Cleaner | domestic
+2 Oncologist
+2 Medical physicist | clinical scientist
+2 Dietitian
+2 Occupational therapist | OT
+3 Dosimetrist
+3 Sonographer
+3 Phlebotomist
+3 Radiation protection adviser | RPA
+3 Therapeutic radiographer
+3 Biomedical scientist
+3 Clinical technologist
+3 Chaplain
+3 Medical secretary
+3 Operating department practitioner | ODP
+3 Speech and language therapist
+*3 Perfusionist
+
+## Name a type of cancer
+topic: Medicine
+1 Breast cancer | breast
+1 Lung cancer | lung
+1 Prostate cancer | prostate
+1 Skin cancer | melanoma
+1 Bowel cancer | colorectal | colon cancer | bowel
+1 Leukaemia | leukemia
+2 Thyroid cancer | thyroid
+2 Brain tumour | brain cancer | glioma | glioblastoma
+2 Pancreatic cancer | pancreas
+2 Cervical cancer | cervix
+2 Ovarian cancer | ovary
+2 Lymphoma | Hodgkin lymphoma | non-Hodgkin lymphoma
+2 Liver cancer | liver
+2 Stomach cancer | gastric cancer
+2 Bladder cancer | bladder
+2 Kidney cancer | renal cancer
+2 Testicular cancer | testicular
+2 Oesophageal cancer | esophageal | oesophagus
+2 Bone cancer | osteosarcoma
+3 Myeloma | multiple myeloma
+3 Mesothelioma
+3 Sarcoma
+3 Neuroblastoma
+3 Head and neck cancer | mouth cancer | throat cancer
+3 Basal cell carcinoma
+3 Retinoblastoma
+3 Ewing sarcoma
+3 Neuroendocrine tumour | carcinoid
+3 Uterine cancer | womb cancer | endometrial cancer
+*3 Cholangiocarcinoma | bile duct cancer
+
+## Name an organ or tissue in the human body
+topic: Body
+1 Heart
+1 Brain
+1 Lungs | lung
+1 Liver
+1 Kidney | kidneys
+1 Skin
+1 Stomach
+2 Thyroid
+2 Bone marrow | marrow
+2 Pancreas
+2 Spleen
+2 Bladder
+2 Intestines | small intestine | large intestine | bowel | colon
+2 Gallbladder
+2 Eyes | eye
+2 Muscle
+2 Bone
+2 Blood
+3 Lens of the eye | lens     # the eye's lens is one of the tissues most sensitive to radiation
+3 Thymus
+3 Adrenal glands | adrenal
+3 Pituitary gland | pituitary
+3 Oesophagus | esophagus
+3 Appendix
+3 Tonsils
+3 Lymph nodes
+3 Prostate
+3 Ovaries | ovary
+3 Testes | testicles
+*3 Pineal gland
+
+## Name a bone in the human body
+topic: Body
+1 Skull | cranium
+1 Femur | thigh bone
+1 Rib | ribs
+1 Spine | vertebra | vertebrae | backbone
+1 Pelvis | hip bone
+1 Collarbone | clavicle
+2 Tibia | shin bone
+2 Fibula
+2 Humerus
+2 Radius
+2 Ulna
+2 Sternum | breastbone
+2 Kneecap | patella
+2 Jaw | mandible | jawbone
+2 Shoulder blade | scapula
+2 Coccyx | tailbone
+3 Sacrum
+3 Maxilla
+3 Metacarpals | metacarpal
+3 Metatarsals | metatarsal
+3 Phalanges | phalanx
+3 Carpals | carpal
+3 Tarsals | tarsal
+3 Stapes | stirrup
+3 Incus | anvil
+3 Malleus | hammer
+3 Talus
+3 Calcaneus | heel bone
+3 Hyoid
+3 Scaphoid
+*3 Pisiform
+
+## Name a medical test, scan or procedure
+topic: Medicine
+1 X-ray
+1 MRI | magnetic resonance imaging
+1 CT scan | CT | CAT scan
+1 Ultrasound
+1 Blood test
+2 PET scan | PET | PET-CT
+2 ECG | electrocardiogram | EKG
+2 Biopsy
+2 Mammogram | mammography
+2 Endoscopy
+2 Colonoscopy
+2 Bone scan
+2 Angiogram | angiography
+2 Urine test | urinalysis
+2 Smear test | cervical screening | Pap smear
+2 Blood pressure | blood pressure check
+2 Chemotherapy | chemo
+2 Radiotherapy
+3 SPECT | SPECT scan
+3 DEXA scan | DXA | bone density scan
+3 Fluoroscopy
+3 Barium swallow | barium meal
+3 Lumbar puncture | spinal tap
+3 EEG | electroencephalogram
+3 Echocardiogram | echo
+3 Thyroid uptake scan
+3 Brachytherapy
+3 Proton beam therapy
+3 Radioiodine therapy | radioactive iodine treatment
+3 Bronchoscopy
+*3 Lymphoscintigraphy
+
+## Name a piece of personal protective equipment (PPE)
+topic: Safety
+1 Gloves
+1 Hard hat | helmet | safety helmet
+1 Safety glasses | goggles | eye protection
+1 Hi-vis | hi-vis vest | high-visibility jacket
+1 Mask | face mask | dust mask
+1 Safety boots | steel toe caps | safety shoes
+2 Lab coat
+2 Ear defenders | ear protection
+2 Earplugs
+2 Respirator | FFP3
+2 Face shield | visor
+2 Overalls | coveralls
+2 Apron | lead apron
+2 Gown
+2 Harness | fall arrest harness
+2 Thyroid collar | thyroid shield
+3 Overshoes | shoe covers
+3 Tyvek suit
+3 Air-fed suit | pressurised suit | PVC suit
+3 Breathing apparatus | BA | self-contained breathing apparatus | SCBA
+3 Lead glasses
+3 Cut-resistant gloves
+3 Knee pads
+3 Welding mask | welding helmet
+3 Hairnet
+3 Chemical suit | hazmat suit
+3 Arc flash suit
+3 Bump cap
+3 Cryogenic gloves
+*3 Lifejacket | buoyancy aid
+
+## Name a term or principle used in radiation protection
+topic: Protection
+1 ALARP | as low as reasonably practicable
+1 ALARA | as low as reasonably achievable
+1 Time, distance, shielding | time | distance | shielding
+1 Dose limit
+1 Contamination
+2 Controlled area
+2 Supervised area
+2 Dosimeter | dosemeter
+2 Effective dose
+2 Justification
+2 Optimisation | optimization
+2 Limitation
+2 Inverse square law
+2 Half-life
+2 Sievert
+2 Classified worker
+2 Local rules
+2 Radiation protection supervisor | RPS
+2 Radiation protection adviser | RPA
+3 Equivalent dose
+3 Absorbed dose
+3 Committed dose
+3 Dose constraint
+3 Tissue weighting factor
+3 Deterministic effects | tissue reactions
+3 Stochastic effects
+3 Collective dose
+3 Critical group | representative person
+3 Annual limit on intake | ALI
+3 Derived air concentration | DAC
+3 Emergency reference level
+*3 Linear no-threshold model | LNT
+
+## Name a safety sign, symbol or hazard warning
+topic: Safety
+1 Radiation trefoil | trefoil | radiation symbol | radiation warning
+1 Fire exit | emergency exit
+1 No smoking
+1 Biohazard
+1 Wet floor
+1 High voltage | danger of death | electricity
+2 Toxic | skull and crossbones | poison
+2 Flammable
+2 Corrosive
+2 Explosive
+2 First aid
+2 Hard hat area | head protection must be worn
+2 Laser warning | laser radiation
+2 Magnetic field | strong magnetic field
+2 Fire extinguisher
+2 Fire alarm call point
+2 Eye protection must be worn
+2 Assembly point | muster point
+3 Oxidising | oxidizer
+3 Compressed gas | gas under pressure
+3 Health hazard
+3 Harmful to the environment | environmental hazard
+3 Irritant | exclamation mark
+3 Pacemaker warning | no pacemakers
+3 Ionising radiation (ISO 21482) | falling man | radiation danger
+3 Non-ionising radiation
+3 Trip hazard
+3 Overhead crane | overhead load
+3 Confined space
+3 Slippery surface
+*3 Automated external defibrillator | AED | defibrillator
+
+## Name a health and safety term or practice used at work
+topic: Safety
+1 Risk assessment
+1 PPE | personal protective equipment
+1 Near miss
+1 Fire drill
+1 Permit to work
+2 Method statement | RAMS
+2 Toolbox talk
+2 Lockout tagout | LOTO | isolation
+2 Safety culture
+2 Incident report | accident report
+2 Hazard
+2 Human factors
+2 Root cause analysis
+2 First aider
+2 Fire warden | fire marshal
+2 Induction | site induction
+2 Hot work
+2 Confined space
+2 Working at height
+3 Hierarchy of controls
+3 Bow-tie analysis | bowtie
+3 Swiss cheese model
+3 HAZOP | hazard and operability study
+3 FMEA | failure mode and effects analysis
+3 Stop work authority
+3 Lessons learned
+3 Pre-job brief
+3 Safety case
+3 Defence in depth
+3 Questioning attitude
+*3 STAR | stop think act review
+
+## Name a piece of equipment used to detect or measure radiation
+topic: Detectors
+1 Geiger counter | Geiger-Müller tube | GM tube
+1 Dosimeter | dosemeter
+1 Film badge
+2 TLD | thermoluminescent dosimeter
+2 Electronic personal dosimeter | EPD
+2 Contamination monitor
+2 Scintillation detector | scintillator
+2 Ionisation chamber | ion chamber
+2 Dose rate meter
+2 Gamma camera
+2 Radon detector | radon monitor
+2 Hand and foot monitor
+2 Portal monitor | radiation portal
+2 Alpha probe
+3 Germanium detector | HPGe
+3 Sodium iodide detector | NaI
+3 Proportional counter
+3 Neutron monitor | neutron detector
+3 Bubble detector
+3 Cloud chamber
+3 Spark chamber
+3 Whole body monitor | whole body counter
+3 Air sampler
+3 Optically stimulated luminescence dosimeter | OSL
+3 Smear sample | swab | wipe test
+3 Personal air sampler
+3 Silicon detector
+3 Spectroscopic personal radiation detector | SPRD
+*3 Pocket ion chamber | quartz fibre dosimeter
+
+## Name a UK law or set of regulations covering health, safety, radiation or the environment
+topic: Regulation
+1 Health and Safety at Work Act | Health and Safety at Work etc Act 1974 | HSWA
+1 Ionising Radiations Regulations | IRR17 | IRR
+1 COSHH | Control of Substances Hazardous to Health
+2 IR(ME)R | IRMER | Ionising Radiation (Medical Exposure) Regulations
+2 Nuclear Installations Act | Nuclear Installations Act 1965 | NIA
+2 Energy Act 2013 | Energy Act
+2 Environmental Permitting Regulations | EPR | EPR16
+2 REPPIR | Radiation (Emergency Preparedness and Public Information) Regulations
+2 RIDDOR | Reporting of Injuries, Diseases and Dangerous Occurrences Regulations
+2 CDM | Construction (Design and Management) Regulations
+2 COMAH | Control of Major Accident Hazards
+2 Radioactive Substances Act | RSA93
+2 Management of Health and Safety at Work Regulations
+2 PUWER | Provision and Use of Work Equipment Regulations
+2 Work at Height Regulations
+2 Environment Act
+2 Climate Change Act
+3 LOLER | Lifting Operations and Lifting Equipment Regulations
+3 Carriage of Dangerous Goods Regulations | CDG
+3 Nuclear Industries Security Regulations | NISR
+3 Control of Noise at Work Regulations
+3 DSEAR | Dangerous Substances and Explosive Atmospheres Regulations
+3 Pressure Systems Safety Regulations | PSSR
+3 Electricity at Work Regulations
+3 Manual Handling Operations Regulations
+3 Personal Protective Equipment at Work Regulations
+3 Confined Spaces Regulations
+3 Atomic Energy Authority Act
+3 Nuclear Energy (Financing) Act 2022
+3 Regulatory Reform (Fire Safety) Order
+*3 High-activity Sealed Radioactive Sources and Orphan Sources Regulations | HASS
+
+## Name an international organisation that works on nuclear or radiation matters
+topic: Regulation
+1 IAEA | International Atomic Energy Agency
+2 NEA | Nuclear Energy Agency | OECD NEA
+2 Euratom
+2 WANO | World Association of Nuclear Operators
+2 World Nuclear Association | WNA
+2 ICRP | International Commission on Radiological Protection
+2 CERN
+2 ITER
+2 World Health Organization | WHO
+2 UN Security Council
+2 CTBTO | Comprehensive Nuclear-Test-Ban Treaty Organization
+2 UNSCEAR
+2 International Energy Agency | IEA
+2 Nuclear Suppliers Group | NSG
+2 Fusion for Energy | F4E
+3 ICRU | International Commission on Radiation Units
+3 IRPA | International Radiation Protection Association
+3 ENSREG
+3 WENRA
+3 INPO | Institute of Nuclear Power Operations
+3 JINR | Dubna
+3 Nuclear Threat Initiative | NTI
+3 ENS | European Nuclear Society
+3 Nucleareurope | Foratom
+3 Zangger Committee
+3 IEC | International Electrotechnical Commission
+3 ISO | International Organization for Standardization
+3 Generation IV International Forum | GIF
+3 WiN Global | Women in Nuclear
+3 ABACC
+*3 ENEN | European Nuclear Education Network
+
+## Name a UK government department, agency or public body
+topic: Government
+1 NHS
+1 HM Treasury | Treasury
+1 Home Office
+1 Ministry of Defence | MoD
+1 HSE | Health and Safety Executive
+1 Environment Agency
+2 Office for Nuclear Regulation | ONR
+2 Department for Energy Security and Net Zero | DESNZ
+2 Nuclear Decommissioning Authority | NDA
+2 UKHSA | UK Health Security Agency
+2 Foreign Office | FCDO
+2 Department for Education | DfE
+2 HMRC
+2 Department of Health and Social Care | DHSC
+2 Ofgem
+2 Met Office
+2 UKRI
+2 Great British Energy | GB Energy
+2 SEPA | Scottish Environment Protection Agency
+2 Natural Resources Wales | NRW
+3 Great British Energy – Nuclear | GBE-N | Great British Nuclear
+3 Nuclear Waste Services | NWS
+3 UKAEA | UK Atomic Energy Authority
+3 Civil Nuclear Police Authority | Civil Nuclear Constabulary
+3 Defence Nuclear Organisation
+3 National Nuclear Laboratory | NNL
+3 Department for Business and Trade | DBT
+3 Cabinet Office
+3 Office for Budget Responsibility | OBR
+3 Department for Science, Innovation and Technology | DSIT
+3 National Audit Office | NAO
+*3 Committee on Radioactive Waste Management | CoRWM
+
+## Name a project management term or tool
+topic: Projects
+1 Gantt chart | Gantt
+1 Milestone
+1 Risk register
+1 Budget
+1 Deadline
+1 Scope
+1 Stakeholder
+2 Critical path
+2 Work breakdown structure | WBS
+2 RACI | RACI matrix
+2 Baseline
+2 Deliverable
+2 Dependency
+2 Contingency
+2 Change control | change request
+2 Lessons learned
+2 Business case
+2 Kick-off meeting | kick-off
+2 Project charter | project initiation document | PID
+2 Scope creep
+3 Earned value | earned value management | EVM
+3 Float | slack
+3 Stage gate | gate review
+3 Burndown chart
+3 Issue log
+3 Cost performance index | CPI
+3 Schedule performance index | SPI
+3 Sprint
+3 PERT chart | PERT
+3 Resource levelling
+3 Benefits realisation
+3 Critical chain
+*3 Monte Carlo schedule risk analysis | schedule risk analysis | QSRA
+
+## Name a project management method, framework or qualification
+topic: Projects
+1 Agile
+1 PRINCE2
+1 Scrum
+1 Waterfall
+1 Kanban
+2 PMP | Project Management Professional
+2 Lean
+2 Six Sigma | Lean Six Sigma
+2 APM PFQ | APM Project Fundamentals
+2 APM PMQ | APM Project Management Qualification
+2 Chartered Project Professional | ChPP
+2 MSP | Managing Successful Programmes
+2 PMBOK
+2 SAFe | Scaled Agile Framework
+2 Critical path method | CPM
+2 ITIL
+3 CAPM
+3 PRINCE2 Agile
+3 Stage-Gate
+3 Extreme Programming | XP
+3 DSDM
+3 Scrumban
+3 P3O
+3 MoP | Management of Portfolios
+3 M_o_R | Management of Risk
+3 PERT
+3 Earned value management | EVM
+3 IPMA
+3 Critical chain project management | CCPM
+*3 Theory of constraints
+
+## Name a piece of business jargon or an office acronym
+topic: Business
+1 KPI | key performance indicator
+1 ROI | return on investment
+1 ASAP | as soon as possible
+1 Synergy
+1 Touch base
+1 Going forward
+1 Circle back
+2 Deep dive
+2 Low-hanging fruit
+2 Blue-sky thinking
+2 Think outside the box
+2 Bandwidth
+2 Action item
+2 Stakeholder
+2 EOD | end of day
+2 OOO | out of office
+2 FYI | for your information
+2 Move the needle
+2 Paradigm shift
+2 Win-win
+2 Best practice
+3 Boil the ocean
+3 Run it up the flagpole
+3 Open the kimono
+3 Helicopter view
+3 Drill down
+3 Pain point
+3 Core competency
+3 Leverage
+3 Single source of truth
+*3 Parking lot | park it
+
+## Name a piece of software used at work
+topic: Business
+1 Microsoft Excel | Excel
+1 Microsoft Word | Word
+1 Microsoft Teams | Teams
+1 Outlook
+1 PowerPoint
+1 Zoom
+2 SharePoint
+2 OneDrive
+2 Slack
+2 Google Docs
+2 Google Sheets
+2 Microsoft Project | MS Project
+2 Primavera P6 | Primavera | P6
+2 Jira
+2 AutoCAD
+2 SAP
+2 MATLAB
+2 Python
+2 Adobe Acrobat | Acrobat
+2 OneNote
+3 Power BI
+3 Confluence
+3 Trello
+3 Asana
+3 Visio
+3 SolidWorks
+3 Revit
+3 Salesforce
+3 Tableau
+3 LabVIEW
+3 ANSYS
+*3 Maximo | IBM Maximo
+
+## Name something you might find in a meeting room
+topic: Home
+theme: general
+1 Table
+1 Chairs
+1 Whiteboard
+1 Projector
+1 Screen | TV | monitor
+2 Flipchart
+2 Laptop
+2 Marker pens | whiteboard markers
+2 Water jug | jug of water
+2 Coffee
+2 Biscuits
+2 Clock
+2 Phone | conference phone | speakerphone
+2 Camera | webcam
+2 Plug sockets | sockets
+2 Post-it notes | sticky notes
+2 HDMI cable
+2 Agenda
+3 Eraser | whiteboard rubber
+3 Clicker | presentation remote
+3 Plant
+3 Blinds
+3 Air conditioning
+3 Microphone
+3 Notepad
+3 Pens
+3 Glasses
+3 Bin
+*3 Room booking panel | booking screen
+
+## Name a branch of engineering
+topic: Engineering
+1 Mechanical engineering | mechanical
+1 Electrical engineering | electrical
+1 Civil engineering | civil
+1 Chemical engineering | chemical
+1 Nuclear engineering | nuclear
+1 Software engineering | software
+2 Aerospace engineering | aerospace | aeronautical
+2 Structural engineering | structural
+2 Electronic engineering | electronics
+2 Biomedical engineering | biomedical
+2 Environmental engineering | environmental
+2 Materials engineering | materials
+2 Control engineering | control and instrumentation | C&I
+2 Marine engineering | marine
+2 Automotive engineering | automotive
+2 Petroleum engineering | petroleum
+2 Geotechnical engineering | geotechnical
+3 Mining engineering | mining
+3 Systems engineering | systems
+3 Manufacturing engineering | manufacturing
+3 Process engineering | process
+3 Agricultural engineering | agricultural
+3 Building services engineering | building services
+3 Fire engineering | fire safety engineering
+3 Naval architecture
+3 Mechatronics
+3 Robotics
+3 Acoustic engineering | acoustics
+3 Clinical engineering
+*3 Tribology
+
+## Name a material used in engineering or construction
+topic: Engineering
+1 Steel
+1 Concrete
+1 Wood | timber
+1 Glass
+1 Aluminium | aluminum
+1 Brick
+2 Stainless steel
+2 Copper
+2 Plastic
+2 Carbon fibre
+2 Titanium
+2 Cement
+2 Rebar | reinforcing steel
+2 Lead
+2 Stone
+2 Asphalt | tarmac
+2 Rubber
+2 PVC
+2 Fibreglass | glass fibre
+3 Zircaloy | zirconium alloy
+3 Inconel
+3 Graphite
+3 Kevlar
+3 Borated concrete | borated steel | boron steel
+3 Ceramic
+3 Cast iron
+3 Wrought iron
+3 Ductile iron
+3 PTFE | Teflon
+3 Nylon
+3 Polyethylene | HDPE
+*3 Hastelloy
+
+## Name a tool you'd find in a toolbox
+topic: Tools
+1 Hammer
+1 Screwdriver
+1 Spanner | wrench
+1 Pliers
+1 Saw | hacksaw
+1 Tape measure
+2 Drill
+2 Spirit level
+2 Allen key | hex key
+2 Stanley knife | utility knife
+2 Chisel
+2 File
+2 Socket set
+2 Adjustable spanner
+2 Mallet
+2 Wire cutters
+2 Torque wrench
+2 Crowbar
+3 Wire strippers
+3 Multimeter
+3 Pipe wrench
+3 Vice grips | mole grips
+3 Bradawl
+3 Set square
+3 Soldering iron
+3 Plane
+3 Punch | centre punch
+3 Feeler gauge
+3 Vernier calipers | calipers
+3 Tenon saw
+*3 Spokeshave
+
+## Name a type of valve or pump
+topic: Engineering
+1 Ball valve
+1 Gate valve
+1 Centrifugal pump
+1 Check valve | non-return valve
+2 Butterfly valve
+2 Globe valve
+2 Relief valve | safety valve | pressure relief valve
+2 Solenoid valve
+2 Needle valve
+2 Plug valve
+2 Diaphragm valve
+2 Piston pump
+2 Submersible pump
+2 Peristaltic pump
+2 Diaphragm pump
+2 Gear pump
+2 Jet pump
+3 Pinch valve
+3 Isolation valve
+3 Control valve
+3 Thermostatic valve
+3 Screw pump
+3 Vane pump
+3 Turbopump | turbomolecular pump
+3 Vacuum pump
+3 Axial pump
+3 Lobe pump
+3 Canned motor pump
+3 Electromagnetic pump     # pumps liquid metal coolant in sodium-cooled reactors
+3 Reactor coolant pump
+*3 Archimedes screw
+
+## Name a way of testing a material without damaging it (non-destructive testing)
+topic: Engineering
+1 Ultrasonic testing | ultrasound | UT
+1 X-ray | radiography | radiographic testing | RT
+1 Visual inspection | visual testing | VT
+2 Magnetic particle inspection | magnetic particle testing | MPI | MT
+2 Dye penetrant | liquid penetrant | penetrant testing | PT
+2 Eddy current testing | eddy current | ET
+2 Gamma radiography
+2 Thermography | infrared thermography
+2 Acoustic emission
+2 Leak testing
+2 Phased array ultrasonic testing | PAUT
+2 Time of flight diffraction | TOFD
+2 CT scanning | computed tomography
+3 Neutron radiography
+3 Borescope | endoscope
+3 Hardness testing
+3 Laser shearography | shearography
+3 Alternating current field measurement | ACFM
+3 Magnetic flux leakage
+3 Guided wave testing
+3 Holography
+3 Vibration analysis
+3 Digital radiography
+3 Ground penetrating radar
+3 Strain gauges
+3 Dimensional inspection
+3 Electromagnetic acoustic transducer | EMAT
+3 Remote visual inspection
+3 Muon tomography
+*3 Positron annihilation spectroscopy
+
+## Name a part of a car
+topic: Tools
+1 Engine
+1 Wheel | wheels
+1 Steering wheel
+1 Brakes
+1 Tyres | tires
+1 Gearbox
+2 Exhaust
+2 Battery
+2 Windscreen | windshield
+2 Bonnet | hood
+2 Boot | trunk
+2 Radiator
+2 Clutch
+2 Alternator
+2 Headlights
+2 Seatbelt
+2 Airbag
+2 Handbrake
+2 Fuel tank
+2 Spark plug
+3 Catalytic converter     # contains platinum, palladium and rhodium
+3 Crankshaft
+3 Camshaft
+3 Differential
+3 Suspension
+3 Dipstick
+3 Fan belt
+3 Radiator cap
+3 Distributor
+3 Turbocharger | turbo
+3 Wing mirror
+*3 Big end
+
+## Name a part of a building
+topic: Tools
+1 Roof
+1 Wall
+1 Door
+1 Window
+1 Floor
+1 Stairs | staircase
+2 Foundations
+2 Ceiling
+2 Chimney
+2 Basement | cellar
+2 Loft | attic
+2 Lift | elevator
+2 Corridor
+2 Lobby | foyer | reception
+2 Balcony
+2 Gutter
+2 Beam
+2 Column | pillar
+3 Lintel
+3 Joist
+3 Rafter
+3 Soffit
+3 Parapet
+3 Fascia
+3 Damp-proof course
+3 Cavity wall
+3 Eaves
+3 Skirting board
+3 Dado rail
+3 Atrium
+*3 Plenum
+
+## Name a planet, dwarf planet or moon in our Solar System
+topic: Space
+1 Earth
+1 Mars
+1 Jupiter
+1 Saturn
+1 Venus
+1 Mercury
+1 The Moon | Moon
+2 Neptune
+2 Uranus
+2 Pluto
+2 Titan
+2 Europa
+2 Io
+2 Ganymede
+2 Callisto
+2 Phobos
+2 Deimos
+2 Ceres
+2 Enceladus
+2 Triton
+2 Charon
+3 Eris
+3 Makemake
+3 Haumea
+3 Miranda
+3 Titania
+3 Oberon
+3 Mimas
+3 Iapetus
+3 Rhea
+3 Dione
+3 Tethys
+3 Hyperion
+*3 Amalthea
+
+## Name a space mission, telescope or spacecraft
+topic: Space
+1 Apollo 11 | Apollo
+1 Hubble | Hubble Space Telescope
+1 International Space Station | ISS
+1 James Webb Space Telescope | JWST | James Webb
+1 Voyager | Voyager 1 | Voyager 2
+2 Sputnik
+2 Curiosity
+2 Perseverance
+2 Cassini | Cassini-Huygens
+2 New Horizons
+2 Space Shuttle | Challenger | Columbia | Discovery | Atlantis | Endeavour
+2 Rosetta
+2 Artemis | Artemis I | Artemis II
+2 Vostok | Vostok 1
+2 Mir
+2 Juno
+2 Galileo
+2 Kepler
+2 Chandrayaan
+3 Beagle 2
+3 Pioneer 10 | Pioneer 11 | Pioneer
+3 Viking | Viking 1 | Viking 2
+3 Gaia
+3 Spirit
+3 Opportunity
+3 Chang'e
+3 Skylab
+3 Tiangong
+3 Dragonfly
+3 Planck
+3 Mars Pathfinder | Sojourner
+3 Giotto
+*3 SNAP-10A     # the only US nuclear fission reactor flown in space, 1965
+
+## Name a scientist (any field, past or present)
+topic: People
+theme: general
+1 Albert Einstein | Einstein
+1 Isaac Newton | Newton
+1 Marie Curie | Curie
+1 Charles Darwin | Darwin
+1 Stephen Hawking | Hawking
+2 Galileo Galilei | Galileo
+2 Nikola Tesla | Tesla
+2 Ernest Rutherford | Rutherford
+2 Niels Bohr | Bohr
+2 Michael Faraday | Faraday
+2 Rosalind Franklin
+2 Richard Feynman | Feynman
+2 Alan Turing | Turing
+2 James Clerk Maxwell | Maxwell
+2 Louis Pasteur | Pasteur
+2 Alexander Fleming | Fleming
+2 Dmitri Mendeleev | Mendeleev
+2 J. Robert Oppenheimer | Oppenheimer
+2 Enrico Fermi | Fermi
+2 Brian Cox
+2 Carl Sagan
+3 Lise Meitner | Meitner
+3 Ada Lovelace
+3 Gregor Mendel | Mendel
+3 Dorothy Hodgkin
+3 Peter Higgs | Higgs
+3 Jocelyn Bell Burnell
+3 Francis Crick | Crick
+3 James Watson
+3 Johannes Kepler | Kepler
+3 Nicolaus Copernicus | Copernicus
+3 Antoine Lavoisier | Lavoisier
+*3 Chien-Shiung Wu
+
+## Name a gas
+topic: Science
+1 Oxygen
+1 Nitrogen
+1 Hydrogen
+1 Carbon dioxide | CO2
+1 Helium
+1 Methane
+2 Argon
+2 Neon
+2 Radon
+2 Chlorine
+2 Carbon monoxide | CO
+2 Ozone
+2 Ammonia
+2 Steam | water vapour
+2 Propane
+2 Butane
+2 Krypton
+2 Xenon
+2 Fluorine
+3 Nitrous oxide | laughing gas
+3 Sulphur dioxide | sulfur dioxide | SO2
+3 Hydrogen sulphide | hydrogen sulfide | H2S
+3 Nitrogen dioxide | NO2
+3 Ethane
+3 Ethylene | ethene
+3 Acetylene | ethyne
+3 Sulphur hexafluoride | SF6
+3 Uranium hexafluoride | UF6 | hex     # a gas above 56.5 °C, used for enrichment
+3 Tritium
+3 Deuterium
+3 Hydrogen cyanide
+*3 Phosphine
+
+## Name a metal
+topic: Science
+1 Iron
+1 Gold
+1 Silver
+1 Copper
+1 Aluminium | aluminum
+1 Steel
+1 Lead
+2 Zinc
+2 Tin
+2 Uranium
+2 Titanium
+2 Nickel
+2 Platinum
+2 Mercury
+2 Brass
+2 Bronze
+2 Sodium
+2 Magnesium
+2 Lithium
+2 Chromium
+2 Plutonium
+3 Zirconium
+3 Tungsten
+3 Cobalt
+3 Beryllium
+3 Hafnium
+3 Vanadium
+3 Palladium
+3 Osmium
+3 Gallium
+3 Caesium | cesium
+*3 Francium
+
+## Name a country in Europe
+topic: Geography
+theme: general
+1 France
+1 Germany
+1 Spain
+1 Italy
+1 United Kingdom | UK | Britain | Great Britain
+1 Ireland
+2 Portugal
+2 Netherlands | Holland
+2 Belgium
+2 Switzerland
+2 Austria
+2 Poland
+2 Sweden
+2 Norway
+2 Denmark
+2 Finland
+2 Greece
+2 Czechia | Czech Republic
+2 Hungary
+2 Romania
+2 Ukraine
+3 Slovakia
+3 Slovenia
+3 Croatia
+3 Bulgaria
+3 Estonia
+3 Latvia
+3 Lithuania
+3 Luxembourg
+3 Malta
+3 Iceland
+3 Albania
+3 Montenegro
+3 North Macedonia
+3 Moldova
+3 Belarus
+3 Serbia
+3 Bosnia and Herzegovina
+3 Andorra
+3 Monaco
+3 Liechtenstein
+3 Kosovo
+*3 San Marino
+
+## Name a city in the UK
+topic: Geography
+theme: general
+1 London
+1 Manchester
+1 Liverpool
+1 Birmingham
+1 Glasgow
+1 Edinburgh
+1 Cardiff
+1 Belfast
+2 Leeds
+2 Sheffield
+2 Bristol
+2 Newcastle | Newcastle upon Tyne
+2 Nottingham
+2 Leicester
+2 Oxford
+2 Cambridge
+2 York
+2 Aberdeen
+2 Dundee
+2 Swansea
+2 Southampton
+2 Plymouth
+3 Lancaster
+3 Carlisle
+3 Preston
+3 Chester
+3 Bath
+3 Salford
+3 Derby
+3 Coventry
+3 Inverness
+3 Stirling
+3 Perth
+3 Exeter
+3 Norwich
+3 Wolverhampton
+3 Sunderland
+3 Hull | Kingston upon Hull
+3 Wakefield
+3 Lichfield
+3 Ely
+3 Truro
+3 Newry
+3 Armagh
+3 Bangor
+3 St Davids
+*3 Wells
+
+## Name a country in Asia
+topic: Geography
+theme: general
+1 China
+1 Japan
+1 India
+1 South Korea | Korea
+1 Thailand
+2 Vietnam
+2 Indonesia
+2 Malaysia
+2 Singapore
+2 Philippines
+2 Pakistan
+2 Bangladesh
+2 North Korea
+2 Taiwan
+2 Nepal
+2 Sri Lanka
+2 Mongolia
+2 Iran
+2 Iraq
+2 Saudi Arabia
+2 Israel
+2 Kazakhstan
+3 Cambodia
+3 Laos
+3 Myanmar | Burma
+3 Bhutan
+3 Brunei
+3 Maldives
+3 Afghanistan
+3 Uzbekistan
+3 Turkmenistan
+3 Kyrgyzstan
+3 Tajikistan
+3 Jordan
+3 Syria
+3 Lebanon
+3 Yemen
+3 Oman
+3 United Arab Emirates | UAE
+3 Qatar
+3 Kuwait
+3 Bahrain
+3 Armenia
+3 Georgia
+3 Azerbaijan
+*3 Timor-Leste | East Timor
+
+## Name a country in Africa
+topic: Geography
+theme: general
+1 Egypt
+1 South Africa
+1 Nigeria
+1 Kenya
+1 Morocco
+2 Ghana
+2 Ethiopia
+2 Tanzania
+2 Uganda
+2 Algeria
+2 Tunisia
+2 Libya
+2 Zimbabwe
+2 Zambia
+2 Namibia
+2 Botswana
+2 Senegal
+2 Sudan
+2 Democratic Republic of the Congo | DRC | DR Congo
+2 Madagascar
+2 Somalia
+2 Rwanda
+3 Niger     # a major uranium producer
+3 Mali
+3 Chad
+3 Angola
+3 Mozambique
+3 Malawi
+3 Cameroon
+3 Ivory Coast | Côte d'Ivoire
+3 Burkina Faso
+3 Sierra Leone
+3 Liberia
+3 Guinea
+3 Gabon
+3 Eritrea
+3 Djibouti
+3 Lesotho
+3 Eswatini | Swaziland
+3 Benin
+3 Togo
+3 Mauritania
+3 Gambia | The Gambia
+3 South Sudan
+3 Burundi
+3 Republic of the Congo | Congo-Brazzaville
+3 Central African Republic
+3 Equatorial Guinea
+3 Cape Verde | Cabo Verde
+3 Mauritius
+3 Seychelles
+3 Comoros
+3 Guinea-Bissau
+*3 São Tomé and Príncipe | Sao Tome and Principe
+
+## Name a capital city
+topic: Geography
+theme: general
+1 London
+1 Paris
+1 Berlin
+1 Madrid
+1 Rome
+1 Washington | Washington DC
+1 Tokyo
+2 Moscow
+2 Beijing
+2 Dublin
+2 Edinburgh
+2 Cardiff
+2 Belfast
+2 Ottawa
+2 Canberra
+2 Vienna
+2 Brussels
+2 Amsterdam
+2 Lisbon
+2 Athens
+2 Stockholm
+2 Oslo
+2 Copenhagen
+2 Helsinki
+2 Warsaw
+2 Prague
+2 Budapest
+2 New Delhi | Delhi
+2 Seoul
+2 Cairo
+2 Buenos Aires
+3 Wellington
+3 Bern
+3 Ljubljana
+3 Bratislava
+3 Vilnius
+3 Riga
+3 Tallinn
+3 Reykjavik
+3 Valletta
+3 Nairobi
+3 Abuja
+3 Pretoria
+3 Brasília | Brasilia
+3 Santiago
+3 Lima
+3 Bogotá | Bogota
+3 Hanoi
+3 Bangkok
+3 Jakarta
+3 Manila
+3 Kuala Lumpur
+3 Tehran
+3 Ankara
+3 Astana
+3 Ulaanbaatar
+3 Kyiv | Kiev
+3 Minsk
+3 Tbilisi
+*3 Ouagadougou
+
+## Name an English county
+topic: Geography
+theme: general
+1 Cumbria     # home of Sellafield
+1 Lancashire
+1 Yorkshire | North Yorkshire | West Yorkshire | South Yorkshire | East Riding of Yorkshire
+1 Kent
+1 Devon
+1 Cornwall
+2 Somerset     # home of Hinkley Point
+2 Suffolk     # home of Sizewell
+2 Essex
+2 Norfolk
+2 Cheshire
+2 Merseyside
+2 Greater Manchester
+2 Oxfordshire
+2 Berkshire
+2 Hampshire
+2 Dorset
+2 Surrey
+2 Sussex | East Sussex | West Sussex
+2 Northumberland
+2 Durham | County Durham
+2 Derbyshire
+2 Nottinghamshire
+2 Lincolnshire
+2 Gloucestershire
+2 Wiltshire
+3 Shropshire
+3 Staffordshire
+3 Herefordshire
+3 Worcestershire
+3 Warwickshire
+3 Leicestershire
+3 Northamptonshire
+3 Cambridgeshire
+3 Bedfordshire
+3 Hertfordshire
+3 Buckinghamshire
+3 Tyne and Wear
+3 West Midlands
+3 Isle of Wight
+3 Rutland
+*3 City of London
+
+## Name a river in the UK
+topic: Geography
+theme: general
+1 Thames
+1 Severn
+1 Mersey
+1 Tyne
+1 Trent
+2 Clyde
+2 Tay
+2 Dee
+2 Wye
+2 Avon
+2 Ouse
+2 Tees
+2 Wear
+2 Humber
+2 Forth
+2 Spey
+2 Tweed
+2 Exe
+2 Cam
+3 Irwell
+3 Ribble
+3 Lune
+3 Eden
+3 Derwent
+3 Aire
+3 Calder
+3 Don
+3 Usk
+3 Taff
+3 Towy | Tywi
+3 Lagan
+3 Bann
+3 Medway
+3 Nene
+3 Great Ouse
+3 Tamar
+3 Dart
+*3 Ehen     # flows past Sellafield
+
+## Name a character from The Simpsons
+topic: Film and TV
+theme: general
+1 Homer Simpson | Homer     # safety inspector at the Springfield Nuclear Power Plant
+1 Bart Simpson | Bart
+1 Marge Simpson | Marge
+1 Lisa Simpson | Lisa
+1 Maggie Simpson | Maggie
+1 Mr Burns | Montgomery Burns | Monty Burns
+2 Ned Flanders | Flanders
+2 Smithers | Waylon Smithers
+2 Moe | Moe Szyslak
+2 Krusty the Clown | Krusty
+2 Apu | Apu Nahasapeemapetilon
+2 Chief Wiggum | Clancy Wiggum
+2 Ralph Wiggum | Ralph
+2 Milhouse | Milhouse Van Houten
+2 Barney Gumble | Barney
+2 Lenny | Lenny Leonard
+2 Carl | Carl Carlson
+2 Principal Skinner | Seymour Skinner | Skinner
+2 Sideshow Bob
+2 Grampa Simpson | Abe Simpson | Grandpa
+2 Nelson Muntz | Nelson
+2 Patty and Selma | Patty | Selma
+3 Comic Book Guy
+3 Groundskeeper Willie | Willie
+3 Edna Krabappel | Mrs Krabappel
+3 Dr Hibbert | Julius Hibbert
+3 Dr Nick | Dr Nick Riviera
+3 Otto Mann | Otto
+3 Professor Frink | Frink
+3 Troy McClure
+3 Lionel Hutz
+3 Mayor Quimby | Quimby
+3 Kang and Kodos | Kang | Kodos
+3 Itchy and Scratchy | Itchy | Scratchy
+3 Fat Tony
+3 Kent Brockman
+3 Hans Moleman
+*3 Blinky     # the three-eyed fish from the river by the power plant
+
+## Name a superhero or supervillain
+topic: Film and TV
+theme: general
+1 Spider-Man | Spiderman     # bitten by a radioactive spider
+1 Batman
+1 Superman
+1 Hulk | The Incredible Hulk     # gamma radiation
+1 Iron Man
+1 Wonder Woman
+2 Captain America
+2 Thor
+2 Black Widow
+2 Wolverine
+2 Captain Marvel
+2 Black Panther
+2 Joker | The Joker
+2 Thanos
+2 Magneto
+2 Doctor Strange
+2 The Flash | Flash
+2 Aquaman
+2 Green Lantern
+2 Deadpool
+2 Catwoman
+2 Lex Luthor
+2 Venom
+3 Doctor Manhattan | Dr Manhattan     # Watchmen; an intrinsic field accident
+3 Daredevil     # blinded by radioactive waste
+3 Firestorm     # a nuclear-powered hero
+3 Radioactive Man     # Bart's favourite comic
+3 Captain Atom
+3 The Fantastic Four | Mister Fantastic | Invisible Woman | Human Torch | The Thing     # cosmic rays
+3 Godzilla
+3 Doctor Octopus | Doc Ock
+3 Silver Surfer
+3 Ant-Man
+3 Hawkeye
+3 Storm
+*3 Atom Ant
+
+## Name a James Bond film
+topic: Film and TV
+theme: general
+1 Goldfinger
+1 Casino Royale
+1 Skyfall
+1 Dr. No | Dr No
+1 GoldenEye
+2 From Russia with Love
+2 Thunderball     # stolen nuclear bombs
+2 You Only Live Twice
+2 On Her Majesty's Secret Service
+2 Diamonds Are Forever
+2 Live and Let Die
+2 The Man with the Golden Gun
+2 The Spy Who Loved Me     # stolen nuclear submarines
+2 Moonraker
+2 For Your Eyes Only
+2 Octopussy     # a nuclear bomb at an air base
+2 A View to a Kill
+2 The Living Daylights
+2 Licence to Kill
+2 Tomorrow Never Dies
+2 The World Is Not Enough     # Christmas Jones, nuclear physicist
+2 Die Another Day
+2 Quantum of Solace
+2 Spectre
+2 No Time to Die
+3 Never Say Never Again
+*3 Casino Royale (1967)
+
+## Name a Pixar or Disney animated film
+topic: Film and TV
+theme: general
+1 Toy Story
+1 Frozen
+1 The Lion King
+1 Finding Nemo
+1 Monsters, Inc. | Monsters Inc
+2 The Incredibles
+2 Up
+2 WALL-E
+2 Inside Out
+2 Cars
+2 Coco
+2 Ratatouille
+2 Moana
+2 Encanto
+2 Aladdin
+2 Beauty and the Beast
+2 The Little Mermaid
+2 Cinderella
+2 Snow White and the Seven Dwarfs | Snow White
+2 Tangled
+2 Zootopia | Zootropolis
+2 Bambi
+2 Dumbo
+2 Pinocchio
+2 Fantasia
+3 Big Hero 6
+3 Wreck-It Ralph
+3 Lilo & Stitch | Lilo and Stitch
+3 Brave
+3 Soul
+3 Luca
+3 Turning Red
+3 Elemental
+3 Onward
+3 A Bug's Life
+3 The Jungle Book
+3 Mulan
+3 Pocahontas
+3 Hercules
+3 Tarzan
+3 Bolt
+3 Sleeping Beauty
+3 101 Dalmatians
+3 The Aristocats
+3 Robin Hood
+*3 The Black Cauldron
+
+## Name a board game or card game
+topic: Games
+theme: general
+1 Monopoly
+1 Chess
+1 Scrabble
+1 Cluedo | Clue
+1 Poker
+1 Snap
+2 Risk
+2 Trivial Pursuit
+2 Draughts | checkers
+2 Backgammon
+2 Bridge
+2 Uno
+2 Snakes and Ladders
+2 Ludo
+2 Connect 4 | Connect Four
+2 Battleship | Battleships
+2 Catan | Settlers of Catan
+2 Ticket to Ride
+2 Go
+2 Rummy
+2 Blackjack
+2 Solitaire | patience
+3 Pandemic
+3 Carcassonne
+3 Dominion
+3 Mahjong
+3 Cribbage
+3 Whist
+3 Canasta
+3 Articulate
+3 Pictionary
+3 Guess Who? | Guess Who
+3 Operation
+3 Mouse Trap
+3 Codenames
+3 Twilight Struggle     # a Cold War game with nuclear war as a losing condition
+*3 Power Grid     # build power stations, including nuclear
+
+## Name a sport played at the Olympics
+topic: Culture
+theme: general
+1 Athletics | running | track and field
+1 Swimming
+1 Football | soccer
+1 Gymnastics
+1 Cycling
+1 Rowing
+1 Boxing
+2 Tennis
+2 Hockey | field hockey
+2 Basketball
+2 Volleyball
+2 Sailing
+2 Diving
+2 Fencing
+2 Judo
+2 Taekwondo
+2 Archery
+2 Equestrian | showjumping | dressage
+2 Weightlifting
+2 Wrestling
+2 Triathlon
+2 Canoeing | kayaking
+2 Shooting
+2 Handball
+2 Table tennis
+2 Badminton
+2 Golf
+2 Rugby sevens | rugby
+3 Water polo
+3 Modern pentathlon
+3 Skateboarding
+3 Surfing
+3 Sport climbing | climbing
+3 Breaking | breakdancing
+3 BMX
+3 Synchronised swimming | artistic swimming
+3 Trampoline
+3 Skiing | alpine skiing
+3 Curling
+3 Bobsleigh
+3 Luge
+3 Skeleton
+3 Biathlon
+3 Ice hockey
+3 Figure skating
+3 Snowboarding
+*3 Nordic combined
+
+## Name a UK prime minister
+topic: History
+theme: general
+1 Winston Churchill | Churchill
+1 Margaret Thatcher | Thatcher
+1 Tony Blair | Blair
+1 Boris Johnson
+1 Keir Starmer | Starmer
+2 Clement Attlee | Attlee     # his government began Britain's bomb programme
+2 Harold Wilson | Wilson
+2 Gordon Brown | Brown
+2 David Cameron | Cameron
+2 Theresa May | May
+2 Rishi Sunak | Sunak
+2 Liz Truss | Truss
+2 John Major | Major
+2 Edward Heath | Ted Heath | Heath
+2 James Callaghan | Callaghan
+2 Harold Macmillan | Macmillan
+2 Anthony Eden | Eden     # prime minister when Calder Hall opened in 1956
+2 Neville Chamberlain | Chamberlain
+2 Robert Walpole | Walpole
+2 William Pitt | Pitt the Younger | Pitt the Elder
+2 Benjamin Disraeli | Disraeli
+2 William Gladstone | Gladstone
+3 Alec Douglas-Home | Douglas-Home
+3 Stanley Baldwin | Baldwin
+3 Ramsay MacDonald | MacDonald
+3 David Lloyd George | Lloyd George
+3 H. H. Asquith | Asquith
+3 Arthur Balfour | Balfour
+3 Henry Campbell-Bannerman | Campbell-Bannerman
+3 Lord Salisbury | Salisbury
+3 Lord Palmerston | Palmerston
+3 Robert Peel | Peel
+3 Duke of Wellington | Wellington
+3 Bonar Law
+3 Lord Liverpool
+*3 Spencer Perceval | Perceval     # the only British prime minister to be assassinated
+
+## Name a US president
+topic: History
+theme: general
+1 George Washington | Washington
+1 Abraham Lincoln | Lincoln
+1 Barack Obama | Obama
+1 Donald Trump | Trump
+1 Joe Biden | Biden
+1 John F. Kennedy | JFK | Kennedy
+2 Franklin D. Roosevelt | FDR | Roosevelt
+2 Harry S. Truman | Truman     # ordered the atomic bombings of Japan
+2 Dwight D. Eisenhower | Eisenhower | Ike     # Atoms for Peace
+2 Richard Nixon | Nixon
+2 Ronald Reagan | Reagan
+2 Jimmy Carter | Carter     # trained as a nuclear engineer in the US Navy
+2 Bill Clinton | Clinton
+2 George W. Bush | George Bush | Bush
+2 George H. W. Bush
+2 Thomas Jefferson | Jefferson
+2 Theodore Roosevelt | Teddy Roosevelt
+2 Lyndon B. Johnson | LBJ
+2 Gerald Ford | Ford
+3 John Adams
+3 James Madison | Madison
+3 James Monroe | Monroe
+3 Andrew Jackson | Jackson
+3 Ulysses S. Grant | Grant
+3 Woodrow Wilson
+3 Herbert Hoover | Hoover
+3 Calvin Coolidge | Coolidge
+3 Warren G. Harding | Harding
+3 William McKinley | McKinley
+3 Grover Cleveland | Cleveland
+3 John Quincy Adams
+3 Martin Van Buren | Van Buren
+3 William Howard Taft | Taft
+*3 William Henry Harrison | Harrison
+
+## Name a king or queen of England or the UK
+topic: History
+theme: general
+1 Elizabeth II | Queen Elizabeth II     # opened Calder Hall in 1956
+1 Henry VIII
+1 Victoria | Queen Victoria
+1 Charles III | King Charles
+1 Elizabeth I
+2 George VI
+2 Edward VIII
+2 George V
+2 Edward VII
+2 William the Conqueror | William I
+2 Richard III
+2 Richard the Lionheart | Richard I
+2 Mary I | Bloody Mary
+2 Anne | Queen Anne
+2 George III
+2 Charles I
+2 Charles II
+2 James I
+2 Edward VI
+2 Henry V
+2 King John | John
+3 Alfred the Great
+3 Æthelred the Unready | Ethelred
+3 Harold II | Harold Godwinson
+3 Edward the Confessor
+3 Canute | Cnut
+3 William II | William Rufus
+3 Henry I
+3 Stephen
+3 Matilda
+3 Henry II
+3 Henry III
+3 Edward I
+3 Edward II
+3 Edward III
+3 Richard II
+3 Henry IV
+3 Henry VI
+3 Edward IV
+3 Edward V
+3 Henry VII
+3 James II
+3 William III | William of Orange
+3 Mary II
+3 George I
+3 George II
+3 George IV
+3 William IV
+*3 Lady Jane Grey
+
+## Name an event, term or person from the Cold War
+topic: History
+theme: general
+1 Cuban Missile Crisis
+1 Berlin Wall
+1 Iron Curtain
+1 Space Race
+1 Nuclear arms race | arms race
+2 Mutually assured destruction | MAD
+2 Korean War
+2 Vietnam War
+2 Berlin Airlift
+2 NATO
+2 Warsaw Pact
+2 Sputnik
+2 Bay of Pigs
+2 Détente | detente
+2 Perestroika
+2 Glasnost
+2 Mikhail Gorbachev | Gorbachev
+2 Nikita Khrushchev | Khrushchev
+2 Joseph Stalin | Stalin
+2 Checkpoint Charlie
+2 McCarthyism | Red Scare
+2 Star Wars | Strategic Defense Initiative | SDI
+2 Fall of the Berlin Wall
+2 Protect and Survive
+3 Able Archer 83 | Able Archer
+3 Stanislav Petrov     # judged a 1983 Soviet missile warning a false alarm
+3 Vasily Arkhipov
+3 Prague Spring
+3 Hungarian Revolution
+3 Marshall Plan
+3 Truman Doctrine
+3 SALT | SALT I | SALT II
+3 Star Fish Prime | Starfish Prime
+3 Greenham Common
+3 Four-minute warning
+3 Tsar Bomba
+3 Cambridge Five | Kim Philby | Burgess and Maclean
+3 Klaus Fuchs
+*3 Operation Gladio
+
+## Name a British invention or discovery
+topic: History
+theme: general
+1 Telephone     # Alexander Graham Bell, born in Edinburgh
+1 World Wide Web | the web
+1 Television | TV
+1 Steam engine
+1 Penicillin
+1 Jet engine
+2 Electron
+2 Neutron
+2 DNA structure | double helix
+2 Hovercraft
+2 Computer | Colossus | difference engine
+2 Tarmac
+2 Radar
+2 Telegraph
+2 Light bulb
+2 Cat's eyes
+2 Vaccination | smallpox vaccine
+2 Railway | locomotive | Rocket
+2 Thermos | vacuum flask
+2 Lawnmower
+2 Bicycle | pneumatic tyre
+2 Hypodermic syringe
+3 Splitting the atom | Cockcroft-Walton
+3 CT scanner | computed tomography
+3 IVF | in vitro fertilisation
+3 Graphene
+3 Magnetron
+3 Electric motor
+3 Seed drill
+3 Spinning jenny
+3 Portland cement
+3 Stainless steel
+3 Carbon fibre
+3 Chocolate bar
+3 Postage stamp | Penny Black
+3 Fingerprinting
+3 ARM chip
+*3 Hydrogen | discovery of hydrogen     # identified by Henry Cavendish in 1766
+
+## Name a famous engineer or inventor
+topic: People
+theme: general
+1 Isambard Kingdom Brunel | Brunel
+1 Thomas Edison | Edison
+1 Nikola Tesla | Tesla
+1 James Watt | Watt
+1 Leonardo da Vinci | Leonardo
+1 Alexander Graham Bell | Bell
+2 George Stephenson | Stephenson
+2 Robert Stephenson
+2 Thomas Telford | Telford
+2 James Dyson | Dyson
+2 Frank Whittle | Whittle
+2 Barnes Wallis | Wallis
+2 Henry Ford | Ford
+2 Wright brothers | Orville Wright | Wilbur Wright
+2 Tim Berners-Lee | Berners-Lee
+2 Charles Babbage | Babbage
+2 John Logie Baird | Baird
+2 Guglielmo Marconi | Marconi
+2 Karl Benz | Benz
+2 Rudolf Diesel | Diesel
+2 Elon Musk | Musk
+2 Steve Jobs
+2 Archimedes
+3 Hinton | Christopher Hinton     # led the building of Calder Hall
+3 Rolls and Royce | Henry Royce | Charles Rolls
+3 Joseph Bazalgette | Bazalgette
+3 Ove Arup | Arup
+3 John Smeaton | Smeaton
+3 Richard Trevithick | Trevithick
+3 Charles Parsons | Parsons     # invented the steam turbine
+3 Hedy Lamarr
+3 Grace Hopper
+3 Tommy Flowers
+3 Thomas Newcomen | Newcomen
+3 Gustave Eiffel | Eiffel
+3 Hyman Rickover | Rickover     # father of the nuclear navy
+3 Michael Faraday | Faraday
+3 Alan Turing | Turing
+*3 Emily Roebling     # oversaw the building of the Brooklyn Bridge
+
+## Name a word ending in "-tron"
+topic: Words
+theme: general
+1 Electron
+1 Neutron
+1 Positron
+1 Cyclotron
+2 Synchrotron
+2 Magnetron
+2 Matron
+2 Patron
+2 Citron
+2 Tron
+2 Megatron
+2 Betatron
+2 Tevatron
+2 Klystron
+2 Mellotron
+3 Cosmotron
+3 Bevatron
+3 Plastron
+3 Natron
+3 Dynatron
+3 Phytotron
+3 Ignitron
+3 Thyratron
+3 Calutron     # separated uranium isotopes for the Manhattan Project
+3 Microtron
+3 Gyrotron     # heats fusion plasmas
+3 Perceptron
+3 Negatron     # an old name for the electron
+3 Mesotron     # an old name for the muon
+3 Nucleotron
+*3 Pelletron
+
+## Name a word ending in "-ium" that isn't a chemical element
+topic: Words
+theme: general
+1 Stadium
+1 Aquarium
+1 Medium
+1 Podium
+1 Premium
+2 Auditorium
+2 Gymnasium
+2 Millennium
+2 Planetarium
+2 Consortium
+2 Condominium
+2 Opium
+2 Delirium
+2 Equilibrium
+2 Crematorium
+2 Moratorium
+2 Sanatorium
+2 Emporium
+2 Compendium
+3 Pandemonium
+3 Geranium
+3 Cranium
+3 Tedium
+3 Odium
+3 Atrium
+3 Symposium
+3 Terrarium
+3 Vivarium
+3 Solarium
+3 Herbarium
+3 Sensorium
+3 Harmonium
+3 Pericardium
+3 Myocardium
+3 Mycelium
+3 Opprobrium
+3 Encomium
+3 Honorarium
+*3 Natatorium
+
+## Name a word beginning with "micro"
+topic: Words
+theme: general
+1 Microwave
+1 Microphone
+1 Microscope
+1 Microsoft
+1 Microchip
+2 Microbe
+2 Microorganism
+2 Microbiology
+2 Microclimate
+2 Microcosm
+2 Microfibre
+2 Microfilm
+2 Micrometre | micron
+2 Microprocessor
+2 Microplastics
+2 Microgram
+2 Microsecond
+2 Microsievert
+2 Micromanage
+2 Microbrewery
+2 Microcontroller
+2 Microeconomics
+2 Microlight
+3 Microfiche
+3 Microdosing
+3 Microgravity
+3 Microreactor     # a very small nuclear reactor, a few megawatts
+3 Microtome
+3 Microwatt
+3 Microbiome
+3 Micrograph
+3 Microsurgery
+3 Microelectronics
+3 Microfinance
+3 Microbead
+3 Microcephaly
+*3 Microtron
+
+## Name a food rich in potassium (and so naturally a little radioactive, from potassium-40)
+topic: Food
+theme: general
+1 Banana | bananas
+1 Potato | potatoes
+1 Brazil nuts | Brazil nut     # also high in radium
+1 Avocado
+1 Spinach
+2 Beans | kidney beans | baked beans
+2 Lentils
+2 Sweet potato
+2 Tomatoes | tomato
+2 Oranges | orange | orange juice
+2 Dried apricots | apricots
+2 Raisins
+2 Carrots | carrot
+2 Coconut water | coconut
+2 Salmon
+2 Yoghurt | yogurt
+2 Milk
+2 Mushrooms
+2 Broccoli
+2 Peanuts | peanut butter
+2 Chickpeas
+3 Lima beans | butter beans
+3 Beetroot | beet greens
+3 Swiss chard | chard
+3 Dates
+3 Prunes
+3 Pumpkin seeds
+3 Pistachios
+3 Dark chocolate | cocoa
+3 Coffee
+3 Figs
+3 Kale
+3 Edamame | soya beans
+3 Parsnips
+3 Low-sodium salt | salt substitute | LoSalt     # potassium chloride
+*3 Seaweed | kelp
+
+## Name an animal that has been seen in the Chernobyl exclusion zone
+topic: Nature
+theme: general
+1 Wolf | wolves
+1 Dog | dogs | stray dogs
+1 Wild horse | Przewalski's horse | horses
+1 Wild boar | boar
+1 Deer | roe deer | red deer
+2 Elk | moose
+2 Brown bear | bear
+2 Lynx
+2 Bison | European bison
+2 Fox | red fox
+2 Beaver
+2 Otter
+2 Badger
+2 Raccoon dog
+2 Hare
+2 Frog | tree frog | Eastern tree frog
+2 White-tailed eagle | eagle
+2 Stork | black stork | white stork
+2 Owl | eagle owl
+2 Bat | bats
+2 Cat | cats
+3 Catfish | giant catfish     # in the reactor cooling pond
+3 Vole | bank vole
+3 Mouse | mice
+3 Swallow | barn swallow
+3 Great tit
+3 Crane
+3 Golden eagle
+3 Pine marten
+3 Weasel
+3 Mink
+3 Snakes | adder | grass snake
+3 Lizards
+3 Bees | bumblebees
+3 Spiders
+*3 Black fungus | Cladosporium sphaerospermum | radiotrophic fungus     # not an animal, but it grows on the reactor walls
+
+## Name a dog breed
+topic: Nature
+theme: general
+1 Labrador | Labrador retriever
+1 German shepherd | Alsatian
+1 Golden retriever
+1 Poodle
+1 Bulldog | French bulldog
+1 Beagle
+2 Border collie | collie
+2 Cocker spaniel | spaniel
+2 Springer spaniel
+2 Dachshund | sausage dog
+2 Chihuahua
+2 Pug
+2 Boxer
+2 Rottweiler
+2 Husky | Siberian husky
+2 Jack Russell
+2 Staffordshire bull terrier | Staffie
+2 Yorkshire terrier | Yorkie
+2 Great Dane
+2 Dalmatian
+2 Greyhound
+2 Whippet
+2 Shih Tzu
+3 Corgi
+3 Dobermann | Doberman
+3 Cavalier King Charles spaniel
+3 West Highland terrier | Westie
+3 Bichon frise
+3 Basset hound
+3 Bloodhound
+3 Saint Bernard | St Bernard
+3 Newfoundland
+3 Akita
+3 Shiba Inu
+3 Samoyed
+3 Weimaraner
+3 Vizsla
+3 Irish wolfhound
+3 Bernese mountain dog
+3 Lurcher
+3 Cockapoo
+3 Labradoodle
+*3 Xoloitzcuintli
+
+## Name a bird found in the UK
+topic: Nature
+theme: general
+1 Robin
+1 Blackbird
+1 Pigeon | woodpigeon
+1 Sparrow | house sparrow
+1 Seagull | gull | herring gull
+1 Crow | carrion crow
+2 Blue tit
+2 Great tit
+2 Magpie
+2 Starling
+2 Wren
+2 Chaffinch
+2 Goldfinch
+2 Swan | mute swan
+2 Mallard | duck
+2 Heron | grey heron
+2 Owl | barn owl | tawny owl
+2 Kestrel
+2 Buzzard
+2 Red kite
+2 Puffin
+2 Swallow
+2 Thrush | song thrush
+2 Jackdaw
+2 Rook
+2 Jay
+3 Kingfisher
+3 Nuthatch
+3 Treecreeper
+3 Goldcrest
+3 Bullfinch
+3 Greenfinch
+3 Long-tailed tit
+3 Dunnock
+3 Wagtail | pied wagtail
+3 Cormorant
+3 Oystercatcher
+3 Curlew
+3 Lapwing
+3 Golden eagle
+3 Osprey
+3 Peregrine falcon | peregrine
+3 Sparrowhawk
+3 Nightingale
+3 Cuckoo
+3 Skylark
+3 Gannet
+3 Avocet
+*3 Capercaillie
+
+## Name a fruit
+topic: Food
+theme: general
+1 Apple
+1 Banana
+1 Orange
+1 Strawberry
+1 Grape | grapes
+1 Pear
+2 Mango
+2 Pineapple
+2 Watermelon
+2 Melon
+2 Cherry
+2 Peach
+2 Plum
+2 Kiwi | kiwi fruit
+2 Lemon
+2 Lime
+2 Raspberry
+2 Blueberry
+2 Blackberry
+2 Grapefruit
+2 Apricot
+2 Nectarine
+2 Pomegranate
+2 Coconut
+2 Tomato
+2 Avocado
+3 Papaya
+3 Passion fruit
+3 Lychee
+3 Fig
+3 Date
+3 Guava
+3 Gooseberry
+3 Redcurrant
+3 Blackcurrant
+3 Cranberry
+3 Damson
+3 Quince
+3 Persimmon | sharon fruit
+3 Star fruit | carambola
+3 Dragon fruit
+3 Durian
+3 Jackfruit
+3 Rambutan
+3 Kumquat
+3 Satsuma | clementine | mandarin
+3 Elderberry
+*3 Medlar
+
+## Name a biscuit
+topic: Food
+theme: general
+1 Digestive | chocolate digestive
+1 Custard cream
+1 Bourbon
+1 Rich tea
+1 Hobnob | Hobnobs
+1 Jammie Dodger
+2 Shortbread
+2 Ginger nut
+2 Oreo
+2 Chocolate chip cookie | cookie
+2 Jaffa Cake     # legally a cake
+2 Party Ring
+2 Pink wafer | wafer
+2 Fig roll
+2 Malted milk
+2 Nice
+2 Garibaldi
+2 Viennese whirl
+2 Penguin
+2 KitKat
+2 Club
+2 Breakaway
+2 Lotus Biscoff | Biscoff
+3 Lincoln
+3 Fox's Crunch Cream | Crunch Cream
+3 Tunnock's caramel wafer | Tunnock's
+3 Tunnock's teacake | teacake
+3 Taxi
+3 Blue Riband
+3 Gypsy cream
+3 Abbey crunch
+3 Shortcake
+3 Bath Oliver
+3 Cornish wafer
+3 Iced gem | iced gems
+3 Mint Viscount | Viscount
+3 Empire biscuit
+3 Florentine
+3 Amaretti
+3 Lebkuchen
+3 Macaroon
+*3 Arrowroot
+
+## Name a household appliance
+topic: Home
+theme: general
+1 Fridge | refrigerator
+1 Washing machine
+1 Kettle
+1 Toaster
+1 Microwave
+1 Oven | cooker
+1 Dishwasher
+2 Freezer
+2 Tumble dryer | dryer
+2 Vacuum cleaner | hoover | vacuum
+2 Iron
+2 Hairdryer | hair dryer
+2 Television | TV
+2 Air fryer
+2 Slow cooker
+2 Blender
+2 Food processor
+2 Coffee machine
+2 Electric heater | fan heater
+2 Dehumidifier
+2 Fan
+3 Smoke alarm     # many contain a tiny americium-241 source
+3 Extractor fan | cooker hood
+3 Bread maker
+3 Sandwich toaster | toastie maker
+3 Juicer
+3 Stand mixer
+3 Electric toothbrush
+3 Hair straighteners
+3 Air purifier
+3 Water softener
+3 Induction hob
+3 Electric blanket
+3 Immersion heater
+3 Trouser press
+3 Chest freezer
+3 Wine cooler
+*3 Soda stream | SodaStream
+
+## Name something that runs on a battery
+topic: Home
+theme: general
+1 Phone | mobile phone | smartphone
+1 Laptop
+1 Torch | flashlight
+1 Remote control | TV remote
+1 Electric car | EV
+1 Watch
+2 Smoke alarm
+2 Tablet | iPad
+2 Headphones | earbuds
+2 Calculator
+2 Electric toothbrush
+2 Camera
+2 Drone
+2 E-bike | electric bike
+2 Electric scooter | e-scooter
+2 Hearing aid
+2 Pacemaker
+2 Toy car | toys
+2 Game controller | controller
+2 Cordless drill | power tool
+2 Doorbell | video doorbell
+3 Defibrillator | AED
+3 Dosimeter | electronic personal dosimeter
+3 Geiger counter
+3 Car key fob | key fob
+3 Kitchen scales | scales
+3 Thermometer
+3 Insulin pump
+3 Wheelchair | mobility scooter
+3 Robot vacuum | Roomba
+3 Vape | e-cigarette
+3 Fitness tracker | Fitbit
+3 Bike light
+3 Submarine     # conventional submarines run on batteries underwater
+*3 Mars rover     # Curiosity and Perseverance charge their batteries from a plutonium-238 generator
+
+## Name a type of shop you'd find on a British high street
+topic: Out and about
+theme: general
+1 Supermarket
+1 Chemist | pharmacy
+1 Bakery | baker
+1 Butcher
+1 Newsagent
+1 Coffee shop | café | cafe
+2 Bank
+2 Charity shop
+2 Post office
+2 Hairdresser | barber
+2 Bookshop
+2 Greengrocer
+2 Florist
+2 Opticians
+2 Shoe shop
+2 Clothes shop
+2 Pub
+2 Estate agent
+2 Jeweller
+2 Takeaway | chip shop | fish and chip shop
+2 Phone shop
+3 Bookmaker | bookies
+3 Pound shop
+3 Travel agent
+3 Dry cleaner
+3 Hardware shop | ironmonger
+3 Key cutter | cobbler
+3 Nail bar
+3 Tattoo parlour
+3 Vape shop
+3 Off-licence
+3 Launderette
+3 Pawnbroker
+3 Fishmonger
+3 Toy shop
+3 Card shop
+3 Pet shop
+*3 Haberdashery
+
+## Name a company in the FTSE 100
+topic: Business
+1 BP
+1 Shell
+1 Rolls-Royce     # makes reactors for Royal Navy submarines and designs an SMR
+1 HSBC
+1 Tesco
+1 Barclays
+2 BAE Systems     # builds the Royal Navy's nuclear submarines
+2 Unilever
+2 AstraZeneca
+2 GSK | GlaxoSmithKline
+2 Vodafone
+2 BT | BT Group
+2 Lloyds | Lloyds Banking Group
+2 NatWest
+2 Diageo
+2 Rio Tinto
+2 Centrica
+2 National Grid
+2 SSE
+2 Sainsbury's | J Sainsbury
+2 Marks & Spencer | M&S
+2 Next
+2 Aviva
+2 Legal & General
+2 Prudential
+2 Glencore
+2 Anglo American
+2 British American Tobacco | BAT
+2 Reckitt
+2 Burberry
+3 RELX
+3 London Stock Exchange Group | LSEG
+3 Compass Group
+3 Experian
+3 Haleon
+3 Severn Trent
+3 United Utilities
+3 Whitbread
+3 Rightmove
+3 Auto Trader
+3 Admiral
+3 Smiths Group
+3 IMI
+3 Halma
+3 Spirax | Spirax-Sarco
+3 Rentokil
+3 Kingfisher
+3 Ashtead
+3 Croda
+*3 Weir Group | Weir
+
+## Name a UK newspaper or news website (past or present)
+topic: Media
+theme: general
+1 The Times | Times
+1 The Guardian | Guardian
+1 Daily Mail | Mail
+1 The Sun | Sun
+1 BBC News | BBC
+1 The Telegraph | Daily Telegraph | Telegraph
+2 The Independent | Independent
+2 Financial Times | FT
+2 Daily Mirror | Mirror
+2 Daily Express | Express
+2 The Observer | Observer
+2 Evening Standard
+2 Metro
+2 The i | i paper
+2 Daily Star | Star
+2 Sunday Times
+2 Mail on Sunday
+2 Liverpool Echo | Echo
+2 Manchester Evening News | MEN
+2 The Scotsman | Scotsman
+2 Sky News
+3 The Herald | Glasgow Herald
+3 Daily Record
+3 Western Mail
+3 Belfast Telegraph
+3 Yorkshire Post
+3 The Economist | Economist
+3 New Statesman
+3 The Spectator | Spectator
+3 Private Eye
+3 News of the World
+3 Today
+3 Daily Worker | Morning Star
+3 The Northern Echo | Northern Echo
+3 Whitehaven News     # the local paper for Sellafield
+3 Nuclear Engineering International | NEI
+*3 Cumberland News
+
+## Name a car manufacturer
+topic: Out and about
+theme: general
+1 Ford
+1 Toyota
+1 Volkswagen | VW
+1 BMW
+1 Mercedes | Mercedes-Benz
+1 Tesla
+2 Audi
+2 Honda
+2 Nissan
+2 Vauxhall
+2 Peugeot
+2 Renault
+2 Fiat
+2 Kia
+2 Hyundai
+2 Volvo
+2 Jaguar
+2 Land Rover
+2 Mini
+2 Ferrari
+2 Porsche
+2 Lamborghini
+2 Rolls-Royce
+2 Bentley
+2 Aston Martin
+2 Skoda
+2 Seat
+2 Citroën | Citroen
+2 Mazda
+2 Subaru
+2 Suzuki
+3 McLaren
+3 Lotus
+3 Morgan
+3 Alfa Romeo
+3 Maserati
+3 Bugatti
+3 Lexus
+3 Mitsubishi
+3 Dacia
+3 BYD
+3 MG
+3 Polestar
+3 Cupra
+3 Genesis
+3 Chevrolet
+3 Cadillac
+3 Dodge
+3 Jeep
+3 Chrysler
+3 Rover
+3 Triumph
+3 Austin
+3 Hillman
+3 Reliant
+*3 Sinclair | Sinclair C5
+
+## Name a town, village or lake in Cumbria
+topic: Places
+theme: general
+1 Carlisle
+1 Whitehaven
+1 Kendal
+1 Keswick
+1 Windermere
+1 Barrow-in-Furness | Barrow
+2 Seascale     # the village next to Sellafield
+2 Workington
+2 Penrith
+2 Cockermouth
+2 Egremont
+2 Ambleside
+2 Grasmere
+2 Ulverston
+2 Maryport
+2 Millom
+2 Coniston | Coniston Water
+2 Ullswater
+2 Derwentwater
+2 Buttermere
+2 Wastwater | Wast Water
+2 Ennerdale
+3 Gosforth
+3 Ravenglass
+3 St Bees
+3 Drigg     # home of the Low Level Waste Repository
+3 Cleator Moor
+3 Wigton
+3 Appleby-in-Westmorland | Appleby
+3 Kirkby Stephen
+3 Sedbergh
+3 Alston
+3 Brampton
+3 Grange-over-Sands
+3 Bassenthwaite
+3 Thirlmere
+3 Haweswater
+3 Silloth
+*3 Beckermet
+
+## Name a unit of length
+topic: Units
+1 Metre | meter | m
+1 Kilometre | kilometer | km
+1 Centimetre | cm
+1 Millimetre | mm
+1 Mile
+1 Foot | feet
+1 Inch
+2 Yard
+2 Micrometre | micron | µm
+2 Nanometre | nm
+2 Light year
+2 Nautical mile
+2 Furlong
+2 Astronomical unit | AU
+2 Parsec
+2 Ångström | angstrom
+3 Fermi | femtometre     # about the size of a nucleus
+3 Picometre
+3 Chain
+3 Rod | pole | perch
+3 Fathom
+3 League
+3 Hand
+3 Cubit
+3 Thou | mil
+3 Span
+3 Link
+3 Planck length
+*3 Barleycorn
+
+## Name a unit of time
+topic: Units
+1 Second
+1 Minute
+1 Hour
+1 Day
+1 Week
+1 Year
+2 Month
+2 Decade
+2 Century
+2 Millennium
+2 Fortnight
+2 Millisecond
+2 Microsecond
+2 Nanosecond
+2 Leap year
+2 Half-life
+3 Picosecond
+3 Femtosecond
+3 Attosecond
+3 Aeon | eon
+3 Epoch
+3 Era
+3 Jiffy
+3 Moment
+3 Sidereal day
+3 Olympiad
+3 Lustrum
+3 Planck time
+3 Quarter
+*3 Shake     # ten nanoseconds, named in the Manhattan Project
+
+## Name a word beginning with "iso"
+topic: Words
+theme: general
+1 Isotope
+1 Isolate | isolation
+1 Isosceles
+1 Isobar
+2 Isomer     # also the rarest answer in this game
+2 Isometric
+2 Isotonic
+2 Isotherm
+2 Isotropic
+2 Isomorphic
+2 Isopropyl | isopropyl alcohol
+2 Isolator
+2 Isocentre | isocenter     # the point a radiotherapy beam rotates around
+3 Isotone
+3 Isodose
+3 Isochron
+3 Isoprene
+3 Isobutane
+3 Isopod
+3 Isoflavone
+3 Isoline
+3 Isohyet
+3 Isoenzyme
+3 Isoelectric
+3 Isostasy
+3 Isoniazid
+3 Isobaric
+3 Isoleucine
+*3 Isospin
+
+## Name a word beginning with "therm"
+topic: Words
+theme: general
+1 Thermometer
+1 Thermostat
+1 Thermal
+1 Thermos
+2 Thermodynamics
+2 Thermonuclear
+2 Thermal imaging
+2 Thermite
+2 Thermocouple
+2 Thermoplastic
+2 Thermals
+2 Thermography
+2 Thermosphere
+2 Therm
+3 Thermophile
+3 Thermoregulation
+3 Thermistor
+3 Thermoelectric
+3 Thermoluminescence | thermoluminescent     # thermoluminescent dosimeters (TLDs)
+3 Thermoset
+3 Thermogenesis
+3 Thermocline
+3 Thermopile
+3 Thermoforming
+3 Thermochemistry
+3 Thermoreceptor
+3 Thermostable
+3 Thermolysis
+*3 Thermidor     # as in lobster thermidor
+
+## Name a word ending in "-phobia"
+topic: Words
+theme: general
+1 Arachnophobia     # spiders
+1 Claustrophobia
+1 Agoraphobia
+1 Homophobia
+1 Xenophobia
+2 Acrophobia     # heights
+2 Technophobia
+2 Radiophobia     # fear of radiation
+2 Nomophobia     # being without your phone
+2 Hydrophobia
+2 Aerophobia     # flying
+2 Ophidiophobia     # snakes
+2 Trypophobia     # clusters of holes
+2 Coulrophobia     # clowns
+2 Emetophobia     # vomiting
+2 Glossophobia     # public speaking
+2 Nyctophobia     # the dark
+2 Cynophobia     # dogs
+3 Arachibutyrophobia     # peanut butter sticking to the roof of your mouth
+3 Triskaidekaphobia     # the number 13
+3 Hippopotomonstrosesquippedaliophobia     # long words
+3 Thanatophobia     # death
+3 Haemophobia | hemophobia     # blood
+3 Mysophobia     # germs
+3 Astraphobia     # thunder and lightning
+3 Ailurophobia     # cats
+3 Dentophobia     # dentists
+3 Trypanophobia     # needles
+3 Phobophobia     # phobias
+3 Nosophobia     # illness
+*3 Alektorophobia     # chickens
+
+## Name a word ending in "-ology"
+topic: Words
+theme: general
+1 Biology
+1 Psychology
+1 Radiology
+1 Geology
+1 Technology
+2 Sociology
+2 Theology
+2 Archaeology
+2 Astrology
+2 Cardiology
+2 Dermatology
+2 Neurology
+2 Oncology
+2 Ecology
+2 Zoology
+2 Criminology
+2 Meteorology
+2 Anthropology
+2 Pathology
+2 Immunology
+2 Virology
+2 Toxicology
+2 Methodology
+2 Terminology
+2 Ideology
+2 Apology
+3 Radiobiology
+3 Seismology
+3 Volcanology
+3 Entomology
+3 Ornithology
+3 Etymology
+3 Haematology | hematology
+3 Epidemiology
+3 Endocrinology
+3 Gerontology
+3 Oceanology
+3 Cosmology
+3 Tribology
+3 Metrology
+3 Ufology
+3 Campanology     # bell-ringing
+3 Dendrochronology     # tree-ring dating
+3 Hydrology
+*3 Speleology     # caves
+
+## Name a Shakespeare play
+topic: Books
+theme: general
+1 Romeo and Juliet
+1 Hamlet
+1 Macbeth
+1 A Midsummer Night's Dream
+1 Othello
+1 King Lear
+2 The Tempest
+2 Julius Caesar
+2 Twelfth Night
+2 Much Ado About Nothing
+2 The Merchant of Venice
+2 The Taming of the Shrew
+2 As You Like It
+2 Richard III
+2 Henry V
+2 Antony and Cleopatra
+2 The Comedy of Errors
+2 The Winter's Tale
+2 Henry IV | Henry IV Part 1 | Henry IV Part 2
+2 Richard II
+2 Measure for Measure
+2 The Merry Wives of Windsor
+3 Coriolanus
+3 Titus Andronicus
+3 Timon of Athens
+3 Troilus and Cressida
+3 Cymbeline
+3 Pericles
+3 All's Well That Ends Well
+3 Love's Labour's Lost
+3 The Two Gentlemen of Verona
+3 King John
+3 Henry VI | Henry VI Part 1 | Henry VI Part 2 | Henry VI Part 3
+3 Henry VIII
+3 The Two Noble Kinsmen
+*3 Edward III
+
+## Name a character from Harry Potter
+topic: Books
+theme: general
+1 Harry Potter | Harry
+1 Hermione Granger | Hermione
+1 Ron Weasley | Ron
+1 Dumbledore | Albus Dumbledore
+1 Voldemort | Lord Voldemort | Tom Riddle
+1 Hagrid | Rubeus Hagrid
+1 Snape | Severus Snape
+2 Draco Malfoy | Draco
+2 Sirius Black | Sirius
+2 Ginny Weasley | Ginny
+2 Neville Longbottom | Neville
+2 Luna Lovegood | Luna
+2 Dobby
+2 McGonagall | Minerva McGonagall
+2 Fred Weasley | Fred
+2 George Weasley | George
+2 Bellatrix Lestrange | Bellatrix
+2 Lupin | Remus Lupin
+2 Dolores Umbridge | Umbridge
+2 Lucius Malfoy | Lucius
+2 Hedwig
+2 Cedric Diggory | Cedric
+2 Dudley Dursley | Dudley
+2 Vernon Dursley
+2 Petunia Dursley
+3 Peter Pettigrew | Wormtail
+3 Mad-Eye Moody | Alastor Moody
+3 Gilderoy Lockhart | Lockhart
+3 Cho Chang
+3 Percy Weasley | Percy
+3 Arthur Weasley
+3 Molly Weasley
+3 Bill Weasley
+3 Charlie Weasley
+3 Nymphadora Tonks | Tonks
+3 Kreacher
+3 Argus Filch | Filch
+3 Professor Sprout | Pomona Sprout
+3 Professor Flitwick | Filius Flitwick
+3 Professor Trelawney | Sybill Trelawney
+3 Moaning Myrtle
+3 Nearly Headless Nick
+3 Fawkes
+3 Buckbeak
+3 Crookshanks
+3 Viktor Krum
+3 Fleur Delacour
+3 Grindelwald | Gellert Grindelwald
+*3 Horace Slughorn | Slughorn
+
+## Name a Star Wars character
+topic: Film and TV
+theme: general
+1 Luke Skywalker | Luke
+1 Darth Vader | Anakin Skywalker | Vader
+1 Han Solo | Han
+1 Princess Leia | Leia
+1 Yoda
+1 Chewbacca | Chewie
+2 R2-D2
+2 C-3PO
+2 Obi-Wan Kenobi | Obi-Wan
+2 Emperor Palpatine | Palpatine | Darth Sidious
+2 Boba Fett
+2 Jabba the Hutt | Jabba
+2 Lando Calrissian | Lando
+2 Rey
+2 Finn
+2 Kylo Ren | Ben Solo
+2 Poe Dameron
+2 BB-8
+2 Darth Maul
+2 Padmé Amidala | Padme
+2 Qui-Gon Jinn
+2 Jar Jar Binks
+2 Mace Windu
+2 Count Dooku
+2 Grogu | Baby Yoda
+2 The Mandalorian | Din Djarin | Mando
+3 Ahsoka Tano | Ahsoka
+3 General Grievous
+3 Admiral Ackbar
+3 Wedge Antilles
+3 Grand Moff Tarkin | Tarkin
+3 Jyn Erso
+3 Cassian Andor | Andor
+3 K-2SO
+3 Greedo
+3 Wicket
+3 Captain Phasma
+3 Supreme Leader Snoke | Snoke
+3 Rose Tico
+3 Maz Kanata
+3 Watto
+3 Bossk
+3 Nien Nunb
+3 Salacious Crumb
+*3 Biggs Darklighter
+
+## Name a TV quiz or game show
+topic: Film and TV
+theme: general
+1 Who Wants to Be a Millionaire?
+1 The Chase
+1 Pointless
+1 University Challenge
+1 Mastermind
+2 Family Fortunes
+2 Countdown
+2 Eggheads
+2 Tipping Point
+2 Only Connect
+2 The Weakest Link
+2 Deal or No Deal
+2 QI
+2 Blankety Blank
+2 Catchphrase
+2 Bullseye
+2 Wheel of Fortune
+2 Jeopardy!
+2 Fifteen to One
+2 Blockbusters
+2 The Price Is Right
+2 Celebrity Squares
+2 Golden Balls
+2 House of Games | Richard Osman's House of Games
+3 The Krypton Factor
+3 Going for Gold
+3 Big Break
+3 3-2-1
+3 Strike It Lucky
+3 Bob's Full House
+3 The Crystal Maze
+3 Fort Boyard
+3 Supermarket Sweep
+3 Hole in the Wall
+3 Tenable
+3 Impossible
+3 Perfection
+3 Taskmaster
+3 Would I Lie to You?
+3 Mock the Week
+3 Have I Got News for You
+3 Brain of Britain
+3 Gladiators
+*3 The Adventure Game
+
+## Name a musical
+topic: Music
+theme: general
+1 Les Misérables | Les Mis
+1 The Phantom of the Opera | Phantom
+1 Cats
+1 The Lion King
+1 Mamma Mia!
+1 Wicked
+2 Hamilton
+2 Grease
+2 Chicago
+2 West Side Story
+2 The Sound of Music
+2 Oliver!
+2 Matilda
+2 Joseph and the Amazing Technicolor Dreamcoat | Joseph
+2 Jesus Christ Superstar
+2 Evita
+2 Miss Saigon
+2 Mary Poppins
+2 Billy Elliot
+2 Cabaret
+2 Annie
+2 Six
+2 Hairspray
+2 Rent
+2 Book of Mormon | The Book of Mormon
+2 Dear Evan Hansen
+2 Frozen
+3 Starlight Express
+3 Blood Brothers
+3 Sweeney Todd
+3 Into the Woods
+3 Company
+3 Fiddler on the Roof
+3 My Fair Lady
+3 Guys and Dolls
+3 Kinky Boots
+3 Come From Away
+3 Hadestown
+3 Little Shop of Horrors
+3 The Rocky Horror Show
+3 Legally Blonde
+3 Waitress
+3 We Will Rock You
+3 Dreamgirls
+3 Oklahoma!
+3 Carousel
+3 South Pacific
+3 The King and I
+*3 Doctor Atomic     # an opera about Oppenheimer and the Trinity test
+
+## Name a famous painter or artist
+topic: Art
+theme: general
+1 Leonardo da Vinci | Leonardo | da Vinci
+1 Pablo Picasso | Picasso
+1 Vincent van Gogh | Van Gogh
+1 Claude Monet | Monet
+1 Michelangelo
+2 Rembrandt
+2 Salvador Dalí | Dali
+2 Andy Warhol | Warhol
+2 Frida Kahlo | Kahlo
+2 J. M. W. Turner | Turner
+2 John Constable | Constable
+2 L. S. Lowry | Lowry
+2 David Hockney | Hockney
+2 Banksy
+2 Edvard Munch | Munch
+2 Gustav Klimt | Klimt
+2 Raphael
+2 Johannes Vermeer | Vermeer
+2 Henri Matisse | Matisse
+2 Paul Cézanne | Cezanne
+2 Edgar Degas | Degas
+2 Pierre-Auguste Renoir | Renoir
+2 Jackson Pollock | Pollock
+2 Damien Hirst | Hirst
+2 Tracey Emin | Emin
+3 Caravaggio
+3 Botticelli
+3 Titian
+3 Goya
+3 El Greco
+3 Diego Velázquez | Velazquez
+3 Paul Gauguin | Gauguin
+3 Georges Seurat | Seurat
+3 René Magritte | Magritte
+3 Wassily Kandinsky | Kandinsky
+3 Piet Mondrian | Mondrian
+3 Mark Rothko | Rothko
+3 Roy Lichtenstein | Lichtenstein
+3 Georgia O'Keeffe | O'Keeffe
+3 Francis Bacon
+3 William Blake | Blake
+3 Thomas Gainsborough | Gainsborough
+3 Hieronymus Bosch | Bosch
+3 Jan van Eyck | van Eyck
+3 Joan Miró | Miro
+*3 Yayoi Kusama | Kusama
+
+## Name a type of tree
+topic: Nature
+theme: general
+1 Oak
+1 Pine
+1 Birch | silver birch
+1 Willow
+1 Maple
+1 Apple
+2 Ash
+2 Beech
+2 Elm
+2 Sycamore
+2 Horse chestnut | conker tree
+2 Chestnut | sweet chestnut
+2 Yew
+2 Holly
+2 Fir | Douglas fir
+2 Spruce
+2 Larch
+2 Cedar
+2 Redwood | sequoia
+2 Cherry
+2 Poplar
+2 Palm
+2 Eucalyptus
+2 Rowan | mountain ash
+2 Hawthorn
+3 Alder
+3 Hornbeam
+3 Lime | linden
+3 Hazel
+3 Aspen
+3 Juniper
+3 Cypress
+3 Monkey puzzle
+3 Baobab
+3 Magnolia
+3 Walnut
+3 Plane | London plane
+3 Ginkgo     # six ginkgo trees survived the Hiroshima bomb near the hypocentre
+3 Elder
+3 Blackthorn
+3 Cork oak
+3 Teak
+3 Mahogany
+*3 Wollemi pine
+
+## Name a flower
+topic: Nature
+theme: general
+1 Rose
+1 Daisy
+1 Tulip
+1 Sunflower
+1 Daffodil
+1 Lily
+2 Orchid
+2 Poppy
+2 Bluebell
+2 Dandelion
+2 Carnation
+2 Lavender
+2 Violet
+2 Pansy
+2 Buttercup
+2 Iris
+2 Chrysanthemum
+2 Marigold
+2 Geranium
+2 Snowdrop
+2 Hyacinth
+2 Crocus
+2 Lotus
+2 Forget-me-not
+2 Foxglove
+3 Peony
+3 Dahlia
+3 Hydrangea
+3 Camellia
+3 Begonia
+3 Petunia
+3 Primrose
+3 Sweet pea
+3 Lupin
+3 Gerbera
+3 Freesia
+3 Magnolia
+3 Honeysuckle
+3 Jasmine
+3 Cornflower
+3 Edelweiss
+3 Aster
+3 Anemone
+3 Clematis
+3 Cosmos
+*3 Spiderwort     # its stamen hairs change colour after radiation exposure, so it was used as a radiation indicator
+
+## Name a sea creature
+topic: Nature
+theme: general
+1 Shark
+1 Dolphin
+1 Whale
+1 Octopus
+1 Jellyfish
+1 Crab
+2 Lobster
+2 Seal
+2 Starfish
+2 Seahorse
+2 Squid
+2 Turtle | sea turtle
+2 Stingray | ray
+2 Clownfish
+2 Eel
+2 Prawn | shrimp
+2 Sea urchin
+2 Orca | killer whale
+2 Walrus
+2 Sea lion
+2 Coral
+2 Cod
+2 Tuna
+2 Salmon
+3 Manatee
+3 Narwhal
+3 Anglerfish
+3 Pufferfish
+3 Barracuda
+3 Manta ray
+3 Cuttlefish
+3 Nautilus
+3 Sea cucumber
+3 Sea anemone
+3 Sponge
+3 Krill
+3 Plankton
+3 Oyster
+3 Mussel
+3 Scallop
+3 Moray eel
+3 Swordfish
+3 Blobfish
+3 Giant squid
+3 Sea otter
+3 Dugong
+*3 Tardigrade     # survives huge radiation doses (and lives in the sea, among other places)
+
+## Name an insect or other minibeast
+topic: Nature
+theme: general
+1 Bee | honeybee | bumblebee
+1 Ant
+1 Butterfly
+1 Spider
+1 Fly | housefly
+1 Wasp
+2 Ladybird | ladybug
+2 Beetle
+2 Moth
+2 Mosquito
+2 Dragonfly
+2 Grasshopper
+2 Cricket
+2 Cockroach     # famously hard to kill with radiation, though less so than often claimed
+2 Caterpillar
+2 Worm | earthworm
+2 Slug
+2 Snail
+2 Woodlouse
+2 Centipede
+2 Millipede
+2 Flea
+2 Tick
+3 Termite
+3 Stick insect
+3 Praying mantis | mantis
+3 Earwig
+3 Silverfish
+3 Damselfly
+3 Lacewing
+3 Aphid | greenfly
+3 Midge
+3 Cicada
+3 Firefly | glow-worm
+3 Weevil
+3 Stag beetle
+3 Dung beetle
+3 Scorpion
+3 Mite
+3 Louse | lice
+3 Hornet
+3 Crane fly | daddy long legs
+*3 Water boatman
+
+## Name a mammal found in Britain (wild or farmed)
+topic: Nature
+theme: general
+1 Fox
+1 Badger
+1 Hedgehog
+1 Rabbit
+1 Squirrel | grey squirrel | red squirrel
+1 Deer | red deer | roe deer
+2 Hare
+2 Mouse
+2 Rat
+2 Mole
+2 Otter
+2 Bat
+2 Stoat
+2 Weasel
+2 Cow
+2 Sheep
+2 Pig
+2 Horse
+2 Goat
+2 Seal | grey seal | common seal
+2 Dolphin | bottlenose dolphin
+2 Vole
+2 Shrew
+2 Pine marten
+2 Beaver
+3 Wildcat | Scottish wildcat
+3 Polecat
+3 Mink
+3 Dormouse
+3 Harvest mouse
+3 Water vole
+3 Muntjac
+3 Fallow deer
+3 Sika deer
+3 Wild boar
+3 Pony | Shetland pony
+3 Highland cow
+3 Porpoise
+3 Minke whale
+3 Brown hare
+3 Mountain hare
+3 Noctule
+*3 Pipistrelle
+
+## Name a vegetable
+topic: Food
+theme: general
+1 Carrot
+1 Potato
+1 Broccoli
+1 Peas
+1 Onion
+1 Cabbage
+2 Cauliflower
+2 Lettuce
+2 Spinach
+2 Sweetcorn | corn
+2 Cucumber
+2 Pepper | bell pepper
+2 Tomato
+2 Courgette | zucchini
+2 Aubergine | eggplant
+2 Leek
+2 Brussels sprouts | sprouts
+2 Parsnip
+2 Celery
+2 Mushroom
+2 Garlic
+2 Sweet potato
+2 Green beans
+2 Beetroot
+2 Kale
+2 Asparagus
+3 Turnip
+3 Swede
+3 Radish
+3 Artichoke
+3 Fennel
+3 Okra
+3 Pak choi | bok choy
+3 Kohlrabi
+3 Celeriac
+3 Chard
+3 Rocket | arugula
+3 Watercress
+3 Butternut squash | squash
+3 Pumpkin
+3 Runner beans
+3 Broad beans
+3 Mangetout
+3 Shallot
+3 Chicory
+*3 Salsify
+
+## Name a US state
+topic: Geography
+theme: general
+1 California
+1 Texas
+1 Florida
+1 New York
+1 Hawaii
+1 Alaska
+2 Washington
+2 Nevada
+2 Arizona
+2 Colorado
+2 Illinois
+2 Ohio
+2 Michigan
+2 Pennsylvania     # Three Mile Island
+2 New Jersey
+2 Massachusetts
+2 Georgia
+2 Virginia
+2 North Carolina
+2 South Carolina
+2 Tennessee     # Oak Ridge
+2 Louisiana
+2 New Mexico     # Los Alamos and the Trinity test
+2 Utah
+2 Oregon
+3 Idaho     # Idaho National Laboratory
+3 Montana
+3 Wyoming
+3 North Dakota
+3 South Dakota
+3 Nebraska
+3 Kansas
+3 Oklahoma
+3 Minnesota
+3 Iowa
+3 Missouri
+3 Arkansas
+3 Mississippi
+3 Alabama
+3 Kentucky
+3 Indiana
+3 Wisconsin
+3 West Virginia
+3 Maryland
+3 Delaware
+3 Connecticut
+3 Rhode Island
+3 Vermont
+3 New Hampshire
+*3 Maine
+
+## Name a country in North, Central or South America or the Caribbean
+topic: Geography
+theme: general
+1 United States | USA | America | US
+1 Canada
+1 Mexico
+1 Brazil
+1 Argentina
+2 Chile
+2 Peru
+2 Colombia
+2 Venezuela
+2 Cuba
+2 Jamaica
+2 Ecuador
+2 Bolivia
+2 Uruguay
+2 Paraguay
+2 Panama
+2 Costa Rica
+3 Guatemala
+3 Honduras
+3 Nicaragua
+3 El Salvador
+3 Belize
+3 Haiti
+3 Dominican Republic
+3 Bahamas
+3 Barbados
+3 Trinidad and Tobago
+3 Guyana
+3 Suriname
+3 Grenada
+3 Saint Lucia
+3 Dominica
+3 Antigua and Barbuda
+3 Saint Vincent and the Grenadines
+*3 Saint Kitts and Nevis
+
+## Name a London Underground station
+topic: Places
+theme: general
+1 King's Cross St Pancras | King's Cross
+1 Oxford Circus
+1 Waterloo
+1 Victoria
+1 Piccadilly Circus
+1 Baker Street
+1 Euston
+2 Paddington
+2 Liverpool Street
+2 London Bridge
+2 Bank
+2 Westminster
+2 Leicester Square
+2 Covent Garden
+2 Tottenham Court Road
+2 Green Park
+2 Bond Street
+2 Embankment
+2 Charing Cross
+2 Camden Town
+2 Elephant & Castle | Elephant and Castle
+2 Angel
+2 Canary Wharf
+2 Brixton
+2 Wimbledon
+2 Stratford
+2 Notting Hill Gate
+2 South Kensington     # for the Science Museum
+2 Holborn
+3 Mornington Crescent
+3 Cockfosters
+3 Heathrow
+3 Moorgate
+3 Aldgate
+3 Tower Hill
+3 Monument
+3 Temple
+3 Blackfriars
+3 Marble Arch
+3 Shepherd's Bush
+3 Hammersmith
+3 Earl's Court
+3 Kennington
+3 Stockwell
+3 Morden
+3 Edgware
+3 High Barnet
+3 Amersham
+3 Chesham
+3 Upminster
+3 Walthamstow Central
+3 Brent Cross
+3 Swiss Cottage
+3 Chalfont & Latimer
+3 Theydon Bois
+*3 Roding Valley
+
+## Name a UK airport
+topic: Places
+theme: general
+1 Heathrow
+1 Gatwick
+1 Manchester
+1 Stansted
+1 Luton
+1 Edinburgh
+1 Birmingham
+2 Glasgow
+2 Bristol
+2 Liverpool John Lennon | Liverpool
+2 London City
+2 Newcastle
+2 Belfast International
+2 Belfast City | George Best Belfast City
+2 East Midlands
+2 Leeds Bradford
+2 Aberdeen
+2 Cardiff
+2 Southampton
+2 Southend
+3 Inverness
+3 Exeter
+3 Newquay | Cornwall Airport Newquay
+3 Norwich
+3 Bournemouth
+3 Humberside
+3 Teesside
+3 Prestwick
+3 Dundee
+3 Doncaster | Doncaster Sheffield
+3 Blackpool
+3 Carlisle | Carlisle Lake District
+3 Kirkwall
+3 Sumburgh
+3 Stornoway
+3 Isle of Man | Ronaldsway
+3 Jersey
+3 Guernsey
+3 Derry | City of Derry
+3 Barra     # planes land on the beach
+3 Benbecula
+3 Wick
+3 Anglesey
+*3 Scatsta
+
+## Name a mountain or hill in the UK or Ireland
+topic: Places
+theme: general
+1 Ben Nevis
+1 Snowdon | Yr Wyddfa
+1 Scafell Pike
+1 Helvellyn
+1 Skiddaw
+2 Pen y Fan
+2 Cairn Gorm | Cairngorm
+2 Ben Lomond
+2 Carrauntoohil
+2 Slieve Donard
+2 Kinder Scout
+2 Pen-y-ghent
+2 Ingleborough
+2 Whernside
+2 Cross Fell
+2 Great Gable
+2 Blencathra
+2 Catbells
+2 Arthur's Seat
+2 Box Hill
+2 Cadair Idris
+3 Ben Macdui
+3 Braeriach
+3 Cairn Toul
+3 Ben Lawers
+3 Schiehallion     # used to weigh the Earth in 1774
+3 Buachaille Etive Mòr
+3 Tryfan
+3 Crib Goch
+3 Glyder Fawr
+3 Old Man of Coniston
+3 High Street
+3 Fairfield
+3 Bowfell
+3 Haystacks
+3 The Wrekin
+3 Malvern Hills | Worcestershire Beacon
+3 Dunkery Beacon
+3 High Willhays
+3 Yes Tor
+3 Black Combe     # overlooks Sellafield from the south
+3 Croagh Patrick
+3 Slemish
+3 Cheviot | The Cheviot
+*3 Suilven
+
+## Name a British island
+topic: Places
+theme: general
+1 Isle of Wight
+1 Isle of Man
+1 Anglesey
+1 Isle of Skye | Skye
+1 Jersey
+1 Guernsey
+2 Orkney | Mainland Orkney
+2 Shetland | Mainland Shetland
+2 Lewis | Isle of Lewis | Lewis and Harris
+2 Harris
+2 Mull
+2 Islay
+2 Arran
+2 Iona
+2 Lindisfarne | Holy Island
+2 St Michael's Mount
+2 Isles of Scilly | Scilly | St Mary's
+2 Lundy
+2 Sark
+2 Alderney
+2 Jura
+2 Bute
+3 Rum
+3 Eigg
+3 Muck
+3 Canna
+3 Coll
+3 Tiree
+3 Barra
+3 South Uist
+3 North Uist
+3 Benbecula
+3 St Kilda
+3 Staffa
+3 Hoy
+3 Unst
+3 Fair Isle
+3 Foula
+3 Bardsey
+3 Caldey
+3 Skomer
+3 Ramsey
+3 Walney     # off Barrow-in-Furness
+3 Hayling Island
+3 Canvey Island
+3 Mersea
+3 Brownsea
+3 Rathlin
+*3 Gruinard     # quarantined for decades after anthrax tests in 1942
+
+## Name something you'd find in a first aid kit
+topic: Safety
+1 Plasters | plaster | band-aid
+1 Bandage | bandages
+1 Antiseptic wipes | wipes
+1 Gloves | disposable gloves
+1 Scissors
+2 Tweezers
+2 Safety pins
+2 Gauze | gauze pads
+2 Dressing | sterile dressing
+2 Triangular bandage | sling
+2 Tape | medical tape | surgical tape
+2 Eye wash | eyewash
+2 Eye pad
+2 Burn gel | burns dressing
+2 Cold pack | ice pack
+2 Thermometer
+2 Foil blanket | space blanket | emergency blanket
+2 Face shield | resuscitation face shield | CPR mask
+2 Painkillers | paracetamol | ibuprofen
+2 Antiseptic cream
+3 Finger dressing
+3 Blister plasters
+3 Crepe bandage
+3 Tourniquet
+3 Instructions | first aid guidance leaflet
+3 Saline | sterile water
+3 Microporous tape
+3 Cotton wool
+3 Hand sanitiser
+3 Clinical waste bag
+3 Shears | tough cut scissors
+3 Potassium iodide tablets | iodine tablets     # handed out near some nuclear sites in an emergency
+*3 Prussian blue     # an antidote for caesium and thallium poisoning
+
+## Name a musical instrument
+topic: Music
+theme: general
+1 Piano
+1 Guitar
+1 Violin
+1 Drums
+1 Trumpet
+1 Flute
+2 Cello
+2 Saxophone
+2 Clarinet
+2 Harp
+2 Trombone
+2 Bass guitar | bass
+2 Double bass
+2 Viola
+2 Oboe
+2 Bassoon
+2 French horn | horn
+2 Tuba
+2 Recorder
+2 Harmonica
+2 Keyboard
+2 Organ
+2 Ukulele
+2 Bagpipes
+2 Xylophone
+2 Triangle
+3 Banjo
+3 Mandolin
+3 Accordion
+3 Sitar
+3 Tambourine
+3 Glockenspiel
+3 Timpani
+3 Cymbals
+3 Harpsichord
+3 Bongos
+3 Didgeridoo
+3 Piccolo
+3 Cornet
+3 Euphonium
+3 Sousaphone
+3 Lute
+3 Lyre
+3 Marimba
+3 Steel drum | steel pan
+3 Kazoo
+3 Bodhrán | bodhran
+*3 Theremin     # played without being touched, using electromagnetic fields
+
+## Name a language
+topic: Languages
+theme: general
+1 English
+1 French
+1 Spanish
+1 German
+1 Mandarin | Chinese
+1 Welsh
+2 Italian
+2 Portuguese
+2 Russian
+2 Japanese
+2 Arabic
+2 Hindi
+2 Urdu
+2 Bengali
+2 Korean
+2 Dutch
+2 Greek
+2 Polish
+2 Gaelic | Scottish Gaelic | Irish | Irish Gaelic
+2 Latin
+2 Turkish
+2 Cantonese
+2 Punjabi
+2 Swahili
+2 Hebrew
+3 Cornish
+3 Manx
+3 Scots
+3 Swedish
+3 Norwegian
+3 Danish
+3 Finnish
+3 Hungarian
+3 Czech
+3 Ukrainian
+3 Romanian
+3 Tamil
+3 Persian | Farsi
+3 Thai
+3 Vietnamese
+3 Indonesian | Malay
+3 Tagalog | Filipino
+3 Yoruba
+3 Zulu
+3 Basque
+3 Catalan
+3 Icelandic
+3 Sign language | BSL | British Sign Language
+3 Esperanto
+*3 Klingon
+
+## Name a currency
+topic: Business
+1 Pound | pound sterling | sterling | GBP
+1 Euro
+1 US dollar | dollar
+1 Yen
+2 Yuan | renminbi
+2 Rupee | Indian rupee
+2 Canadian dollar
+2 Australian dollar
+2 Swiss franc | franc
+2 Rouble | ruble
+2 Krona | Swedish krona
+2 Krone | Norwegian krone | Danish krone
+2 Peso
+2 Real | Brazilian real
+2 Rand
+2 Won
+2 Lira | Turkish lira
+2 Bitcoin
+3 Dirham
+3 Riyal
+3 Zloty
+3 Forint
+3 Shekel
+3 Baht
+3 Dong
+3 Ringgit
+3 Naira
+3 Shilling
+3 Dinar
+3 Koruna
+3 Leu
+3 Hryvnia
+3 Rupiah
+3 Kwacha
+3 Peseta
+3 Deutschmark | mark
+3 Drachma
+3 Guilder
+3 Escudo
+*3 Tenge     # Kazakhstan, the world's biggest uranium producer
+
+## Name a shape
+topic: Science
+1 Circle
+1 Square
+1 Triangle
+1 Rectangle
+1 Hexagon
+1 Pentagon
+2 Octagon
+2 Oval | ellipse
+2 Star
+2 Heart
+2 Diamond | rhombus
+2 Trapezium | trapezoid
+2 Parallelogram
+2 Sphere
+2 Cube
+2 Cylinder
+2 Cone
+2 Pyramid
+2 Heptagon
+2 Crescent
+3 Nonagon
+3 Decagon
+3 Dodecagon
+3 Kite
+3 Torus | doughnut     # the shape of a tokamak's plasma
+3 Cuboid
+3 Prism
+3 Tetrahedron
+3 Octahedron
+3 Dodecahedron
+3 Icosahedron
+3 Hemisphere
+3 Annulus | ring
+3 Semicircle
+3 Sector
+3 Parabola
+3 Hyperbola
+3 Spiral
+3 Helix
+3 Möbius strip | Mobius strip
+3 Trefoil     # the radiation symbol
+*3 Reuleaux triangle
+
+## Name a herb or spice
+topic: Food
+theme: general
+1 Salt
+1 Pepper | black pepper
+1 Basil
+1 Oregano
+1 Cinnamon
+1 Mint
+2 Thyme
+2 Rosemary
+2 Parsley
+2 Coriander | cilantro
+2 Cumin
+2 Paprika
+2 Chilli | chili | cayenne
+2 Ginger
+2 Nutmeg
+2 Turmeric
+2 Garlic
+2 Sage
+2 Dill
+2 Bay leaf | bay
+2 Chives
+2 Cloves
+2 Saffron
+3 Cardamom
+3 Star anise
+3 Fennel seed
+3 Mustard seed
+3 Tarragon
+3 Lemongrass
+3 Allspice
+3 Fenugreek
+3 Sumac
+3 Vanilla
+3 Garam masala
+3 Za'atar
+3 Marjoram
+3 Caraway
+3 Juniper berries
+3 Asafoetida
+3 Mace
+3 Lovage
+3 Chervil
+*3 Grains of paradise
+
+## Name a piece of equipment in a science lab
+topic: Science
+1 Microscope
+1 Test tube
+1 Beaker
+1 Bunsen burner
+1 Pipette
+2 Conical flask | Erlenmeyer flask
+2 Measuring cylinder | graduated cylinder
+2 Funnel
+2 Petri dish
+2 Thermometer
+2 Balance | scales
+2 Centrifuge
+2 Fume cupboard | fume hood
+2 Tripod
+2 Gauze
+2 Clamp stand | retort stand
+2 Safety goggles
+2 Spatula
+2 Burette
+2 Pestle and mortar
+2 Tongs
+2 Crucible
+3 Desiccator
+3 Autoclave
+3 Glove box     # used to handle radioactive materials
+3 Hot cell
+3 Oscilloscope
+3 Spectrometer
+3 Magnetic stirrer | stirrer
+3 Hot plate
+3 Water bath
+3 Evaporating dish
+3 Volumetric flask
+3 Round-bottom flask
+3 Condenser
+3 Separating funnel
+3 Watch glass
+3 Filter paper
+3 pH meter
+3 Vortex mixer
+3 Incubator
+3 Laminar flow cabinet
+*3 Kipp's apparatus
+
+## Name a programming language
+topic: Business
+1 Python
+1 Java
+1 JavaScript
+1 C
+1 C++
+1 HTML
+2 SQL
+2 R
+2 MATLAB
+2 PHP
+2 Ruby
+2 Swift
+2 Go
+2 Rust
+2 Kotlin
+2 TypeScript
+2 Fortran     # still runs many reactor physics codes
+2 BASIC | Visual Basic | VBA
+2 Perl
+2 Scratch
+2 Assembly
+3 COBOL
+3 Pascal
+3 Lisp
+3 Haskell
+3 Julia
+3 Scala
+3 Lua
+3 Bash | shell
+3 Prolog
+3 Ada
+3 Delphi
+3 Erlang
+3 Objective-C
+3 Dart
+3 Elixir
+3 F#
+3 Simula
+3 Smalltalk
+3 Logo
+3 ALGOL
+*3 LabVIEW | G
+
+## Name a type of weather
+topic: Nature
+theme: general
+1 Rain
+1 Snow
+1 Sun | sunshine | sunny
+1 Wind | windy
+1 Fog
+1 Cloud | cloudy
+2 Hail
+2 Sleet
+2 Thunder | thunderstorm
+2 Lightning
+2 Drizzle
+2 Storm
+2 Frost
+2 Mist
+2 Hurricane
+2 Tornado
+2 Heatwave
+2 Drought
+2 Blizzard
+2 Gale
+2 Ice | black ice
+2 Rainbow
+3 Monsoon
+3 Typhoon
+3 Cyclone
+3 Smog
+3 Dew
+3 Hoar frost
+3 Freezing rain
+3 Sandstorm | dust storm
+3 Haar     # sea fog on the east coast of Scotland and England
+3 Squall
+3 Waterspout
+3 Whiteout
+3 Downpour
+3 Cloudburst
+3 Graupel
+3 Sea breeze
+3 Föhn wind | foehn
+3 Indian summer
+*3 Thundersnow
+
+## Name a gemstone, mineral or rock
+topic: Geology
+1 Diamond
+1 Granite
+1 Ruby
+1 Emerald
+1 Sapphire
+1 Marble
+2 Quartz
+2 Amethyst
+2 Pearl
+2 Opal
+2 Topaz
+2 Garnet
+2 Jade
+2 Slate
+2 Limestone
+2 Sandstone
+2 Basalt
+2 Chalk
+2 Coal
+2 Obsidian
+2 Flint
+2 Amber
+3 Pitchblende | uraninite     # the uranium ore the Curies worked with
+3 Turquoise
+3 Lapis lazuli
+3 Aquamarine
+3 Onyx
+3 Jet     # found at Whitby
+3 Malachite
+3 Feldspar
+3 Mica
+3 Gypsum
+3 Pumice
+3 Shale
+3 Gneiss
+3 Schist
+3 Peridot
+3 Tourmaline
+3 Moonstone
+3 Zircon     # zircons hold uranium and are used to date the oldest rocks on Earth
+3 Autunite
+3 Torbernite
+3 Carnotite
+3 Monazite
+*3 Trinitite     # the glass left by the Trinity test
+
+## Name a winner of the Nobel Peace Prize (person or organisation)
+topic: History
+theme: general
+1 Martin Luther King | Martin Luther King Jr
+1 Nelson Mandela | Mandela
+1 Malala Yousafzai | Malala
+1 Barack Obama | Obama
+1 Mother Teresa
+2 Dalai Lama
+2 Desmond Tutu | Tutu
+2 Aung San Suu Kyi
+2 Mikhail Gorbachev | Gorbachev
+2 Jimmy Carter | Carter
+2 Al Gore | Gore
+2 IAEA | International Atomic Energy Agency     # 2005
+2 Mohamed ElBaradei | ElBaradei     # 2005, with the IAEA
+2 Kofi Annan | Annan
+2 United Nations | UN
+2 Red Cross | International Committee of the Red Cross | ICRC
+2 Médecins Sans Frontières | MSF | Doctors Without Borders
+2 European Union | EU
+2 Woodrow Wilson
+2 Lech Wałęsa | Lech Walesa
+2 Andrei Sakharov | Sakharov     # a physicist behind the Soviet H-bomb who became a campaigner
+3 Joseph Rotblat | Rotblat     # left the Manhattan Project on grounds of conscience
+3 Pugwash Conferences | Pugwash
+3 ICAN | International Campaign to Abolish Nuclear Weapons
+3 IPPNW | International Physicians for the Prevention of Nuclear War
+3 Linus Pauling | Pauling     # also won the Chemistry prize
+3 Nihon Hidankyo     # 2024, survivors of Hiroshima and Nagasaki
+3 Albert Schweitzer
+3 Willy Brandt
+3 Henry Kissinger | Kissinger
+3 Yasser Arafat | Arafat
+3 Shimon Peres
+3 Yitzhak Rabin
+3 Wangari Maathai
+3 Muhammad Yunus
+3 Juan Manuel Santos
+3 Abiy Ahmed
+3 World Food Programme
+3 OPCW
+3 IPCC
+3 Amnesty International
+3 Maria Ressa
+3 Narges Mohammadi
+3 Philip Noel-Baker
+*3 Eisaku Satō | Eisaku Sato     # for Japan's non-nuclear principles
+
+## Name a football club in the Premier League or English Football League
+topic: Sport
+theme: general
+1 Liverpool
+1 Manchester United | Man United | Man Utd
+1 Manchester City | Man City
+1 Arsenal
+1 Chelsea
+1 Tottenham Hotspur | Tottenham | Spurs
+2 Everton
+2 Newcastle United | Newcastle
+2 Aston Villa
+2 West Ham United | West Ham
+2 Leeds United | Leeds
+2 Brighton | Brighton and Hove Albion
+2 Crystal Palace
+2 Fulham
+2 Brentford
+2 Wolves | Wolverhampton Wanderers
+2 Nottingham Forest
+2 Bournemouth | AFC Bournemouth
+2 Leicester City | Leicester
+2 Southampton
+2 Sunderland
+2 Burnley
+2 Sheffield United
+2 Sheffield Wednesday
+2 Middlesbrough
+2 Norwich City | Norwich
+2 Ipswich Town | Ipswich
+2 West Bromwich Albion | West Brom
+2 Stoke City | Stoke
+2 Blackburn Rovers | Blackburn
+2 Bolton Wanderers | Bolton
+2 Wigan Athletic | Wigan
+2 Preston North End | Preston
+2 Blackpool
+3 Tranmere Rovers | Tranmere
+3 Carlisle United | Carlisle     # the nearest league club to Sellafield
+3 Barrow     # Barrow AFC, the town that builds the nuclear submarines
+3 Accrington Stanley
+3 Morecambe
+3 Fleetwood Town
+3 Crewe Alexandra | Crewe
+3 Port Vale
+3 Bristol City
+3 Bristol Rovers
+3 Plymouth Argyle | Plymouth
+3 Exeter City
+3 Cardiff City | Cardiff
+3 Swansea City | Swansea
+3 Wrexham
+3 Hull City | Hull
+3 Coventry City | Coventry
+3 Derby County | Derby
+3 Millwall
+3 QPR | Queens Park Rangers
+3 Charlton Athletic | Charlton
+3 Watford
+3 Luton Town | Luton
+3 Reading
+3 Oxford United
+3 Cambridge United
+3 Peterborough United | Peterborough
+3 Lincoln City
+3 Doncaster Rovers | Doncaster
+3 Rotherham United | Rotherham
+3 Barnsley
+3 Bradford City
+3 Huddersfield Town | Huddersfield
+3 Harrogate Town
+*3 Forest Green Rovers
+
+## Name a sport played with a ball
+topic: Sport
+theme: general
+1 Football | soccer
+1 Rugby | rugby union | rugby league
+1 Cricket
+1 Tennis
+1 Golf
+1 Basketball
+2 Netball
+2 Hockey | field hockey
+2 Volleyball
+2 Baseball
+2 American football
+2 Snooker
+2 Pool
+2 Table tennis | ping pong
+2 Squash
+2 Bowling | tenpin bowling
+2 Bowls | lawn bowls
+2 Handball
+2 Water polo
+2 Softball
+2 Rounders
+2 Lacrosse
+3 Gaelic football
+3 Hurling
+3 Shinty
+3 Camogie
+3 Polo
+3 Croquet
+3 Billiards
+3 Dodgeball
+3 Korfball
+3 Padel
+3 Pickleball
+3 Racquetball
+3 Petanque | boules
+3 Australian rules football | Aussie rules
+3 Sepak takraw
+3 Fives
+3 Real tennis
+3 Pelota | jai alai
+*3 Eton wall game
+
+## Name a type of transport
+topic: Out and about
+theme: general
+1 Car
+1 Bus
+1 Train
+1 Bicycle | bike
+1 Plane | aeroplane | airplane
+1 Boat
+2 Ship
+2 Taxi | cab
+2 Tram
+2 Motorbike | motorcycle
+2 Scooter
+2 Lorry | truck
+2 Van
+2 Coach
+2 Helicopter
+2 Ferry
+2 Underground | tube | metro | subway
+2 Submarine
+2 Hot air balloon
+2 Rocket
+2 Canoe | kayak
+2 Yacht
+3 Monorail
+3 Cable car
+3 Funicular
+3 Hovercraft
+3 Hydrofoil
+3 Rickshaw | tuk-tuk
+3 Segway
+3 Skateboard
+3 Airship | zeppelin | blimp
+3 Narrowboat | canal boat
+3 Gondola
+3 Glider
+3 Maglev
+3 Horse and cart | carriage
+3 Snowmobile
+3 Sledge | sled
+3 Unicycle
+3 Tandem
+3 Quad bike
+3 Jet ski
+*3 Icebreaker     # Russia runs a fleet of nuclear-powered ones
+
+## Name an airline
+topic: Out and about
+theme: general
+1 British Airways | BA
+1 easyJet
+1 Ryanair
+1 Emirates
+1 Virgin Atlantic | Virgin
+2 Jet2
+2 Lufthansa
+2 Air France
+2 KLM
+2 American Airlines
+2 Delta
+2 United Airlines | United
+2 Qatar Airways
+2 Etihad
+2 Qantas
+2 Singapore Airlines
+2 Turkish Airlines
+2 Aer Lingus
+2 TUI
+2 Loganair
+2 Wizz Air
+2 Iberia
+2 Cathay Pacific
+2 Air Canada
+3 Japan Airlines | JAL
+3 ANA | All Nippon Airways
+3 Korean Air
+3 Air India
+3 Vueling
+3 Norwegian
+3 SAS | Scandinavian Airlines
+3 Finnair
+3 Icelandair
+3 Swiss | Swiss International Air Lines
+3 Austrian Airlines
+3 TAP Air Portugal | TAP
+3 ITA Airways | Alitalia
+3 Air New Zealand
+3 South African Airways
+3 Ethiopian Airlines
+3 EgyptAir
+3 Aeroflot
+3 Southwest Airlines | Southwest
+3 JetBlue
+3 Flybe
+3 Monarch
+3 Thomas Cook Airlines
+*3 BMI | British Midland
+
+## Name a way to save energy or cut carbon at home
+topic: Energy
+1 Turn off lights | switch off lights
+1 Insulation | loft insulation | cavity wall insulation
+1 Double glazing
+1 Solar panels
+1 Heat pump
+1 LED bulbs | LED lighting
+2 Turn the thermostat down | lower the thermostat
+2 Smart meter
+2 Draught excluders | draught proofing
+2 Shorter showers
+2 Wash at 30 degrees | cooler wash
+2 Air dry clothes | washing line
+2 Switch off standby | turn off at the plug
+2 Electric car
+2 Walk | walking
+2 Cycle | cycling
+2 Public transport
+2 Home battery
+2 Smart thermostat
+2 Thermostatic radiator valves | TRVs
+2 Lagging | hot water tank jacket
+2 Recycle | recycling
+3 Triple glazing
+3 Underfloor insulation
+3 External wall insulation
+3 Solar thermal | solar water heating
+3 Green tariff | renewable tariff
+3 Batch cooking
+3 Only boil what you need | fill the kettle less
+3 Lids on pans
+3 Thick curtains
+3 Reflective radiator panels
+3 Eat less meat
+3 Fly less
+3 Time-of-use tariff | off-peak electricity
+3 Energy-efficient appliances | A-rated appliances
+3 Chimney balloon
+3 Mechanical ventilation with heat recovery | MVHR
+*3 Defrost the freezer
+
+## Name a low-carbon or clean energy technology
+topic: Energy
+1 Nuclear power | nuclear
+1 Wind turbine | wind
+1 Solar panel | solar
+1 Heat pump
+1 Electric car | EV
+2 Hydroelectric dam | hydro
+2 Battery storage | batteries
+2 Hydrogen | green hydrogen
+2 Carbon capture | carbon capture and storage | CCS
+2 Tidal power | tidal
+2 Wave power
+2 Geothermal
+2 Small modular reactor | SMR
+2 Fusion
+2 Pumped storage
+2 Offshore wind | floating offshore wind
+2 Smart grid
+2 Biomass
+2 District heating | heat network
+3 Direct air capture
+3 Fuel cell
+3 Advanced modular reactor | AMR
+3 Microreactor
+3 Concentrated solar power | solar thermal
+3 Interconnector
+3 Vehicle-to-grid
+3 Biofuel | biodiesel | bioethanol
+3 Sustainable aviation fuel | SAF
+3 Electrolyser | electrolysis
+3 Flow battery
+3 Liquid air energy storage
+3 Compressed air energy storage
+3 Thermal storage
+3 Perovskite solar cells
+3 Tidal lagoon
+3 Agrivoltaics
+3 Heat pump water heater
+*3 Nuclear cogeneration | nuclear district heating     # using reactor heat for towns or industry, as at Switzerland's Beznau
+
+## Name a greenhouse gas or air pollutant
+topic: Energy
+1 Carbon dioxide | CO2
+1 Methane
+1 Carbon monoxide
+1 Nitrous oxide
+2 Water vapour
+2 Ozone
+2 Nitrogen dioxide | NO2 | NOx
+2 Sulphur dioxide | SO2
+2 Particulates | PM2.5 | PM10 | soot
+2 CFCs | chlorofluorocarbons
+2 HFCs | hydrofluorocarbons
+2 Smog
+2 Ammonia
+2 Lead
+2 Benzene
+2 Radon     # the biggest source of radiation dose for most people in the UK
+3 Sulphur hexafluoride | SF6     # used in electrical switchgear
+3 Nitrogen trifluoride
+3 Perfluorocarbons | PFCs
+3 Black carbon
+3 Volatile organic compounds | VOCs
+3 Formaldehyde
+3 Hydrogen sulphide
+3 Mercury
+3 Dioxins
+3 Asbestos
+3 HCFCs
+3 Halons
+3 Polycyclic aromatic hydrocarbons | PAHs
+3 Tropospheric ozone
+*3 Peroxyacetyl nitrate | PAN
+
+## Name a cheese
+topic: Food
+theme: general
+1 Cheddar
+1 Brie
+1 Mozzarella
+1 Stilton
+1 Parmesan | Parmigiano Reggiano
+2 Camembert
+2 Feta
+2 Gouda
+2 Edam
+2 Red Leicester
+2 Wensleydale
+2 Lancashire
+2 Cheshire
+2 Double Gloucester
+2 Halloumi
+2 Emmental
+2 Gruyère | Gruyere
+2 Roquefort
+2 Gorgonzola
+2 Ricotta
+2 Mascarpone
+2 Cottage cheese
+2 Cream cheese | Philadelphia
+2 Manchego
+2 Paneer
+3 Caerphilly
+3 Red Windsor
+3 Stinking Bishop
+3 Shropshire Blue
+3 Cornish Yarg | Yarg
+3 Lincolnshire Poacher
+3 Dorset Blue Vinny
+3 Sage Derby
+3 Comté | Comte
+3 Pecorino
+3 Taleggio
+3 Burrata
+3 Raclette
+3 Jarlsberg
+3 Havarti
+3 Port Salut
+3 Roule
+3 Boursin
+3 Dolcelatte
+3 Reblochon
+3 Munster
+3 Leerdammer
+*3 Tunworth
+
+## Name a breakfast food or cereal
+topic: Food
+theme: general
+1 Toast
+1 Cornflakes
+1 Porridge | oats
+1 Weetabix
+1 Bacon
+1 Eggs | fried egg | scrambled eggs | boiled egg
+2 Sausages | sausage
+2 Beans | baked beans
+2 Cereal
+2 Croissant
+2 Pancakes
+2 Waffles
+2 Muesli
+2 Granola
+2 Yoghurt | yogurt
+2 Rice Krispies
+2 Coco Pops
+2 Shreddies
+2 Frosties
+2 Cheerios
+2 Crumpet
+2 Bagel
+2 Black pudding
+2 Hash browns
+2 Mushrooms
+2 Kippers
+3 Shredded Wheat
+3 Special K
+3 Fruit 'n Fibre
+3 Bran Flakes
+3 Crunchy Nut
+3 Alpen
+3 Ready Brek
+3 Cinnamon Grahams
+3 Sugar Puffs | Honey Monster Puffs
+3 Kedgeree
+3 Eggs Benedict
+3 Smoked salmon
+3 Avocado toast
+3 Full English | fry-up
+3 Lorne sausage | square sausage
+3 Potato farl
+3 Laverbread     # a Welsh breakfast
+3 Oatcakes
+3 Marmite
+*3 Devilled kidneys
+
+## Name a hot or soft drink
+topic: Food
+theme: general
+1 Tea
+1 Coffee
+1 Hot chocolate
+1 Orange juice
+1 Water
+1 Cola | Coca-Cola | Coke | Pepsi
+2 Lemonade
+2 Milk
+2 Squash
+2 Apple juice
+2 Smoothie
+2 Milkshake
+2 Latte
+2 Cappuccino
+2 Espresso
+2 Americano
+2 Flat white
+2 Iced tea
+2 Green tea
+2 Irn-Bru
+2 Sprite
+2 Fanta
+2 Lucozade
+2 Ribena
+2 Red Bull | energy drink
+3 Dandelion and burdock
+3 Tizer
+3 Vimto
+3 Mocha
+3 Macchiato
+3 Chai
+3 Earl Grey
+3 Peppermint tea
+3 Chamomile tea
+3 Kombucha
+3 Ginger beer
+3 Tonic water     # glows under ultraviolet light, thanks to quinine
+3 Bovril
+3 Horlicks
+3 Ovaltine
+3 Matcha
+3 Cortado
+3 Lassi
+3 Coconut water
+*3 Radithor     # a 1920s "health" drink of radium in water, later banned
+
+## Name a type of pasta
+topic: Food
+theme: general
+1 Spaghetti
+1 Penne
+1 Lasagne | lasagna
+1 Fusilli
+1 Macaroni
+1 Ravioli
+2 Tagliatelle
+2 Linguine
+2 Farfalle | bow ties
+2 Tortellini
+2 Rigatoni
+2 Fettuccine
+2 Cannelloni
+2 Conchiglie | shells
+2 Orzo
+2 Gnocchi
+2 Pappardelle
+2 Tortiglioni
+2 Vermicelli
+3 Orecchiette
+3 Ziti
+3 Bucatini
+3 Cavatappi
+3 Paccheri
+3 Casarecce
+3 Strozzapreti
+3 Trofie
+3 Ditalini
+3 Radiatori     # shaped like radiators
+3 Agnolotti
+3 Cappelletti
+3 Capellini | angel hair
+3 Stelline
+3 Anelli
+3 Campanelle
+3 Gemelli
+3 Lumaconi
+*3 Sagnarelli
+
+## Name a famous bridge
+topic: Places
+theme: general
+1 Golden Gate Bridge
+1 Tower Bridge
+1 Forth Bridge
+1 Brooklyn Bridge
+1 Sydney Harbour Bridge
+2 Severn Bridge | Prince of Wales Bridge
+2 Humber Bridge
+2 Clifton Suspension Bridge
+2 Millennium Bridge
+2 London Bridge
+2 Tyne Bridge
+2 Menai Suspension Bridge | Menai Bridge
+2 Ponte Vecchio
+2 Rialto Bridge
+2 Bridge of Sighs
+2 Charles Bridge
+2 Westminster Bridge
+2 Queensferry Crossing
+2 Forth Road Bridge
+2 Iron Bridge | Ironbridge
+3 Gateshead Millennium Bridge
+3 Tees Transporter Bridge | Transporter Bridge
+3 Pontcysyllte Aqueduct
+3 Royal Albert Bridge
+3 Britannia Bridge
+3 Silver Jubilee Bridge | Runcorn Bridge
+3 Mersey Gateway
+3 Øresund Bridge | Oresund Bridge
+3 Millau Viaduct
+3 Akashi Kaikyō Bridge | Akashi Kaikyo
+3 Pont du Gard
+3 Pont Neuf
+3 Chapel Bridge
+3 Stari Most
+3 Bay Bridge
+3 Verrazzano-Narrows Bridge | Verrazzano
+3 Glenfinnan Viaduct
+3 Ribblehead Viaduct
+*3 Bridge on the River Kwai
+
+## Name a famous building or landmark in the UK
+topic: Places
+theme: general
+1 Big Ben | Elizabeth Tower
+1 Buckingham Palace
+1 Stonehenge
+1 Tower of London
+1 London Eye
+1 Edinburgh Castle
+2 The Shard
+2 St Paul's Cathedral
+2 Westminster Abbey
+2 Houses of Parliament | Palace of Westminster
+2 Windsor Castle
+2 Hadrian's Wall
+2 Angel of the North
+2 Blackpool Tower
+2 Royal Liver Building | Liver Building
+2 Canterbury Cathedral
+2 York Minster
+2 Giant's Causeway
+2 Caernarfon Castle
+2 The Gherkin
+2 Nelson's Column
+2 Stirling Castle
+2 Eden Project
+3 Royal Albert Dock | Albert Dock
+3 Liverpool Cathedral
+3 Radcliffe Camera
+3 Kelvingrove
+3 Falkirk Wheel
+3 The Kelpies
+3 Battersea Power Station
+3 Tate Modern     # the former Bankside power station
+3 Sizewell B dome | Sizewell B
+3 Dounreay sphere | Dounreay     # the golf-ball-shaped fast reactor building
+3 Jodrell Bank
+3 Cutty Sark
+3 Royal Observatory | Greenwich Observatory
+3 Kew Gardens
+3 Ironbridge
+3 Salisbury Cathedral
+3 Durham Cathedral
+3 Conwy Castle
+3 Warwick Castle
+3 Titanic Belfast
+3 Cardiff Castle
+3 Brighton Pavilion | Royal Pavilion
+*3 Bankside
+
+## Name a famous ship or submarine
+topic: History
+theme: general
+1 Titanic | RMS Titanic
+1 Mayflower
+1 HMS Victory | Victory
+1 Mary Rose
+1 Cutty Sark
+2 HMS Dreadnought | Dreadnought     # also the first British nuclear submarine
+2 Queen Mary | RMS Queen Mary | Queen Mary 2
+2 Queen Elizabeth 2 | QE2
+2 Bismarck
+2 Lusitania
+2 Santa Maria
+2 Golden Hind
+2 HMS Beagle | Beagle
+2 SS Great Britain | Great Britain
+2 USS Nautilus | Nautilus     # the first nuclear-powered submarine
+2 HMS Belfast
+2 Endeavour | HMS Endeavour
+2 Endurance
+2 Bounty | HMS Bounty
+2 Yamato
+2 USS Enterprise     # the first nuclear-powered aircraft carrier
+2 HMS Queen Elizabeth
+2 USS Missouri
+3 Kursk     # a Russian nuclear submarine lost in 2000
+3 K-19
+3 NS Savannah     # a nuclear-powered merchant ship
+3 Lenin     # the first nuclear-powered icebreaker
+3 Otto Hahn     # a German nuclear-powered ship
+3 Mutsu     # a Japanese nuclear-powered ship
+3 Rainbow Warrior
+3 Marie Celeste | Mary Celeste
+3 HMS Warrior | Warrior
+3 Vasa
+3 Kon-Tiki
+3 Calypso
+3 Arctic Sunrise
+3 Sir David Attenborough | Boaty McBoatface
+3 Royal Yacht Britannia | Britannia
+3 HMS Conqueror     # the only nuclear submarine to sink a ship in combat
+3 HMS Hood
+3 Great Eastern | SS Great Eastern
+3 Thresher | USS Thresher
+*3 Sevmorput     # a nuclear-powered cargo ship
+
+## Name a subject you can study at GCSE or A level
+topic: Education
+1 Maths | mathematics
+1 English | English literature | English language
+1 Physics
+1 Chemistry
+1 Biology
+1 History
+2 Geography
+2 French
+2 Spanish
+2 German
+2 Art | art and design
+2 Music
+2 Drama
+2 Computer science | computing
+2 Religious studies | RE
+2 Physical education | PE
+2 Design and technology | DT
+2 Economics
+2 Business | business studies
+2 Psychology
+2 Sociology
+2 Further maths | further mathematics
+2 Combined science | double science
+2 Latin
+2 Politics | government and politics
+2 Media studies
+3 Classical civilisation
+3 Ancient Greek | Greek
+3 Electronics
+3 Geology
+3 Astronomy
+3 Statistics
+3 Philosophy
+3 Law
+3 Accounting
+3 Food preparation and nutrition | food technology
+3 Film studies
+3 Citizenship
+3 Environmental science
+3 Dance
+3 Engineering
+3 Welsh
+3 Mandarin | Chinese
+3 Archaeology
+*3 Textiles
+
+## Name a qualification, degree or professional title
+topic: Education
+1 GCSE
+1 A level
+1 Degree | bachelor's degree
+1 PhD | doctorate
+1 Master's | master's degree
+2 BSc
+2 BA
+2 MSc
+2 MA
+2 MEng
+2 MBA
+2 BTEC
+2 HND
+2 HNC
+2 NVQ
+2 Apprenticeship
+2 T level
+2 Scottish Highers | Highers
+2 International Baccalaureate | IB
+2 Chartered Engineer | CEng
+2 Incorporated Engineer | IEng
+2 Engineering Technician | EngTech
+2 Chartered Physicist | CPhys
+2 Chartered Chemist | CChem
+3 Chartered Scientist | CSci
+3 Chartered Radiation Protection Professional | CRadP
+3 Chartered Project Professional | ChPP
+3 Chartered Accountant | ACA | ACCA
+3 Chartered Manager | CMgr
+3 MPhys
+3 MChem
+3 MRes
+3 EngD
+3 PGCE
+3 PGDip | postgraduate diploma
+3 Foundation degree
+3 Degree apprenticeship
+3 MD
+3 DSc
+3 Professional Doctorate
+3 Fellowship | FRS
+*3 Radiation Protection Adviser certificate | RPA2000
+
+## Name a chocolate bar or sweet
+topic: Food
+theme: general
+1 Mars
+1 Snickers
+1 KitKat
+1 Twix
+1 Dairy Milk
+1 Galaxy
+2 Maltesers
+2 Bounty
+2 Milky Way
+2 Wispa
+2 Crunchie
+2 Flake
+2 Twirl
+2 Aero
+2 Double Decker
+2 Boost
+2 Picnic
+2 Toblerone
+2 Yorkie
+2 Lion bar | Lion
+2 Fudge
+2 Buttons
+2 Smarties
+2 M&M's | M&Ms
+2 Skittles
+2 Haribo
+2 Fruit Pastilles
+2 Wine gums
+2 Jelly babies
+3 Starbar
+3 Time Out
+3 Drifter
+3 Topic
+3 Fry's Chocolate Cream
+3 Fry's Turkish Delight | Turkish Delight
+3 Walnut Whip
+3 Curly Wurly
+3 Freddo
+3 Caramac
+3 Revels
+3 Rolo
+3 Munchies
+3 Sherbet lemons
+3 Rhubarb and custard
+3 Kendal Mint Cake     # made in Cumbria, taken up Everest in 1953
+*3 Atomic fireball | Atomic Fireball
+
+## Name a pudding or dessert
+topic: Food
+theme: general
+1 Apple crumble | crumble
+1 Cheesecake
+1 Ice cream
+1 Trifle
+1 Sticky toffee pudding
+1 Chocolate cake
+2 Tiramisu
+2 Brownie
+2 Eton mess
+2 Pavlova
+2 Bread and butter pudding
+2 Spotted dick
+2 Jam roly-poly
+2 Rice pudding
+2 Custard
+2 Banoffee pie
+2 Lemon meringue pie
+2 Crème brûlée | creme brulee
+2 Apple pie
+2 Christmas pudding
+2 Victoria sponge
+2 Jelly
+2 Mousse | chocolate mousse
+2 Profiteroles
+3 Sponge pudding
+3 Treacle tart
+3 Bakewell tart
+3 Summer pudding
+3 Syllabub
+3 Cranachan
+3 Knickerbocker glory
+3 Baked Alaska
+3 Arctic roll
+3 Black Forest gateau
+3 Panna cotta
+3 Crêpes | crepes
+3 Eccles cake
+3 Cumberland rum nicky     # a Cumbrian tart
+3 Queen of puddings
+3 Gypsy tart
+3 Manchester tart
+3 Affogato
+3 Semolina
+3 Tapioca
+3 Sorbet
+3 Fruit salad
+*3 Clootie dumpling
+
+## Name an item of clothing
+topic: Clothes
+theme: general
+1 T-shirt
+1 Jeans
+1 Jumper | sweater
+1 Coat
+1 Shirt
+1 Socks
+1 Shoes
+2 Trousers
+2 Dress
+2 Skirt
+2 Hat
+2 Scarf
+2 Gloves
+2 Jacket
+2 Hoodie
+2 Shorts
+2 Suit
+2 Tie
+2 Boots
+2 Trainers
+2 Cardigan
+2 Pyjamas
+2 Blouse
+2 Leggings
+2 Swimsuit | swimming costume
+3 Waistcoat
+3 Kilt
+3 Poncho
+3 Dungarees
+3 Overalls
+3 Cravat
+3 Bow tie
+3 Sari
+3 Kimono
+3 Beret
+3 Balaclava
+3 Cagoule
+3 Gilet
+3 Tights
+3 Braces
+3 Fleece
+3 Onesie
+3 Sarong
+3 Tabard
+3 Lab coat
+*3 Bolero
+
+## Name a room in a house or building
+topic: Home
+theme: general
+1 Kitchen
+1 Bedroom
+1 Bathroom
+1 Living room | lounge | sitting room
+1 Dining room
+2 Hallway | hall
+2 Study | office
+2 Utility room
+2 Garage
+2 Conservatory
+2 Attic | loft
+2 Basement | cellar
+2 Toilet | loo | WC
+2 Landing
+2 Spare room | guest room
+2 Playroom
+2 En suite
+2 Porch
+2 Pantry | larder
+3 Boot room
+3 Cloakroom
+3 Walk-in wardrobe | dressing room
+3 Nursery
+3 Library
+3 Games room
+3 Gym
+3 Cinema room
+3 Drawing room
+3 Parlour
+3 Scullery
+3 Box room
+3 Airing cupboard
+3 Wet room
+3 Snug
+3 Music room
+3 Sunroom
+3 Panic room | safe room
+3 Server room
+3 Control room
+3 Plant room
+*3 Fallout shelter | nuclear bunker
+
+## Name a word that rhymes with "fission"
+topic: Words
+theme: general
+1 Mission
+1 Position
+1 Condition
+1 Tradition
+1 Ambition
+1 Permission
+2 Admission
+2 Submission
+2 Commission
+2 Transmission
+2 Emission
+2 Omission
+2 Intermission
+2 Edition
+2 Addition
+2 Nutrition
+2 Competition
+2 Petition
+2 Ignition
+2 Tuition
+2 Intuition
+2 Partition
+2 Definition
+2 Exhibition
+2 Opposition
+2 Superstition
+2 Electrician
+2 Musician
+2 Magician
+2 Politician
+2 Technician
+2 Physician
+3 Optician
+3 Mathematician
+3 Statistician
+3 Dietitian
+3 Clinician
+3 Beautician
+3 Rendition
+3 Sedition
+3 Volition
+3 Expedition
+3 Prohibition
+3 Demolition
+3 Munition
+3 Remission
+3 Coalition
+3 Audition
+3 Acquisition
+3 Inquisition
+3 Recognition
+3 Proposition
+3 Composition
+3 Disposition
+3 Transition
+3 Repetition
+*3 Metaphysician
+
+## Name a trade or skilled job
+topic: Careers
+1 Electrician
+1 Plumber
+1 Carpenter | joiner
+1 Builder
+1 Welder
+1 Mechanic
+2 Bricklayer
+2 Plasterer
+2 Painter and decorator | decorator
+2 Roofer
+2 Scaffolder
+2 Tiler
+2 Glazier
+2 Gas engineer | Gas Safe engineer
+2 Locksmith
+2 Stonemason
+2 Landscaper | gardener
+2 Fitter | pipefitter
+2 Machinist
+2 Crane operator
+2 Surveyor
+2 Steel fixer
+3 Steeplejack
+3 Thatcher
+3 Blacksmith
+3 Farrier
+3 Cooper
+3 Wheelwright
+3 Upholsterer
+3 Cabinet maker
+3 Instrument technician
+3 Rigger
+3 Fabricator
+3 Lagger | insulation engineer
+3 Millwright
+3 Toolmaker
+3 Shipwright
+3 Sheet metal worker
+3 Glassblower
+3 Boilermaker
+*3 Decontamination operative     # cleans up radioactive contamination
+
+## Name a piece of construction plant or machinery
+topic: Engineering
+1 Crane | tower crane
+1 Digger | excavator
+1 Bulldozer | dozer
+1 Dumper | dump truck
+1 Cement mixer | concrete mixer
+2 JCB | backhoe loader
+2 Forklift
+2 Road roller | steamroller
+2 Cherry picker | MEWP
+2 Scissor lift
+2 Telehandler
+2 Mobile crane
+2 Crawler crane
+2 Piling rig
+2 Tipper lorry | tipper
+2 Concrete pump
+2 Grader
+2 Compactor | plate compactor | wacker plate
+2 Skid steer | Bobcat
+2 Jackhammer | pneumatic drill
+2 Generator
+3 Tunnel boring machine | TBM
+3 Asphalt paver | paver
+3 Trencher
+3 Scraper
+3 Pile driver
+3 Dragline
+3 Wheel loader
+3 Demolition robot | Brokk     # also used to dismantle radioactive plant
+3 Gantry crane
+3 Goliath crane
+3 Big Carl     # one of the world's largest land cranes, at Hinkley Point C
+3 Mini digger
+3 Road planer
+3 Slipform paver
+3 Vibratory roller
+*3 Kentledge
+
+## Name something you'd find in an office
+topic: Business
+1 Desk
+1 Chair | office chair
+1 Computer | PC | laptop
+1 Printer
+1 Stapler
+2 Filing cabinet
+2 Photocopier
+2 Phone | telephone
+2 Monitor | screen
+2 Keyboard
+2 Mouse
+2 Whiteboard
+2 Kettle
+2 Water cooler
+2 Pens
+2 Paper clips
+2 Hole punch
+2 Post-it notes | sticky notes
+2 Notebook
+2 Calendar
+2 Shredder
+2 Plant
+2 Coat stand
+2 Bin
+3 Franking machine
+3 Laminator
+3 Sellotape | tape dispenser
+3 Rubber band
+3 Drawing pins
+3 Highlighter
+3 Ring binder | lever arch file
+3 Desk lamp
+3 Footrest
+3 Headset
+3 Docking station
+3 Fire extinguisher
+3 Noticeboard
+3 Pigeonholes
+3 Fax machine
+3 Rolodex
+*3 Paperweight
+
+## Name a kind of document you might write or receive at work
+topic: Business
+1 Email
+1 Report
+1 Invoice
+1 Contract
+1 Letter
+2 Memo
+2 Minutes | meeting minutes
+2 Agenda
+2 Proposal
+2 Presentation
+2 Spreadsheet
+2 Policy
+2 Procedure
+2 Risk assessment
+2 Business case
+2 Budget
+2 CV | résumé
+2 Job description
+2 Purchase order
+2 Timesheet
+2 Payslip
+2 Newsletter
+3 Safety case
+3 Method statement
+3 Permit to work
+3 Technical specification | spec
+3 Statement of work
+3 Terms of reference
+3 Non-disclosure agreement | NDA
+3 Memorandum of understanding | MoU
+3 Service level agreement | SLA
+3 Tender | invitation to tender | ITT
+3 Project initiation document | PID
+3 Lessons learned report
+3 Audit report
+3 Non-conformance report | NCR
+3 Engineering change request | change request
+3 Condition report
+3 White paper
+3 Briefing note
+*3 Wiring diagram
+
+## Name an illness or disease
+topic: Medicine
+1 Cold | common cold
+1 Flu | influenza
+1 Covid | COVID-19 | coronavirus
+1 Cancer
+1 Diabetes
+1 Chickenpox
+2 Measles
+2 Mumps
+2 Asthma
+2 Malaria
+2 Tuberculosis | TB
+2 Pneumonia
+2 Heart disease
+2 Stroke
+2 Dementia | Alzheimer's
+2 Parkinson's
+2 Arthritis
+2 Norovirus
+2 Tonsillitis
+2 Bronchitis
+2 Meningitis
+2 Hepatitis
+2 HIV | AIDS
+2 Ebola
+3 Cholera
+3 Typhoid
+3 Polio
+3 Smallpox
+3 Tetanus
+3 Rabies
+3 Leprosy
+3 Scurvy
+3 Rickets
+3 Gout
+3 Lupus
+3 Shingles
+3 Sepsis
+3 Lyme disease
+3 Whooping cough
+3 Acute radiation syndrome | radiation sickness
+3 Silicosis
+3 Asbestosis
+3 Legionnaires' disease
+3 Mesothelioma
+*3 Radium jaw     # suffered by the "Radium Girls" who painted watch dials
+
+## Name a vitamin or mineral in your diet
+topic: Medicine
+1 Vitamin C
+1 Vitamin D
+1 Iron
+1 Calcium
+1 Vitamin A
+2 Vitamin B12
+2 Vitamin E
+2 Vitamin K
+2 Vitamin B6
+2 Folic acid | folate | vitamin B9
+2 Potassium
+2 Zinc
+2 Magnesium
+2 Sodium | salt
+2 Iodine     # the thyroid needs it, which is why iodine tablets block radioactive iodine
+2 Thiamine | vitamin B1
+2 Riboflavin | vitamin B2
+2 Niacin | vitamin B3
+2 Omega-3
+3 Biotin | vitamin B7
+3 Pantothenic acid | vitamin B5
+3 Selenium
+3 Copper
+3 Manganese
+3 Chromium
+3 Molybdenum
+3 Phosphorus
+3 Fluoride
+3 Chloride
+3 Choline
+3 Sulphur
+*3 Cobalt     # at the heart of vitamin B12
+
+## Name an ocean or sea
+topic: Geography
+theme: general
+1 Atlantic Ocean | Atlantic
+1 Pacific Ocean | Pacific
+1 Indian Ocean
+1 Arctic Ocean
+1 Mediterranean Sea | Mediterranean
+1 North Sea
+2 Southern Ocean
+2 Irish Sea     # Sellafield discharges into it
+2 Caribbean Sea
+2 Red Sea
+2 Black Sea
+2 Dead Sea
+2 Baltic Sea
+2 Caspian Sea
+2 Celtic Sea
+2 English Channel
+2 Adriatic Sea
+2 Aegean Sea
+2 South China Sea
+2 Arabian Sea
+2 Norwegian Sea
+3 Barents Sea     # where the Kursk submarine sank
+3 Kara Sea     # Soviet reactors were dumped there
+3 Sea of Japan
+3 Yellow Sea
+3 Coral Sea
+3 Tasman Sea
+3 Bering Sea
+3 Sea of Okhotsk
+3 Sargasso Sea
+3 Tyrrhenian Sea
+3 Ionian Sea
+3 Ligurian Sea
+3 Sea of Marmara
+3 Labrador Sea
+3 Weddell Sea
+3 Ross Sea
+3 Bay of Biscay
+3 Gulf of Mexico
+3 Persian Gulf
+3 Sea of Azov
+3 Aral Sea
+*3 Sea of the Hebrides
+
+## Name a video game
+topic: Games
+theme: general
+1 Minecraft
+1 Tetris
+1 Pac-Man
+1 Super Mario Bros. | Mario | Super Mario
+1 Fortnite
+1 FIFA | EA Sports FC
+2 Grand Theft Auto | GTA
+2 Call of Duty
+2 The Legend of Zelda | Zelda
+2 Pokémon | Pokemon
+2 Sonic the Hedgehog | Sonic
+2 Space Invaders
+2 Candy Crush
+2 The Sims
+2 Halo
+2 Mario Kart
+2 Animal Crossing
+2 Among Us
+2 Roblox
+2 World of Warcraft
+2 Angry Birds
+2 Street Fighter
+2 Doom
+2 Tomb Raider
+2 Fallout     # set after a nuclear war
+3 Half-Life
+3 Portal
+3 Elden Ring
+3 Dark Souls
+3 The Witcher
+3 Red Dead Redemption
+3 Skyrim | The Elder Scrolls
+3 Overwatch
+3 League of Legends
+3 Counter-Strike
+3 Donkey Kong
+3 Frogger
+3 Asteroids
+3 Pong
+3 Lemmings
+3 Stardew Valley
+3 Metal Gear Solid     # its plots revolve around nuclear weapons
+3 S.T.A.L.K.E.R. | Stalker     # set in the Chernobyl zone
+3 Kerbal Space Program
+3 SimCity
+3 Civilization | Civ
+*3 Nuclear Throne
+
+## Name a children's TV programme
+topic: Film and TV
+theme: general
+1 Blue Peter
+1 Teletubbies
+1 Peppa Pig
+1 Thomas the Tank Engine | Thomas & Friends
+1 Bluey
+2 Sesame Street
+2 The Magic Roundabout
+2 Postman Pat
+2 Fireman Sam
+2 Bob the Builder
+2 Tweenies
+2 Tracy Beaker | The Story of Tracy Beaker
+2 Grange Hill
+2 Byker Grove
+2 SpongeBob SquarePants | SpongeBob
+2 Newsround
+2 Art Attack
+2 Rugrats
+2 Scooby-Doo
+2 Thunderbirds
+2 Bagpuss
+2 Button Moon
+2 The Clangers | Clangers
+2 Danger Mouse
+2 Balamory
+2 In the Night Garden
+2 Hey Duggee
+3 Rainbow
+3 Play School
+3 Jackanory
+3 Take Hart
+3 Going Live!
+3 Live & Kicking
+3 SM:TV Live | SMTV
+3 Record Breakers
+3 How 2
+3 Rentaghost
+3 Chucklevision
+3 Round the Twist
+3 The Raggy Dolls
+3 Dungeons & Dragons
+3 Count Duckula
+3 Willo the Wisp
+3 Noddy
+3 The Wombles
+3 Camberwick Green
+3 Trumpton
+*3 Chigley
+
+## Name a Doctor Who monster, villain or companion
+topic: Film and TV
+theme: general
+1 Daleks | Dalek
+1 Cybermen | Cyberman
+1 The Master | Master
+1 Weeping Angels
+1 K9
+2 Davros
+2 Sontarans
+2 Silurians
+2 Ice Warriors
+2 Autons
+2 Zygons
+2 The Silence
+2 Ood
+2 Slitheen
+2 Adipose
+2 Vashta Nerada
+2 Rose Tyler | Rose
+2 Martha Jones | Martha
+2 Donna Noble | Donna
+2 Amy Pond | Amy
+2 Rory Williams | Rory
+2 Clara Oswald | Clara
+2 River Song
+2 Captain Jack Harkness | Jack Harkness
+2 Sarah Jane Smith | Sarah Jane
+2 Bill Potts
+2 Yasmin Khan | Yaz
+3 Great Intelligence
+3 Rani
+3 Omega
+3 Rassilon
+3 Sea Devils
+3 Axons
+3 Krynoids
+3 Sutekh
+3 Nestene Consciousness
+3 Judoon
+3 Sycorax
+3 Brigadier | Brigadier Lethbridge-Stewart
+3 Leela
+3 Romana
+3 Ace
+3 Tegan
+3 Peri
+3 Jamie McCrimmon | Jamie
+3 Susan Foreman | Susan
+3 Ian Chesterton
+3 Barbara Wright
+*3 Adric
+
+## Name a British soap opera or long-running drama
+topic: Film and TV
+theme: general
+1 EastEnders
+1 Coronation Street | Corrie
+1 Emmerdale
+1 Hollyoaks
+1 Brookside
+2 Neighbours
+2 Home and Away
+2 Casualty
+2 Holby City
+2 Doctors
+2 The Bill
+2 Crossroads
+2 Byker Grove
+2 Grange Hill
+2 River City
+2 Pobol y Cwm
+2 Heartbeat
+2 The Archers
+2 Waterloo Road
+2 Footballers' Wives
+3 Dallas
+3 Dynasty
+3 Family Affairs
+3 Eldorado
+3 Albion Market
+3 Howards' Way
+3 Take the High Road
+3 Peak Practice
+3 London's Burning
+3 Soldier Soldier
+3 Dr Finlay
+3 Ballykissangel
+3 All Creatures Great and Small
+3 Monarch of the Glen
+3 The Royal
+3 Where the Heart Is
+3 Bad Girls
+*3 Prisoner Cell Block H
+
+## Name a film set in space
+topic: Film and TV
+theme: general
+1 Star Wars
+1 Gravity
+1 Interstellar
+1 The Martian
+1 Apollo 13
+1 Alien
+2 2001: A Space Odyssey | 2001
+2 Star Trek
+2 Guardians of the Galaxy
+2 Armageddon     # a nuclear bomb to split an asteroid
+2 Avatar
+2 WALL-E
+2 Moon
+2 Sunshine     # a crew carrying a huge nuclear bomb to restart the Sun
+2 Ad Astra
+2 First Man
+2 Hidden Figures
+2 Passengers
+2 Solaris
+2 Aliens
+2 Event Horizon
+2 Lightyear
+2 Dune
+2 Independence Day
+2 Space Jam
+3 Silent Running
+3 Dark Star     # a bomb with a mind of its own
+3 Contact
+3 Prometheus
+3 Life
+3 Galaxy Quest
+3 Spaceballs
+3 Barbarella
+3 Serenity
+3 Pandorum
+3 High Life
+3 Titan A.E.
+3 Treasure Planet
+3 The Right Stuff
+3 Deep Impact
+3 Space Cowboys
+3 Mission to Mars
+3 Red Planet
+3 Elysium
+3 Europa Report
+*3 Capricorn One
+
+## Name a famous band or pop group
+topic: Music
+theme: general
+1 The Beatles | Beatles
+1 Queen
+1 The Rolling Stones | Rolling Stones
+1 Oasis
+1 Coldplay
+1 ABBA
+2 Pink Floyd
+2 Led Zeppelin
+2 U2
+2 Radiohead
+2 Arctic Monkeys
+2 Take That
+2 Spice Girls
+2 One Direction
+2 Little Mix
+2 The Who
+2 The Clash
+2 The Smiths
+2 Blur
+2 Muse
+2 Fleetwood Mac
+2 Nirvana
+2 Metallica
+2 AC/DC
+2 Duran Duran
+2 Depeche Mode
+3 Kraftwerk     # recorded an album called Radio-Activity
+3 Orchestral Manoeuvres in the Dark | OMD     # wrote "Enola Gay"
+3 Imagine Dragons     # "Radioactive"
+3 Frankie Goes to Hollywood     # "Two Tribes"
+3 The Stone Roses
+3 Joy Division
+3 New Order
+3 Echo & the Bunnymen
+3 The La's
+3 The Zutons
+3 The Farm
+3 Elbow
+3 Pulp
+3 Suede
+3 The Cure
+3 Genesis
+3 Iron Maiden
+3 Black Sabbath
+3 Sugababes
+3 Girls Aloud
+3 Westlife
+3 Boyzone
+3 Steps
+3 S Club 7
+*3 Public Service Broadcasting     # made the album The Race for Space
+
+## Name a town or city in Scotland
+topic: Places
+theme: general
+1 Edinburgh
+1 Glasgow
+1 Aberdeen
+1 Dundee
+1 Inverness
+1 Stirling
+2 Perth
+2 St Andrews
+2 Paisley
+2 Falkirk
+2 Ayr
+2 Kilmarnock
+2 Dunfermline
+2 Kirkcaldy
+2 Livingston
+2 East Kilbride
+2 Fort William
+2 Oban
+2 Dumfries
+2 Motherwell
+2 Hamilton
+2 Greenock
+3 Thurso     # near Dounreay
+3 Wick
+3 Elgin
+3 Nairn
+3 Peterhead
+3 Fraserburgh
+3 Montrose
+3 Arbroath
+3 Forfar
+3 Pitlochry
+3 Aviemore
+3 Stranraer
+3 Kirkwall
+3 Lerwick
+3 Stornoway
+3 Portree
+3 Dunbar     # near Torness
+3 West Kilbride     # near Hunterston
+3 Annan     # near Chapelcross
+3 Helensburgh     # near Faslane
+3 Coatbridge
+3 Cumbernauld
+3 Irvine
+3 Galashiels
+3 Hawick
+3 Musselburgh
+*3 Lossiemouth
+
+## Name a town or city in Wales
+topic: Places
+theme: general
+1 Cardiff
+1 Swansea
+1 Newport
+1 Wrexham
+1 Bangor
+2 Aberystwyth
+2 Llandudno
+2 Conwy
+2 Caernarfon
+2 Carmarthen
+2 Pembroke
+2 Tenby
+2 Brecon
+2 Merthyr Tydfil
+2 Bridgend
+2 Barry
+2 Llanelli
+2 Neath
+2 Port Talbot
+2 Holyhead
+2 St Davids
+3 Pontypridd
+3 Rhyl
+3 Prestatyn
+3 Colwyn Bay
+3 Abergavenny
+3 Monmouth
+3 Chepstow
+3 Haverfordwest
+3 Milford Haven
+3 Fishguard
+3 Cardigan
+3 Machynlleth
+3 Dolgellau
+3 Porthmadog
+3 Blaenau Ffestiniog     # near Trawsfynydd
+3 Cemaes     # next to Wylfa
+3 Amlwch
+3 Llangefni
+3 Beaumaris
+3 Welshpool
+3 Newtown
+3 Llandrindod Wells
+3 Builth Wells
+3 Ebbw Vale
+3 Caerphilly
+3 Cwmbran
+3 Mold
+3 Flint
+*3 Llanfairpwllgwyngyll | Llanfair PG
+
+## Name a kitchen utensil or gadget
+topic: Home
+theme: general
+1 Knife
+1 Fork
+1 Spoon | wooden spoon
+1 Whisk
+1 Spatula
+1 Tin opener | can opener
+2 Peeler
+2 Grater
+2 Colander
+2 Sieve
+2 Ladle
+2 Rolling pin
+2 Tongs
+2 Chopping board
+2 Masher | potato masher
+2 Garlic press
+2 Corkscrew | bottle opener
+2 Measuring jug
+2 Scales | kitchen scales
+2 Frying pan
+2 Saucepan
+2 Baking tray
+2 Mixing bowl
+2 Oven gloves
+3 Mandoline
+3 Zester
+3 Pestle and mortar
+3 Fish slice
+3 Slotted spoon
+3 Pastry brush
+3 Piping bag
+3 Salad spinner
+3 Ice cream scoop
+3 Melon baller
+3 Nutcracker
+3 Egg timer
+3 Meat thermometer
+3 Cleaver
+3 Wok
+3 Skewer
+3 Lemon squeezer | juicer
+3 Cafetière | French press
+*3 Spurtle     # a Scottish porridge stirrer
+
+## Name a piece of furniture
+topic: Home
+theme: general
+1 Chair
+1 Table
+1 Bed
+1 Sofa | settee | couch
+1 Wardrobe
+1 Desk
+2 Bookcase | bookshelf
+2 Chest of drawers
+2 Armchair
+2 Stool
+2 Bench
+2 Cupboard
+2 Sideboard
+2 Coffee table
+2 Bedside table
+2 Dressing table
+2 Dining table
+2 Bunk bed
+2 Recliner
+2 Footstool | pouffe
+2 Cabinet
+2 Futon
+3 Ottoman
+3 Chaise longue
+3 Dresser | Welsh dresser
+3 Chest | blanket box
+3 Rocking chair
+3 Hammock
+3 Chesterfield
+3 Tallboy
+3 Bureau
+3 Hatstand
+3 Nest of tables
+3 Console table
+3 Cot
+3 Crib
+3 Day bed
+3 Four-poster bed
+3 Grandfather clock
+3 Display cabinet
+3 Hall table
+*3 Whatnot
+
+## Name a pizza topping
+topic: Food
+theme: general
+1 Cheese | mozzarella
+1 Pepperoni
+1 Ham
+1 Mushrooms
+1 Pineapple
+1 Tomato
+2 Onion | red onion
+2 Peppers
+2 Olives
+2 Chicken
+2 Sweetcorn
+2 Jalapeños | jalapenos
+2 Sausage
+2 Bacon
+2 Spinach
+2 Anchovies
+2 Tuna
+2 Beef | minced beef
+2 Chorizo
+2 Salami
+2 Basil
+2 Garlic
+3 Rocket
+3 Prawns
+3 Egg
+3 Goat's cheese
+3 Artichoke
+3 Capers
+3 Sun-dried tomatoes
+3 Pesto
+3 Barbecue sauce
+3 Parma ham | prosciutto
+3 Nduja
+3 Chilli flakes
+3 Feta
+3 Gorgonzola
+3 Aubergine
+3 Courgette
+3 Pine nuts
+3 Truffle
+3 Figs
+3 Potato
+*3 Haggis
+
+## Name a flavour of crisps
+topic: Food
+theme: general
+1 Ready salted | plain
+1 Salt and vinegar
+1 Cheese and onion
+1 Prawn cocktail
+1 Smoky bacon
+2 Roast chicken
+2 Barbecue | BBQ
+2 Sour cream and chive
+2 Sweet chilli
+2 Salt and pepper | sea salt and black pepper
+2 Beef | roast beef
+2 Worcester sauce
+2 Pickled onion | Monster Munch
+2 Paprika
+2 Marmite
+2 Steak
+2 Tomato ketchup
+2 Cheddar
+2 Chilli
+3 Thai sweet chilli
+3 Balsamic vinegar
+3 Sea salt and cider vinegar
+3 Lamb and mint
+3 Roast beef and horseradish
+3 Chicken tikka masala
+3 Pizza
+3 Turkey and stuffing
+3 Pigs in blankets
+3 Sausage and brown sauce
+3 Hedgehog
+3 Lime and coriander
+3 Honey mustard
+3 Smoked paprika
+3 Jalapeño
+3 Sriracha
+3 Hot and spicy
+3 Roast ox
+3 Bovril
+3 Branston pickle
+*3 Cockles
+
+## Name a famous person from, or closely linked to, Liverpool or Merseyside
+topic: People
+theme: general
+1 John Lennon | Lennon
+1 Paul McCartney | McCartney
+1 Ringo Starr | Ringo
+1 George Harrison
+1 Steven Gerrard | Gerrard
+1 Cilla Black
+2 Wayne Rooney | Rooney
+2 Jamie Carragher | Carragher
+2 Trent Alexander-Arnold
+2 Paul O'Grady | Lily Savage
+2 Ken Dodd
+2 Jimmy Tarbuck
+2 Kim Cattrall
+2 Daniel Craig     # grew up on the Wirral
+2 Jodie Comer
+2 Stephen Graham
+2 John Bishop
+2 Melanie C | Mel C
+2 Gerry Marsden | Gerry and the Pacemakers
+2 Coleen Rooney
+2 Jason Isaacs
+2 Tom Baker
+2 Cherie Blair
+2 Ricky Tomlinson
+3 Willy Russell
+3 Alan Bleasdale
+3 Carol Ann Duffy
+3 Roger McGough
+3 Simon Rattle
+3 Holly Johnson
+3 Atomic Kitten     # a Liverpool girl group
+3 Pete Burns
+3 Jimmy McGovern
+3 Joseph Rotblat     # worked in Liverpool with Chadwick before leaving the Manhattan Project
+3 James Chadwick     # born in Cheshire; professor of physics at Liverpool, 1935-48
+3 Ronald Ross     # Nobel Prize for malaria work, in Liverpool
+3 William Gladstone
+3 Eleanor Rathbone
+3 Bessie Braddock
+3 Jeremiah Horrocks
+3 Dixie Dean
+*3 Arthur Askey
+
+## Name a Beatles song
+topic: Music
+theme: general
+1 Hey Jude
+1 Yesterday
+1 Let It Be
+1 Yellow Submarine
+1 Help!
+1 Penny Lane
+1 Strawberry Fields Forever
+2 She Loves You
+2 I Want to Hold Your Hand
+2 Love Me Do
+2 A Hard Day's Night
+2 Twist and Shout
+2 Come Together
+2 Here Comes the Sun
+2 Something
+2 All You Need Is Love
+2 Eleanor Rigby
+2 Lucy in the Sky with Diamonds
+2 With a Little Help from My Friends
+2 Sgt. Pepper's Lonely Hearts Club Band | Sgt Pepper
+2 Ticket to Ride
+2 Can't Buy Me Love
+2 Get Back
+2 The Long and Winding Road
+2 Blackbird
+2 In My Life
+3 Nowhere Man
+3 Drive My Car
+3 Day Tripper
+3 Paperback Writer
+3 Michelle
+3 Norwegian Wood
+3 Revolution
+3 Helter Skelter
+3 Ob-La-Di, Ob-La-Da
+3 While My Guitar Gently Weeps
+3 Back in the U.S.S.R.
+3 A Day in the Life
+3 I Am the Walrus
+3 Octopus's Garden
+3 Taxman
+3 Tomorrow Never Knows
+3 Across the Universe
+3 Good Day Sunshine
+3 Here, There and Everywhere
+3 Don't Let Me Down
+*3 Maxwell's Silver Hammer
+
+## Name a hobby or pastime
+topic: Hobbies
+theme: general
+1 Reading
+1 Gardening
+1 Cooking
+1 Fishing
+1 Painting
+1 Running
+2 Knitting
+2 Photography
+2 Hiking | hillwalking | walking
+2 Cycling
+2 Swimming
+2 Gaming | video games
+2 Baking
+2 Birdwatching
+2 Chess
+2 Yoga
+2 Dancing
+2 Singing | choir
+2 Playing an instrument
+2 Crosswords
+2 Jigsaws | jigsaw puzzles
+2 Camping
+2 Climbing | bouldering
+2 Pottery
+3 Stamp collecting | philately
+3 Coin collecting | numismatics
+3 Trainspotting
+3 Astronomy | stargazing
+3 Metal detecting
+3 Model railways
+3 Origami
+3 Calligraphy
+3 Woodworking
+3 Embroidery
+3 Crochet
+3 Geocaching
+3 Beekeeping
+3 Amateur radio | ham radio
+3 Bell-ringing | campanology
+3 Fell running
+3 Orienteering
+3 Scuba diving
+3 Kite flying
+3 Drone flying
+3 Wild swimming
+3 Sudoku
+*3 Collecting uranium glass     # vaseline glass glows green under UV light
+
+## Name a city that has hosted the Olympic Games (summer or winter)
+topic: Sport
+theme: general
+1 London
+1 Paris
+1 Los Angeles
+1 Beijing
+1 Tokyo
+1 Rio de Janeiro | Rio
+2 Sydney
+2 Athens
+2 Barcelona
+2 Atlanta
+2 Seoul
+2 Moscow
+2 Montreal
+2 Munich
+2 Mexico City
+2 Rome
+2 Melbourne
+2 Berlin
+2 Amsterdam
+2 Stockholm
+2 Helsinki
+2 Antwerp
+3 St Louis
+3 Lake Placid
+3 Calgary
+3 Vancouver
+3 Salt Lake City
+3 Turin
+3 Sochi
+3 Pyeongchang
+3 Nagano
+3 Sapporo
+3 Lillehammer
+3 Albertville
+3 Sarajevo
+3 Innsbruck
+3 Grenoble
+3 Squaw Valley
+3 Cortina d'Ampezzo
+3 Oslo
+3 St Moritz
+3 Garmisch-Partenkirchen
+3 Chamonix
+*3 Milan     # co-host of the 2026 Winter Games
+
+## Name a river outside the UK
+topic: Geography
+theme: general
+1 Nile
+1 Amazon
+1 Mississippi
+1 Danube
+1 Rhine
+2 Yangtze
+2 Ganges
+2 Seine
+2 Volga
+2 Mekong
+2 Congo
+2 Zambezi
+2 Tigris
+2 Euphrates
+2 Jordan
+2 Rio Grande
+2 Colorado
+2 Missouri
+2 Hudson
+2 St Lawrence
+2 Loire
+2 Rhône | Rhone     # lined with nuclear power stations
+2 Tiber
+2 Elbe
+2 Indus
+3 Yellow River | Huang He
+3 Niger
+3 Orinoco
+3 Paraná
+3 Murray
+3 Darling
+3 Mackenzie
+3 Yukon
+3 Ob
+3 Yenisei
+3 Lena
+3 Dnieper     # runs near Chernobyl
+3 Pripyat     # the river beside Chernobyl
+3 Columbia     # Hanford sits on it
+3 Savannah     # the Savannah River Site
+3 Tennessee
+3 Vistula
+3 Oder
+3 Po
+3 Ebro
+3 Tagus
+3 Douro
+3 Garonne
+3 Meuse
+3 Scheldt
+*3 Techa     # heavily polluted by the Mayak plant
+
+## Name a volcano
+topic: Geography
+theme: general
+1 Mount Vesuvius | Vesuvius
+1 Mount Etna | Etna
+1 Mount Fuji | Fuji
+1 Krakatoa
+1 Mount St Helens | St Helens
+2 Kilauea
+2 Mauna Loa
+2 Mauna Kea
+2 Eyjafjallajökull | Eyjafjallajokull
+2 Stromboli
+2 Mount Pinatubo | Pinatubo
+2 Tambora
+2 Mount Kilimanjaro | Kilimanjaro
+2 Yellowstone
+2 Popocatépetl | Popocatepetl
+2 Cotopaxi
+2 Mount Rainier
+2 Hekla
+2 Mount Pelée | Pelee
+2 Arthur's Seat     # an extinct volcano in Edinburgh
+3 Mount Erebus
+3 Nyiragongo
+3 Sakurajima
+3 Mount Agung
+3 Mount Merapi
+3 Taal
+3 Santorini | Thera
+3 Vulcano
+3 Campi Flegrei
+3 Teide
+3 Grímsvötn | Grimsvotn
+3 Laki
+3 Katla
+3 Surtsey
+3 Mount Hood
+3 Mount Shasta
+3 Mount Ararat
+3 Mount Elbrus
+3 Ojos del Salado
+3 Chimborazo
+3 Mount Ruapehu
+3 White Island | Whakaari
+3 Hunga Tonga
+3 La Palma | Cumbre Vieja
+3 Soufrière Hills | Montserrat
+3 Edinburgh Castle Rock | Castle Rock
+*3 Olympus Mons     # on Mars
+
+## Name something that glows in the dark or gives off its own light
+topic: Science
+1 Glow stick
+1 Firefly | glow-worm
+1 Jellyfish
+1 Stars | star
+1 Sun
+2 Glow-in-the-dark stars | glow stars
+2 Luminous watch | watch dial
+2 Exit sign
+2 Anglerfish
+2 Fungi | glowing mushrooms | foxfire
+2 Plankton | bioluminescent plankton | sea sparkle
+2 Candle
+2 Lava
+2 Lightning
+2 Aurora | northern lights
+2 Phone screen
+2 Neon sign
+2 LED
+2 Torch
+2 Fire
+3 Cherenkov radiation | Cherenkov glow     # the blue glow in a reactor pool
+3 Radium paint     # used on old watch dials
+3 Tritium light | betalight | GTLS     # tritium gas lights
+3 Uranium glass | vaseline glass     # glows green under UV
+3 Phosphorus
+3 Tonic water     # under UV light
+3 Scorpions     # under UV light
+3 Comet
+3 Meteor | shooting star
+3 Will-o'-the-wisp
+3 Krill
+3 Squid | firefly squid
+3 Vampire squid
+3 Railroad worm
+3 Hot metal | red-hot iron
+3 Plasma
+3 Cathode ray tube | CRT
+3 Fluorescent tube
+3 Scintillator     # glows when radiation hits it
+*3 Demon core     # a flash of blue light in the 1946 criticality accident
+
+## Name a phrase or idiom that uses a nuclear or science word
+topic: Words
+theme: general
+1 Nuclear option
+1 Meltdown
+1 Half-life
+1 Chain reaction
+1 Critical mass
+1 Quantum leap
+2 Go nuclear
+2 Fallout
+2 Ground zero
+2 Rocket science | it's not rocket science
+2 Brain surgery
+2 Black hole
+2 Catalyst
+2 Litmus test
+2 Big bang
+2 Radioactive     # as in a toxic subject
+2 Nuclear family
+2 Atomic age
+2 Magnetic personality
+2 Good chemistry | chemistry
+2 Tipping point
+2 Light years ahead
+2 Elementary, my dear Watson | elementary
+2 Lowest common denominator
+3 Split the atom | splitting the atom
+3 Glowing review
+3 Quantum of solace
+3 Inertia
+3 Mushroom cloud
+3 Doomsday clock
+3 Nuclear winter
+3 In the same orbit
+3 Centre of gravity
+3 Equal and opposite reaction
+3 Survival of the fittest
+3 Going critical | go critical
+3 Dark matter
+3 Blast radius
+3 Exponential growth
+*3 Schrödinger's cat | Schrodinger's cat
+
+## Name a famous woman in science, engineering or medicine
+topic: People
+theme: general
+1 Marie Curie
+1 Rosalind Franklin
+1 Ada Lovelace
+1 Florence Nightingale
+1 Jane Goodall
+2 Lise Meitner     # explained nuclear fission
+2 Dorothy Hodgkin
+2 Jocelyn Bell Burnell
+2 Katherine Johnson
+2 Mary Seacole
+2 Irène Joliot-Curie | Irene Joliot-Curie
+2 Hedy Lamarr
+2 Grace Hopper
+2 Mary Anning
+2 Caroline Herschel
+2 Elizabeth Garrett Anderson
+2 Rachel Carson
+2 Valerie Thomas
+2 Helen Sharman     # the first Briton in space
+2 Maggie Aderin-Pocock
+2 Chien-Shiung Wu
+3 Maria Goeppert Mayer     # the nuclear shell model
+3 Emmy Noether
+3 Harriet Brooks
+3 Marietta Blau
+3 Leona Woods     # built the first reactor with Fermi
+3 Katharine Way
+3 Edith Clarke
+3 Hertha Ayrton
+3 Rosalind Pitt-Rivers
+3 Kathleen Lonsdale
+3 Vera Rubin
+3 Cecilia Payne-Gaposchkin
+3 Barbara McClintock
+3 Tu Youyou
+3 Jennifer Doudna
+3 Sarah Gilbert
+3 Donna Strickland
+3 Andrea Ghez
+3 Frances Arnold
+3 Emmanuelle Charpentier
+3 Dame Sue Ion     # a leading British nuclear engineer
+3 Elsie Widdowson
+3 Eunice Newton Foote
+3 Nettie Stevens
+3 Alice Ball
+*3 Mildred Dresselhaus
+
+## Name something you'd find in a bathroom
+topic: Home
+theme: general
+1 Toilet
+1 Bath
+1 Shower
+1 Sink | basin
+1 Toothbrush
+1 Towel
+2 Toothpaste
+2 Soap
+2 Shampoo
+2 Mirror
+2 Toilet roll | toilet paper
+2 Bath mat
+2 Shower curtain
+2 Razor
+2 Conditioner
+2 Shower gel
+2 Hairbrush | comb
+2 Towel rail | radiator
+2 Scales | bathroom scales
+2 Extractor fan
+2 Plunger
+2 Toilet brush
+3 Bidet
+3 Loofah
+3 Sponge
+3 Cotton buds
+3 Mouthwash
+3 Floss | dental floss
+3 Deodorant
+3 Bath bomb
+3 Rubber duck
+3 Medicine cabinet
+3 Laundry basket
+3 Tiles
+3 Grout
+3 Bath salts
+3 Pumice stone
+3 Nail clippers
+3 Air freshener
+3 Shaving foam
+*3 Shower radio
+
+## Name a type of dance
+topic: Music
+theme: general
+1 Ballet
+1 Salsa
+1 Tango
+1 Waltz
+1 Tap
+1 Hip hop
+2 Foxtrot
+2 Cha-cha | cha-cha-cha
+2 Rumba
+2 Samba
+2 Jive
+2 Quickstep
+2 Paso doble
+2 Charleston
+2 Flamenco
+2 Breakdancing | breaking
+2 Contemporary
+2 Jazz
+2 Line dancing
+2 Irish dancing
+2 Highland dancing
+2 Ceilidh
+2 Morris dancing
+2 Belly dancing
+2 Bollywood
+2 Zumba
+3 Lindy hop
+3 Swing
+3 Bachata
+3 Merengue
+3 Polka
+3 Can-can
+3 Conga
+3 Macarena
+3 Twist
+3 Moonwalk
+3 Vogue
+3 Krumping
+3 Bhangra
+3 Haka
+3 Hula
+3 Clog dancing
+3 Maypole dancing
+3 Square dancing
+3 Sword dance
+3 Mambo
+*3 Pavane
+
+## Name a fictional detective
+topic: Film and TV
+theme: general
+1 Sherlock Holmes | Sherlock
+1 Hercule Poirot | Poirot
+1 Miss Marple | Marple
+1 Inspector Morse | Morse
+1 Columbo
+2 Inspector Clouseau | Clouseau
+2 Father Brown
+2 Jessica Fletcher
+2 Inspector Rebus | Rebus
+2 DCI Barnaby | Barnaby
+2 Vera | Vera Stanhope
+2 Luther | John Luther
+2 Jack Frost | Inspector Frost | Frost
+2 Lewis | Inspector Lewis
+2 Endeavour
+2 Shetland | Jimmy Perez
+2 Nancy Drew
+2 Scooby-Doo
+2 Dick Tracy
+2 Philip Marlowe
+2 Sam Spade
+2 Wallander
+2 Maigret
+2 Cormoran Strike | Strike
+3 Jane Tennison | Prime Suspect
+3 Inspector Lynley
+3 Cadfael
+3 Lord Peter Wimsey
+3 Tommy and Tuppence
+3 Adam Dalgliesh
+3 Inspector Wexford
+3 Dirk Gently
+3 Temperance Brennan | Bones
+3 Jackson Brodie
+3 Gene Hunt | DCI Gene Hunt
+3 Jonathan Creek
+3 Monk | Adrian Monk
+3 Hetty Wainthropp
+3 Rosemary and Thyme
+3 Precious Ramotswe
+3 Kay Scarpetta
+3 Sergeant Cork
+3 Inspector Gadget
+3 Basil of Baker Street | Basil
+3 Judge Dee
+*3 Auguste Dupin | C. Auguste Dupin
+
+## Name a god or goddess from Greek, Roman or Norse myth
+topic: Books
+theme: general
+1 Zeus
+1 Thor
+1 Odin
+1 Apollo
+1 Athena
+1 Poseidon
+2 Hades
+2 Aphrodite
+2 Hermes
+2 Ares
+2 Hera
+2 Artemis
+2 Dionysus
+2 Loki
+2 Freya
+2 Jupiter
+2 Mars
+2 Venus
+2 Mercury
+2 Neptune     # gave neptunium its name
+2 Pluto     # gave plutonium its name
+2 Saturn
+2 Juno
+2 Minerva
+2 Cupid | Eros
+2 Uranus     # gave uranium its name
+3 Prometheus     # gave promethium its name
+3 Tantalus     # gave tantalum its name
+3 Niobe     # gave niobium its name
+3 Vanadis     # gave vanadium its name
+3 Hephaestus
+3 Vulcan
+3 Demeter
+3 Ceres     # gave cerium its name
+3 Persephone
+3 Hestia
+3 Vesta
+3 Gaia
+3 Cronus
+3 Rhea
+3 Helios
+3 Selene
+3 Eos
+3 Nike
+3 Pan
+3 Baldur
+3 Frigg
+3 Tyr
+3 Heimdall
+3 Janus
+*3 Hel
+
+## Name a famous author
+topic: Books
+theme: general
+1 William Shakespeare | Shakespeare
+1 Charles Dickens | Dickens
+1 Jane Austen | Austen
+1 J. K. Rowling | JK Rowling | Rowling
+1 Agatha Christie | Christie
+2 George Orwell | Orwell
+2 Roald Dahl | Dahl
+2 J. R. R. Tolkien | Tolkien
+2 C. S. Lewis
+2 Stephen King
+2 Mark Twain
+2 Ernest Hemingway | Hemingway
+2 Virginia Woolf
+2 Charlotte Brontë | Charlotte Bronte
+2 Emily Brontë | Emily Bronte
+2 Thomas Hardy
+2 Oscar Wilde
+2 Arthur Conan Doyle | Conan Doyle
+2 H. G. Wells     # The World Set Free (1914) predicted atomic bombs
+2 Terry Pratchett
+2 Leo Tolstoy | Tolstoy
+2 Mary Shelley
+2 Margaret Atwood
+2 Ian Fleming
+2 Douglas Adams
+3 Nevil Shute     # On the Beach, about the last survivors of a nuclear war
+3 Raymond Briggs     # When the Wind Blows
+3 Kurt Vonnegut     # Cat's Cradle
+3 Cormac McCarthy     # The Road
+3 Isaac Asimov
+3 Arthur C. Clarke
+3 John Wyndham
+3 Aldous Huxley
+3 Ray Bradbury
+3 Kazuo Ishiguro
+3 Zadie Smith
+3 Hilary Mantel
+3 Toni Morrison
+3 Salman Rushdie
+3 Philip Pullman
+3 Walter M. Miller | Walter Miller     # A Canticle for Leibowitz
+3 Pat Frank     # Alas, Babylon
+3 John Hersey     # Hiroshima
+3 Svetlana Alexievich     # Voices from Chernobyl
+*3 Masuji Ibuse     # Black Rain
+
+## Name a colour
+topic: Colours
+theme: general
+1 Red
+1 Blue
+1 Green
+1 Yellow
+1 Orange
+1 Purple
+1 Black
+1 White
+2 Pink
+2 Brown
+2 Grey | gray
+2 Gold
+2 Silver
+2 Turquoise
+2 Navy
+2 Maroon
+2 Beige
+2 Cream
+2 Violet
+2 Indigo
+2 Magenta
+2 Cyan
+2 Lilac
+2 Teal
+3 Burgundy
+3 Crimson
+3 Scarlet
+3 Cerulean
+3 Ochre
+3 Mauve
+3 Taupe
+3 Chartreuse
+3 Vermilion
+3 Fuchsia
+3 Aquamarine
+3 Periwinkle
+3 Amber
+3 Khaki
+3 Olive
+3 Lavender
+3 Mustard
+3 Sepia
+3 Cobalt blue | cobalt
+3 Prussian blue
+3 Verdigris
+3 Cherenkov blue     # the glow around a reactor core under water
+*3 Eigengrau     # the dark grey you "see" with your eyes shut
+
+## Name a type of bread
+topic: Food
+theme: general
+1 White bread | white
+1 Brown bread | wholemeal
+1 Baguette
+1 Sourdough
+1 Bagel
+1 Pitta | pita
+2 Naan
+2 Ciabatta
+2 Focaccia
+2 Croissant
+2 Brioche
+2 Tortilla | wrap
+2 Crumpet
+2 Muffin | English muffin
+2 Rye bread | rye
+2 Granary
+2 Seeded | multigrain
+2 Bloomer
+2 Cob
+2 Bap | bread roll | roll | barm | batch
+2 Soda bread
+2 Chapati
+2 Pretzel
+3 Pumpernickel
+3 Challah
+3 Teacake
+3 Scone
+3 Flatbread
+3 Farl
+3 Stottie
+3 Oatcake
+3 Paratha
+3 Roti
+3 Injera
+3 Lavash
+3 Matzo
+3 Bara brith
+3 Cornbread
+3 Potato bread
+3 Tiger bread | giraffe bread
+3 Fougasse
+3 Pan de muerto
+*3 Barmbrack
+
+## Name a cake
+topic: Food
+theme: general
+1 Victoria sponge
+1 Chocolate cake
+1 Carrot cake
+1 Cheesecake
+1 Lemon drizzle
+2 Fruit cake
+2 Christmas cake
+2 Black Forest gateau
+2 Battenberg
+2 Red velvet
+2 Coffee and walnut cake
+2 Swiss roll
+2 Cupcake
+2 Brownie
+2 Angel cake
+2 Madeira cake
+2 Banana bread
+2 Rock cake
+2 Eccles cake
+2 Jaffa Cake
+2 Fairy cake
+2 Tiffin
+3 Simnel cake
+3 Dundee cake
+3 Parkin
+3 Bakewell tart
+3 Chorley cake
+3 Welsh cakes
+3 Bara brith
+3 Lardy cake
+3 Genoa cake
+3 Sachertorte
+3 Tres leches
+3 Pavlova
+3 Opera cake
+3 Panettone
+3 Stollen
+3 Yule log
+3 Upside-down cake | pineapple upside-down cake
+3 Marble cake
+3 Drizzle cake
+3 Angel food cake
+3 Tunnock's teacake
+*3 Goosnargh cake     # a Lancashire speciality
+
+## Name a nursery rhyme
+topic: Books
+theme: general
+1 Twinkle Twinkle Little Star
+1 Baa Baa Black Sheep
+1 Humpty Dumpty
+1 Jack and Jill
+1 Mary Had a Little Lamb
+1 Old MacDonald Had a Farm
+2 Hickory Dickory Dock
+2 Incy Wincy Spider | Itsy Bitsy Spider
+2 Row, Row, Row Your Boat
+2 London Bridge Is Falling Down
+2 Ring a Ring o' Roses
+2 Little Miss Muffet
+2 Hey Diddle Diddle
+2 Three Blind Mice
+2 Sing a Song of Sixpence
+2 Wheels on the Bus
+2 Grand Old Duke of York
+2 Pat-a-Cake
+2 Little Bo Peep
+2 Little Jack Horner
+2 Rock-a-bye Baby
+2 Old King Cole
+2 Polly Put the Kettle On
+2 Oranges and Lemons
+2 Pop Goes the Weasel
+3 Mary, Mary, Quite Contrary
+3 Georgie Porgie
+3 Hot Cross Buns
+3 Ding Dong Bell
+3 Goosey Goosey Gander
+3 Little Boy Blue
+3 Simple Simon
+3 Wee Willie Winkie
+3 Lavender's Blue
+3 Doctor Foster
+3 This Little Piggy
+3 One, Two, Buckle My Shoe
+3 Tom, Tom, the Piper's Son
+3 Pease Pudding Hot
+3 Rub-a-dub-dub
+3 Diddle Diddle Dumpling
+3 Old Mother Hubbard
+3 There Was an Old Woman Who Lived in a Shoe
+3 I'm a Little Teapot
+3 Five Little Ducks
+3 Ten Green Bottles
+*3 Solomon Grundy
+
+## Name a dinosaur or prehistoric animal
+topic: Nature
+theme: general
+1 Tyrannosaurus rex | T rex | Tyrannosaurus
+1 Triceratops
+1 Stegosaurus
+1 Velociraptor
+1 Diplodocus
+1 Brachiosaurus
+2 Pterodactyl | pterosaur | pteranodon
+2 Woolly mammoth | mammoth
+2 Sabre-toothed cat | sabre-toothed tiger
+2 Ankylosaurus
+2 Spinosaurus
+2 Iguanodon     # one of the first dinosaurs named, from England
+2 Allosaurus
+2 Megalodon
+2 Plesiosaur
+2 Ichthyosaur
+2 Parasaurolophus
+2 Pachycephalosaurus
+2 Archaeopteryx
+2 Brontosaurus
+2 Apatosaurus
+2 Gallimimus
+2 Dilophosaurus
+3 Megalosaurus     # the first dinosaur named, from Oxfordshire
+3 Baryonyx     # found in Surrey
+3 Giganotosaurus
+3 Carnotaurus
+3 Deinonychus
+3 Compsognathus
+3 Oviraptor
+3 Therizinosaurus
+3 Argentinosaurus
+3 Microraptor
+3 Troodon
+3 Protoceratops
+3 Mosasaurus
+3 Dimetrodon
+3 Smilodon
+3 Woolly rhinoceros
+3 Megatherium | giant ground sloth
+3 Irish elk
+3 Trilobite
+3 Ammonite
+3 Dunkleosteus
+*3 Scelidosaurus     # found in Dorset
+
+## Name something you'd pack for a holiday
+topic: Out and about
+theme: general
+1 Passport
+1 Suitcase
+1 Sun cream | suncream | sunscreen
+1 Toothbrush
+1 Swimsuit | swimming costume | trunks
+1 Sunglasses
+2 Phone charger | charger
+2 Clothes
+2 Towel
+2 Camera
+2 Book
+2 Tickets | boarding pass
+2 Money | cash
+2 Travel adapter | plug adapter
+2 Hat | sun hat
+2 Flip-flops
+2 Toiletries | wash bag
+2 Headphones
+2 Medication | medicine
+2 Insurance documents | travel insurance
+2 Umbrella
+2 Sandals
+2 Shorts
+3 Insect repellent
+3 Neck pillow | travel pillow
+3 Earplugs
+3 Eye mask
+3 Guidebook
+3 Phrasebook
+3 Power bank
+3 Kindle | e-reader
+3 Snacks
+3 Water bottle
+3 Padlock
+3 Plasters
+3 Driving licence
+3 Rain jacket | raincoat
+3 Walking boots
+3 Travel wash
+3 Playing cards
+3 Pen     # for the landing card
+3 Bucket and spade
+*3 Dosimeter     # some holidaymakers carry one: a transatlantic flight adds a few tens of microsieverts
+
+## Name a job you could do with a physics or engineering degree
+topic: Careers
+1 Engineer
+1 Teacher | physics teacher
+1 Researcher | scientist
+1 Data scientist
+1 Software developer | programmer
+1 Medical physicist
+2 Nuclear engineer
+2 Radiation protection adviser
+2 Astronomer | astrophysicist
+2 Meteorologist | weather forecaster
+2 Lecturer | professor
+2 Patent attorney
+2 Actuary
+2 Financial analyst | quant
+2 Consultant
+2 Acoustician
+2 Geophysicist
+2 Aerospace engineer
+2 Materials scientist
+2 Energy analyst
+2 Science journalist | science writer
+2 Civil servant | government scientist
+2 Reactor physicist
+2 Project manager
+2 Technical sales | sales engineer
+3 Metrologist
+3 Seismologist
+3 Oceanographer
+3 Science communicator
+3 Museum curator
+3 Instrument scientist
+3 Laser scientist
+3 Optical engineer
+3 Climate scientist
+3 Nuclear safety inspector | inspector
+3 Safeguards analyst
+3 Criticality safety assessor
+3 Dosimetrist
+3 Sound engineer
+3 Forensic scientist
+3 Air accident investigator
+3 Astronaut
+3 Parliamentary adviser | policy adviser
+*3 Rocket scientist
