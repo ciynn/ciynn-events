@@ -972,6 +972,48 @@ PHOTO_CREDITS = {   # file: (what it shows, author, licence, licence deed, sourc
                               "https://commons.wikimedia.org/wiki/File:Sizewell_B.jpg"),
     "events/hpge_detector.jpg": ("Germanium detector", "Bibric02", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/",
                                  "https://commons.wikimedia.org/wiki/File:Frosted_cryostat_of_a_High-Purity_Germanium_(HPGe)_detector.jpg"),
+    "news/vogtle_construction.jpg": ("Vogtle 3 and 4 under construction", "Charles C Watson Jr", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/",
+                  "https://commons.wikimedia.org/wiki/File:Construction_at_Vogtle_Nuclear_Plant.jpg"),
+    "news/rooppur.jpg": ("Rooppur, Bangladesh", "মোঃ সাকিবুল হাসান", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Cooling_Tower_of_Rooppur_Nuclear_Power_Plant.jpg"),
+    "news/torness.jpg": ("Torness", "Richard West", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/",
+                  "https://commons.wikimedia.org/wiki/File:Coastal_East_Lothian_,_Torness_Nuclear_Power_Station_-_geograph.org.uk_-_4065823.jpg"),
+    "news/watts_bar.jpg": ("Watts Bar, Tennessee", "David Ratledge", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Watts_Bar_Nuclear_Plant_Cooling_Towers_-_Rhea_County,_Tennessee_-_March_15,_2015.jpg"),
+    "news/vogtle_inspectors.jpg": ("Inspectors at Vogtle 4", "Nuclear Regulatory Commission", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/",
+                  "https://commons.wikimedia.org/wiki/File:-OntheJob_-_NRC_Inspectors_at_Vogtle_Unit_4_(53122973316).jpg"),
+    "news/olkiluoto_ilw_silo.jpg": ("Intermediate-level waste silo, Olkiluoto", "Antti Leppänen", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Intermediate_level_waste_silo_VLJ_repository.jpg"),
+    "news/olkiluoto_llw_silo.jpg": ("Low-level waste silo, Olkiluoto", "Antti Leppänen", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Low-level_waste_silo_of_the_Olkiluoto_Nuclear_Power_Plant_VLJ_repository.jpg"),
+    "news/disposal_canister.jpg": ("Copper disposal canister, Finland", "kallerna", "Public domain", "",
+                  "https://commons.wikimedia.org/wiki/File:Loppusijoituskapseli.jpg"),
+    "news/dounreay.jpg": ("Dounreay", "Geni", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Dounreay_nuclear_2016.JPG"),
+    "news/dounreay_coast.jpg": ("Dounreay from the coast", "Gerd Eichmann", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Caithness-12-Dounreay-2009-gje.jpg"),
+    "news/chapelcross.jpg": ("Chapelcross after its cooling towers came down", "James T M Towill", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/",
+                  "https://commons.wikimedia.org/wiki/File:Chapelcross_Nuclear_Power_Station_-_After_Cooling_Tower_Demolition_-_geograph.org.uk_-_3848535.jpg"),
+    "news/bradwell.jpg": ("Bradwell", "Tim Sheerman-Chase", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/",
+                  "https://commons.wikimedia.org/wiki/File:Bradwell_nuclear_power_station_UK_2013_A.jpg"),
+    "news/jet_1991.jpg": ("JET in 1991", "EFDA JET", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/",
+                  "https://commons.wikimedia.org/wiki/File:The_JET_magnetic_fusion_experiment_in_1991.jpg"),
+    "news/rf_components.jpg": ("Microwave components for fusion heating", "Oak Ridge National Laboratory", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/",
+                  "https://commons.wikimedia.org/wiki/File:High_power_microwave_components_(41767824742).jpg"),
+    "news/pet_ct.jpg": ("PET-CT scanner", "Partynia", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:PET-CT-Philips.jpg"),
+    "news/daresbury_lab.jpg": ("Accelerator lab, Daresbury", "Mystery Ray", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "https://commons.wikimedia.org/wiki/File:Accelerator_part,_Daresbury_Laboratory.jpg"),
+    "news/daresbury_tower.jpg": ("Daresbury Laboratory", "Mystery Ray", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Daresbury_Laboratory,_showing_Daresbury_Tower.jpg"),
+    "news/westminster.jpg": ("Palace of Westminster", "Grizzlyil", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Big_Ben_and_the_Palace_of_Westminster_at_Blue_Hour.jpg"),
+    "news/trawsfynydd.jpg": ("Trawsfynydd", "Llywelyn2000", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Llyn_ac_atomfa_Trawsfynydd_(nuclear_plant),_Gwynedd,_Parc_Cenedlaethol_Eryri_(National_Park),_Wales_01.jpg"),
+    "news/doel.jpg": ("Doel, Belgium", "Trougnouf", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg"),
+    "news/cooling_towers.jpg": ("Cooling towers", "Vsatinet", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/",
+                  "https://commons.wikimedia.org/wiki/File:Cooling_towers_of_a_nuclear_power_plant.jpg"),
     "about/james_chadwick.jpg": ("Sir James Chadwick, c. 1945", "Los Alamos National Laboratory", "public domain", "",
                                  "https://commons.wikimedia.org/wiki/File:James_Chadwick.jpg"),
 }
@@ -984,12 +1026,17 @@ def photo_credit(f: str) -> str:
     return f'{esc(what)}: <a href="{src}"{ext(src)}>{esc(who)}</a>, {lic_html}'
 
 
-NEWS_PHOTOS = {
-    "fusion": ["events/jet_vessel.jpg", "events/w7x_stellarator.jpg"],
-    "waste": ["events/sellafield.jpg"],
-    "new-build": ["events/sizewell_b.jpg"],
-    "medicine": ["events/hpge_detector.jpg"],
-    "": ["events/sizewell_b.jpg", "events/sellafield.jpg", "events/hpge_detector.jpg"],
+NEWS_PHOTOS = {   # a story takes a photo from its first topic's pool not already on the page, then from "" (general)
+    "fusion": ["events/jet_vessel.jpg", "events/w7x_stellarator.jpg", "news/jet_1991.jpg", "news/rf_components.jpg"],
+    "waste": ["events/sellafield.jpg", "news/dounreay.jpg", "news/dounreay_coast.jpg", "news/chapelcross.jpg", "news/bradwell.jpg",
+              "news/trawsfynydd.jpg", "news/olkiluoto_ilw_silo.jpg", "news/olkiluoto_llw_silo.jpg", "news/disposal_canister.jpg"],
+    "new-build": ["events/sizewell_b.jpg", "news/vogtle_construction.jpg", "news/rooppur.jpg", "news/torness.jpg",
+                  "news/watts_bar.jpg", "news/vogtle_inspectors.jpg"],
+    "skills": ["news/daresbury_lab.jpg", "news/daresbury_tower.jpg", "news/vogtle_inspectors.jpg", "events/hpge_detector.jpg"],
+    "medicine": ["events/hpge_detector.jpg", "news/pet_ct.jpg"],
+    "policy": ["news/westminster.jpg"],
+    "": ["news/cooling_towers.jpg", "news/doel.jpg", "news/watts_bar.jpg", "news/torness.jpg", "news/rooppur.jpg",
+         "events/sizewell_b.jpg", "news/daresbury_lab.jpg", "events/hpge_detector.jpg"],
 }
 
 
@@ -1004,10 +1051,32 @@ def news_rank(s: dict) -> float:
     return score
 
 
+_PICS_SHOWN = set()                                      # photos already on the page being built: none shown twice
+
+
+def news_pics_reset():
+    _PICS_SHOWN.clear()
+
+
+def pick_pic(s: dict, show: bool = True) -> str:
+    """A photo for a story: from its topics' pools first, then the general pool, then any, skipping photos already on
+    the page. Where a pool starts depends on the story's link, so a story keeps its photo from one build to the next."""
+    if s.get("_pic"):
+        return s["_pic"]
+    pools = [NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS] + [NEWS_PHOTOS[""]]
+    pools.append(sorted({f for pl in NEWS_PHOTOS.values() for f in pl}))
+    start = int(hashlib.sha256(s["url"].encode()).hexdigest()[:8], 16)
+    order = [pl[(start + i) % len(pl)] for pl in pools for i in range(len(pl))]
+    f = next((f for f in order if f not in _PICS_SHOWN), order[0])
+    if show:
+        _PICS_SHOWN.add(f)
+        s["_pic"] = f
+    return f
+
+
 def news_pic(s: dict, n: int = 0, size: str = "") -> str:
     """One of our own licensed topic photos, with its credit. Publishers' pictures are not shown: they aren't ours to use."""
-    pool = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])
-    f = pool[n % len(pool)]
+    f = pick_pic(s)
     return (f'<figure class="story-img{size}"><img src="images/{f}" alt="" loading="lazy" decoding="async">'
             f'<figcaption>{photo_credit(f)}</figcaption></figure>')
 
@@ -1022,7 +1091,7 @@ def news_kicker(s: dict, names: dict) -> str:
 def news_preview(s: dict, names: dict) -> str:
     """Attributes on a headline link for the preview that opens when it's clicked (site.js): the source is shown there,
     not on the card. Without JavaScript the link just goes to the story."""
-    f = next((NEWS_PHOTOS[k] for k in s.get("topics", []) if k in NEWS_PHOTOS), NEWS_PHOTOS[""])[0]
+    f = pick_pic(s, show=False)
     img, credit = "images/" + f, "{0}: {1}, {2}".format(*PHOTO_CREDITS[f][:3])
     topics = ", ".join(names[k] for k in s.get("topics", []))
     return (f' data-preview data-source="{esc(s["source"])}" data-date="{esc(fmt(date_of(s["date"]), False))}"'
@@ -1043,6 +1112,9 @@ def news_front(stories: list[dict], network_cards: str) -> str:
     names = {k: v for k, v, _ in sn.TOPICS}
     parts = []
     used = set()
+    news_pics_reset()
+    for s in stories:
+        s.pop("_pic", None)
     if stories:
         ranked = sorted(stories, key=news_rank, reverse=True)
         lead = next((s for s in ranked if s.get("image")), ranked[0])
@@ -1194,6 +1266,9 @@ def build(scraped: list[dict], errors: dict, found_opps: list[dict] | None = Non
     import scrape_news as sn
     topic_names = {k: v for k, v, _ in sn.TOPICS}
     top_news = sorted(found_news or [], key=news_rank, reverse=True)[:4]
+    news_pics_reset()
+    for s in top_news:
+        s.pop("_pic", None)
     world_news = "".join(news_story(s, topic_names, " side", n=i + 1) for i, s in enumerate(top_news))
     home = f"""
 <section class="hero"><div class="wrap">

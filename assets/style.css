@@ -620,6 +620,7 @@ details.more > .prose { margin-top: 12px; }
 .story-img { position: relative; margin: 0; overflow: hidden; border-radius: var(--r); border: 1px solid var(--line); background: var(--chip); }
 .story-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .story-img figcaption { position: absolute; right: 6px; bottom: 6px; font-size: .66rem; line-height: 1.3; color: #fff; background: rgba(18,26,74,.82); padding: 2px 6px; border-radius: 4px; max-width: calc(100% - 12px); }
+.story-img figcaption a { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
 .story-text { display: grid; gap: 6px; }
 .kicker { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 10px; margin: 0; font-size: .8rem; line-height: 1.4; color: var(--muted); white-space: nowrap; min-width: 0; }
 .kicker > * { flex: none; }
